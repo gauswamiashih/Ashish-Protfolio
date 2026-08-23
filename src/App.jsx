@@ -389,16 +389,7 @@ function CountUpElement({ target, duration = 1500 }) {
 }
 
 function SkillBar({ skill, delay }) {
-  const [visible, setVisible] = useState(false);
   const ref = useRef();
-  
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { 
-      if (e.isIntersecting) setVisible(true); 
-    }, { threshold: 0.25 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
 
   return (
     <div 
@@ -406,26 +397,32 @@ function SkillBar({ skill, delay }) {
       className="glass-panel"
       style={{ 
         borderRadius: "20px", 
-        padding: "28px", 
+        padding: "24px 28px", 
         position: "relative",
-        overflow: "hidden"
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        gap: "16px",
+        transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)"
       }}
-      onMouseEnter={e => e.currentTarget.style.borderColor = skill.color + "60"}
-      onMouseLeave={e => e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"}
+      onMouseEnter={e => {
+        e.currentTarget.style.borderColor = skill.color + "60";
+        e.currentTarget.style.transform = "translateY(-4px)";
+      }}
+      onMouseLeave={e => {
+        e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
+        e.currentTarget.style.transform = "none";
+      }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "16px" }}>
-        <div style={{ color: skill.color }}>{skill.icon}</div>
+      <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+        <div style={{ color: skill.color, filter: `drop-shadow(0 0 8px ${skill.color}60)` }}>{skill.icon}</div>
         <div style={{ flex: 1 }}>
-          <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 600, color: "#e2e8f0", fontSize: "16px" }}>{skill.cat}</h4>
+          <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, color: "#e2e8f0", fontSize: "17px", margin: 0 }}>{skill.cat}</h4>
         </div>
-        <span style={{ color: skill.color, fontWeight: 700, fontSize: "15px" }}>{skill.pct}%</span>
-      </div>
-      <div style={{ background: "rgba(255,255,255,0.05)", borderRadius: "100px", height: "6px", overflow: "hidden", marginBottom: "16px" }}>
-        <div style={{ height: "100%", borderRadius: "100px", width: visible ? `${skill.pct}%` : "0%", background: `linear-gradient(90deg, ${skill.color}, #a78bfa)`, transition: `width 1.2s cubic-bezier(0.4, 0, 0.2, 1) ${delay}ms`, boxShadow: `0 0 12px ${skill.color}80` }} />
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
         {skill.items.map(it => (
-          <span key={it} style={{ fontSize: "11px", padding: "4px 10px", borderRadius: "100px", background: "rgba(255,255,255,0.03)", color: "#93c5fd", border: "1px solid rgba(255,255,255,0.06)", fontFamily: "'Space Grotesk', sans-serif", transition: "all 0.3s" }}
+          <span key={it} style={{ fontSize: "12px", padding: "5px 12px", borderRadius: "100px", background: "rgba(255,255,255,0.03)", color: "#93c5fd", border: "1px solid rgba(255,255,255,0.06)", fontFamily: "'Space Grotesk', sans-serif", transition: "all 0.3s" }}
             onMouseEnter={e => { e.target.style.borderColor = skill.color; e.target.style.background = skill.color + "15"; }}
             onMouseLeave={e => { e.target.style.borderColor = "rgba(255,255,255,0.06)"; e.target.style.background = "rgba(255,255,255,0.03)"; }}>
             {it}
@@ -985,7 +982,7 @@ function Terminal() {
       } else if (c === "whoami") {
         out = "Name: Gauswami Ashish Devpuri | Rank: Student CE Engineer | Focus: Intelligent SaaS Systems, Voice & Vision AI, and Full Stack Platforms.";
       } else if (c === "skills") {
-        out = "AI & LLMs (82%) | Full Stack Dev (88%) | Backend & DB (80%) | Cybersecurity (70%) | Cloud & DevOps (75%) | UI/UX (85%)";
+        out = "AI & LLMs | Full Stack Dev | Backend & DB | Cybersecurity | Cloud & DevOps | UI/UX Systems";
       } else if (c === "projects") {
         out = "1. NagrikSetu (Smart Civic SaaS Platform)\n2. ZENiX (AI-Powered Voice & Vision Assistant)\n3. Brotherhood Clothing (Luxury Multi-Vendor Fashion Marketplace)\n4. Planto. (Interactive Botanical Storefront)";
       } else if (c === "hack") {
