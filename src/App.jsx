@@ -2028,65 +2028,199 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* EDUCATION */}
+      {/* EDUCATION & COURSEWORK */}
       <section id="education" className="grid-bg" style={{ padding: "120px 8%", position: "relative" }}>
         <div style={{ position: "absolute", top: "50%", right: "5%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(16,185,129,0.03) 0%, transparent 70%)", pointerEvents: "none" }} />
-        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "80px" }}>
-            <p className="section-label">Academic Credentials</p>
+        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: "70px" }}>
+            <p className="section-label">Academic &amp; Technical Foundation</p>
             <h2 className="section-title">Education &amp; <span style={{ background: "linear-gradient(135deg,#10b981,#34d399)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Coursework</span></h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: "32px", alignItems: "start" }}>
-            {/* College Card */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px", alignItems: "stretch" }}>
+            
+            {/* University & Degree Card */}
             <Reveal delay={100}>
-              <div className="glass-panel" style={{ borderRadius: "24px", padding: "40px", border: "1px solid rgba(255,255,255,0.06)", position: "relative", overflow: "hidden" }}>
+              <div className="glass-panel" style={{ borderRadius: "24px", padding: "32px", border: "1px solid rgba(255,255,255,0.06)", position: "relative", overflow: "hidden", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                 <div style={{ position: "absolute", bottom: "-20%", right: "-10%", width: "200px", height: "200px", background: "radial-gradient(circle, rgba(16,185,129,0.08), transparent 70%)", pointerEvents: "none" }} />
                 
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "28px", flexWrap: "wrap", gap: "16px" }}>
-                  <div>
-                    <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "24px", fontWeight: 800, color: "#f1f5f9", marginBottom: "6px" }}>Ganpat University</h3>
-                    <p style={{ color: "#10b981", fontSize: "14px", fontWeight: 600 }}>Mehsana, Gujarat, India</p>
+                <div>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "20px", flexWrap: "wrap", gap: "10px" }}>
+                    <div>
+                      <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "22px", fontWeight: 800, color: "#f1f5f9", marginBottom: "4px" }}>Ganpat University</h3>
+                      <p style={{ color: "#10b981", fontSize: "14px", fontWeight: 600 }}>Mehsana, Gujarat, India</p>
+                    </div>
+                    <span style={{ fontSize: "11px", fontWeight: 700, color: "#10b981", border: "1px solid rgba(16,185,129,0.3)", background: "rgba(16,185,129,0.08)", padding: "5px 12px", borderRadius: "100px", textTransform: "uppercase" }}>2023 – 2027</span>
                   </div>
-                  <span style={{ fontSize: "11px", fontWeight: 700, color: "#10b981", border: "1px solid rgba(16,185,129,0.3)", background: "rgba(16,185,129,0.08)", padding: "6px 14px", borderRadius: "100px", textTransform: "uppercase" }}>Jul 2023 – Present</span>
+
+                  <div style={{ display: "flex", gap: "14px", alignItems: "center", marginBottom: "20px" }}>
+                    <div style={{ fontSize: "32px" }}>🎓</div>
+                    <div>
+                      <h4 style={{ color: "#e2e8f0", fontSize: "16px", fontWeight: 700, margin: 0 }}>B.Tech in Computer Engineering</h4>
+                      <p style={{ color: "#94a3b8", fontSize: "13px", margin: "3px 0 0" }}>U. V. Patel College of Engineering (UVPCE)</p>
+                    </div>
+                  </div>
                 </div>
 
-                <div style={{ display: "flex", gap: "16px", alignItems: "center", marginBottom: "24px" }}>
-                  <div style={{ fontSize: "36px" }}>🎓</div>
-                  <div>
-                    <h4 style={{ color: "#e2e8f0", fontSize: "17px", fontWeight: 700, margin: 0 }}>B.Tech in Computer Engineering</h4>
-                    <p style={{ color: "#94a3b8", fontSize: "13px", margin: "4px 0 0" }}>Focus: AI/ML Integration &amp; Cybersecurity Safeguards</p>
-                  </div>
-                </div>
-
-                <div style={{ display: "inline-flex", alignItems: "center", gap: "12px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", padding: "12px 20px", borderRadius: "16px" }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", padding: "10px 18px", borderRadius: "14px", width: "fit-content" }}>
                   <span style={{ fontSize: "12px", color: "#64748b", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Cumulative CGPA:</span>
-                  <strong style={{ fontSize: "18px", color: "#f1f5f9", fontFamily: "'Syne', sans-serif" }}>7.13 / 10</strong>
+                  <strong style={{ fontSize: "17px", color: "#f1f5f9", fontFamily: "'Syne', sans-serif" }}>7.13 / 10</strong>
                 </div>
               </div>
             </Reveal>
 
-            {/* Coursework Card */}
-            <Reveal delay={200}>
-              <div className="glass-panel" style={{ borderRadius: "24px", padding: "40px", border: "1px solid rgba(255,255,255,0.06)" }}>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "20px", fontWeight: 800, color: "#f1f5f9", marginBottom: "24px" }}>Relevant Coursework</h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            {/* Relevant Coursework Card */}
+            <Reveal delay={150}>
+              <div className="glass-panel" style={{ borderRadius: "24px", padding: "32px", border: "1px solid rgba(255,255,255,0.06)", height: "100%", display: "flex", flexDirection: "column" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
+                  <span style={{ fontSize: "22px" }}>📚</span>
+                  <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 800, color: "#f1f5f9", margin: 0 }}>Relevant Coursework</h3>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", flex: 1, alignContent: "flex-start" }}>
                   {[
-                    "Data Structures & Algorithms (DSA)",
-                    "Object-Oriented Programming (OOP)",
-                    "Database Management Systems (DBMS)",
-                    "Web Technologies (HTML, CSS, JS, React)",
-                    "Computer Networks & Protocols",
-                    "Software Engineering Principles"
+                    "DSA",
+                    "OOP",
+                    "DBMS",
+                    "Web Technologies",
+                    "Computer Networks",
+                    "Ethical Hacking",
+                    "Software Engineering"
                   ].map((course, idx) => (
-                    <div key={idx} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                      <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#10b981" }} />
-                      <span style={{ color: "#94a3b8", fontSize: "14px", fontWeight: 500 }}>{course}</span>
-                    </div>
+                    <span 
+                      key={idx}
+                      style={{ 
+                        fontSize: "12px", 
+                        padding: "5px 12px", 
+                        borderRadius: "100px", 
+                        background: "rgba(16,185,129,0.06)", 
+                        color: "#a7f3d0", 
+                        border: "1px solid rgba(16,185,129,0.2)", 
+                        fontWeight: 600,
+                        transition: "all 0.3s"
+                      }}
+                      onMouseEnter={e => { e.target.style.borderColor = "#10b981"; e.target.style.background = "rgba(16,185,129,0.15)"; }}
+                      onMouseLeave={e => { e.target.style.borderColor = "rgba(16,185,129,0.2)"; e.target.style.background = "rgba(16,185,129,0.06)"; }}
+                    >
+                      {course}
+                    </span>
                   ))}
                 </div>
               </div>
             </Reveal>
+
+            {/* Tools & Platforms Card */}
+            <Reveal delay={200}>
+              <div className="glass-panel" style={{ borderRadius: "24px", padding: "32px", border: "1px solid rgba(255,255,255,0.06)", height: "100%", display: "flex", flexDirection: "column" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
+                  <span style={{ fontSize: "22px" }}>🛠️</span>
+                  <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 800, color: "#f1f5f9", margin: 0 }}>Tools &amp; Platforms</h3>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", flex: 1, alignContent: "flex-start" }}>
+                  {[
+                    "Git",
+                    "GitHub",
+                    "VS Code",
+                    "Linux",
+                    "Vercel",
+                    "Antigravity"
+                  ].map((tool, idx) => (
+                    <span 
+                      key={idx}
+                      style={{ 
+                        fontSize: "12px", 
+                        padding: "5px 12px", 
+                        borderRadius: "100px", 
+                        background: "rgba(59,130,246,0.06)", 
+                        color: "#93c5fd", 
+                        border: "1px solid rgba(59,130,246,0.2)", 
+                        fontWeight: 600,
+                        transition: "all 0.3s"
+                      }}
+                      onMouseEnter={e => { e.target.style.borderColor = "#3b82f6"; e.target.style.background = "rgba(59,130,246,0.15)"; }}
+                      onMouseLeave={e => { e.target.style.borderColor = "rgba(59,130,246,0.2)"; e.target.style.background = "rgba(59,130,246,0.06)"; }}
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* AI & Development Tools Card */}
+            <Reveal delay={250}>
+              <div className="glass-panel" style={{ borderRadius: "24px", padding: "32px", border: "1px solid rgba(255,255,255,0.06)", height: "100%", display: "flex", flexDirection: "column" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
+                  <span style={{ fontSize: "22px" }}>🤖</span>
+                  <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 800, color: "#f1f5f9", margin: 0 }}>AI &amp; Development Tools</h3>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", flex: 1, alignContent: "flex-start" }}>
+                  {[
+                    "ChatGPT",
+                    "Gemini",
+                    "Claude",
+                    "Lovable",
+                    "LLM/AI APIs",
+                    "Prompt Engineering"
+                  ].map((item, idx) => (
+                    <span 
+                      key={idx}
+                      style={{ 
+                        fontSize: "12px", 
+                        padding: "5px 12px", 
+                        borderRadius: "100px", 
+                        background: "rgba(139,92,246,0.06)", 
+                        color: "#c4b5fd", 
+                        border: "1px solid rgba(139,92,246,0.2)", 
+                        fontWeight: 600,
+                        transition: "all 0.3s"
+                      }}
+                      onMouseEnter={e => { e.target.style.borderColor = "#8b5cf6"; e.target.style.background = "rgba(139,92,246,0.15)"; }}
+                      onMouseLeave={e => { e.target.style.borderColor = "rgba(139,92,246,0.2)"; e.target.style.background = "rgba(139,92,246,0.06)"; }}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Cybersecurity Tools Card */}
+            <Reveal delay={300}>
+              <div className="glass-panel" style={{ borderRadius: "24px", padding: "32px", border: "1px solid rgba(255,255,255,0.06)", height: "100%", display: "flex", flexDirection: "column" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
+                  <span style={{ fontSize: "22px" }}>🛡️</span>
+                  <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 800, color: "#f1f5f9", margin: 0 }}>Cybersecurity Tools</h3>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", flex: 1, alignContent: "flex-start" }}>
+                  {[
+                    "Kali Linux",
+                    "Nmap",
+                    "Wireshark",
+                    "Maltego",
+                    "OpenVAS"
+                  ].map((tool, idx) => (
+                    <span 
+                      key={idx}
+                      style={{ 
+                        fontSize: "12px", 
+                        padding: "5px 12px", 
+                        borderRadius: "100px", 
+                        background: "rgba(239,68,68,0.06)", 
+                        color: "#fca5a5", 
+                        border: "1px solid rgba(239,68,68,0.2)", 
+                        fontWeight: 600,
+                        transition: "all 0.3s"
+                      }}
+                      onMouseEnter={e => { e.target.style.borderColor = "#ef4444"; e.target.style.background = "rgba(239,68,68,0.15)"; }}
+                      onMouseLeave={e => { e.target.style.borderColor = "rgba(239,68,68,0.2)"; e.target.style.background = "rgba(239,68,68,0.06)"; }}
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
           </div>
         </div>
       </section>
