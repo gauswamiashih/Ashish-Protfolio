@@ -6,7 +6,6 @@ const NAV_LINKS = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
-  { id: "journey", label: "Journey" },
   { id: "certs", label: "Certs" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" }
@@ -665,6 +664,248 @@ function ProjectCard({ project, onDemoClick }) {
   );
 }
 
+function ProjectsCarousel({ projects, onDemoClick }) {
+  const carouselRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const isDragging = useRef(false);
+  const startX = useRef(0);
+  const scrollLeftStart = useRef(0);
+
+  const checkScroll = () => {
+    if (!carouselRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+    setCanScrollLeft(scrollLeft > 10);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+
+    const card = carouselRef.current.querySelector(".carousel-card-item");
+    const gap = 24;
+    const cardWidth = card ? card.offsetWidth + gap : clientWidth;
+    const index = Math.round(scrollLeft / cardWidth);
+    setActiveIndex(Math.min(Math.max(index, 0), projects.length - 1));
+  };
+
+  useEffect(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    checkScroll();
+    el.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      el.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [projects.length]);
+
+  const scroll = (direction) => {
+    if (!carouselRef.current) return;
+    playSound("click");
+    const el = carouselRef.current;
+    const card = el.querySelector(".carousel-card-item");
+    const step = card ? card.offsetWidth + 24 : 380;
+    el.scrollBy({
+      left: direction === "left" ? -step : step,
+      behavior: "smooth"
+    });
+  };
+
+  const scrollToIndex = (index) => {
+    if (!carouselRef.current) return;
+    playSound("click");
+    const el = carouselRef.current;
+    const card = el.querySelector(".carousel-card-item");
+    const step = card ? card.offsetWidth + 24 : 380;
+    el.scrollTo({
+      left: index * step,
+      behavior: "smooth"
+    });
+  };
+
+  // Mouse Drag to Scroll
+  const handleMouseDown = (e) => {
+    if (e.target.closest("button") || e.target.closest("a")) return;
+    isDragging.current = true;
+    startX.current = e.pageX - carouselRef.current.offsetLeft;
+    scrollLeftStart.current = carouselRef.current.scrollLeft;
+    carouselRef.current.style.cursor = "grabbing";
+    carouselRef.current.style.scrollBehavior = "auto";
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging.current) return;
+    e.preventDefault();
+    const x = e.pageX - carouselRef.current.offsetLeft;
+    const walk = (x - startX.current) * 1.3;
+    carouselRef.current.scrollLeft = scrollLeftStart.current - walk;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    if (isDragging.current) {
+      isDragging.current = false;
+      if (carouselRef.current) {
+        carouselRef.current.style.cursor = "grab";
+        carouselRef.current.style.scrollBehavior = "smooth";
+      }
+    }
+  };
+
+  return (
+    <div className="projects-carousel-wrapper" style={{ position: "relative", width: "100%" }}>
+      {/* Header controls (Heading + Arrow Buttons) */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "40px", flexWrap: "wrap", gap: "20px" }}>
+        <div>
+          <p className="section-label">Selected Work</p>
+          <h2 className="section-title" style={{ margin: 0 }}>
+            Project <span style={{ background: "linear-gradient(135deg,#3b82f6,#10b981)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Showcase</span>
+          </h2>
+        </div>
+
+        {/* Carousel Arrow Controls */}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <button 
+            onClick={() => scroll("left")}
+            disabled={!canScrollLeft}
+            aria-label="Previous Projects"
+            className="carousel-nav-btn"
+            style={{
+              width: "48px",
+              height: "48px",
+              borderRadius: "50%",
+              background: canScrollLeft ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.02)",
+              border: `1px solid ${canScrollLeft ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.04)"}`,
+              color: canScrollLeft ? "#f1f5f9" : "#475569",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: canScrollLeft ? "pointer" : "not-allowed",
+              transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+              backdropFilter: "blur(12px)",
+              outline: "none"
+            }}
+            onMouseEnter={e => {
+              if (canScrollLeft) {
+                e.currentTarget.style.background = "var(--accent-glow)";
+                e.currentTarget.style.borderColor = "var(--accent-primary)";
+                e.currentTarget.style.transform = "scale(1.08)";
+              }
+            }}
+            onMouseLeave={e => {
+              if (canScrollLeft) {
+                e.currentTarget.style.background = "rgba(255,255,255,0.06)";
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)";
+                e.currentTarget.style.transform = "none";
+              }
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <button 
+            onClick={() => scroll("right")}
+            disabled={!canScrollRight}
+            aria-label="Next Projects"
+            className="carousel-nav-btn"
+            style={{
+              width: "48px",
+              height: "48px",
+              borderRadius: "50%",
+              background: canScrollRight ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.02)",
+              border: `1px solid ${canScrollRight ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.04)"}`,
+              color: canScrollRight ? "#f1f5f9" : "#475569",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: canScrollRight ? "pointer" : "not-allowed",
+              transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+              backdropFilter: "blur(12px)",
+              outline: "none"
+            }}
+            onMouseEnter={e => {
+              if (canScrollRight) {
+                e.currentTarget.style.background = "var(--accent-glow)";
+                e.currentTarget.style.borderColor = "var(--accent-primary)";
+                e.currentTarget.style.transform = "scale(1.08)";
+              }
+            }}
+            onMouseLeave={e => {
+              if (canScrollRight) {
+                e.currentTarget.style.background = "rgba(255,255,255,0.06)";
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)";
+                e.currentTarget.style.transform = "none";
+              }
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Carousel Track Container */}
+      <div 
+        ref={carouselRef}
+        className="projects-carousel-track"
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUpOrLeave}
+        onMouseLeave={handleMouseUpOrLeave}
+        style={{
+          display: "flex",
+          gap: "24px",
+          overflowX: "auto",
+          scrollSnapType: "x mandatory",
+          scrollBehavior: "smooth",
+          paddingBottom: "24px",
+          paddingTop: "12px",
+          paddingLeft: "4px",
+          paddingRight: "4px",
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+          WebkitOverflowScrolling: "touch",
+          cursor: "grab",
+          userSelect: "none"
+        }}
+      >
+        {projects.map((p, i) => (
+          <div 
+            key={p.title} 
+            className="carousel-card-item"
+          >
+            <ProjectCard project={p} onDemoClick={onDemoClick} />
+          </div>
+        ))}
+      </div>
+
+      {/* Pagination Indicators */}
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "8px", marginTop: "16px" }}>
+        {projects.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => scrollToIndex(idx)}
+            aria-label={`Go to project ${idx + 1}`}
+            style={{
+              width: activeIndex === idx ? "28px" : "8px",
+              height: "8px",
+              borderRadius: "100px",
+              background: activeIndex === idx ? "var(--accent-primary)" : "rgba(255,255,255,0.15)",
+              border: "none",
+              cursor: "pointer",
+              transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+              boxShadow: activeIndex === idx ? "0 0 10px var(--accent-glow)" : "none",
+              outline: "none",
+              padding: 0
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function CertCard({ cert }) {
   const [hov, setHov] = useState(false);
   const isClickable = !!cert.link;
@@ -847,7 +1088,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["hero", "about", "skills", "projects", "journey", "certs", "education", "contact"];
+      const sections = ["hero", "about", "skills", "projects", "certs", "education", "contact"];
       const scrollPos = window.scrollY + 250; // offset for scroll spy
       
       for (const section of sections) {
@@ -1765,21 +2006,10 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <section id="projects" style={{ padding: "120px 8%" }}>
+      {/* PROJECTS CAROUSEL */}
+      <section id="projects" style={{ padding: "120px 8%", overflow: "hidden" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "80px" }}>
-            <p className="section-label">Selected Work</p>
-            <h2 className="section-title">Project <span style={{ background: "linear-gradient(135deg,#3b82f6,#10b981)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Showcase</span></h2>
-          </div>
-          
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "32px", justifyContent: "center" }}>
-            {PROJECTS.map((p, i) => (
-              <Reveal key={p.title} delay={i * 100}>
-                <ProjectCard project={p} onDemoClick={() => handleViewChange("planto")} />
-              </Reveal>
-            ))}
-          </div>
+          <ProjectsCarousel projects={PROJECTS} onDemoClick={() => handleViewChange("planto")} />
         </div>
       </section>
 
@@ -1795,94 +2025,6 @@ export default function Portfolio() {
             {CERTS.map((c, i) => (
               <Reveal key={c.title} delay={i * 80}>
                 <CertCard cert={c} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* JOURNEY */}
-      <section id="journey" style={{ padding: "120px 8%", position: "relative" }}>
-        <div style={{ position: "absolute", top: "25%", left: "5%", width: "400px", height: "400px", background: "radial-gradient(circle, rgba(99,179,237,0.03) 0%, transparent 70%)", pointerEvents: "none" }} />
-        <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "80px" }}>
-            <p className="section-label">My Timeline</p>
-            <h2 className="section-title">Journey &amp; <span style={{ background: "linear-gradient(135deg,#3b82f6,#8b5cf6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Achievements</span></h2>
-          </div>
-          
-          <div style={{ position: "relative", paddingLeft: "32px", borderLeft: "2px solid rgba(255,255,255,0.06)" }}>
-            {[
-              {
-                time: "June 22, 2026",
-                title: "Certified LLM Security Professional (CLLMSP)",
-                desc: "Certified by Red Team Leaders in Large Language Model security, prompt injection defenses, vulnerabilities mapping, and AI guardrails.",
-                icon: "🛡️",
-                color: "#ef4444"
-              },
-              {
-                time: "2026",
-                title: "2nd Position — Cyber Hackathon",
-                desc: "Awarded 2nd position at the UVPCE / Ganpat University TechVerse 2026 Cyber Hackathon, demonstrating quick prototyping and secure application design.",
-                icon: "🏆",
-                color: "#3b82f6"
-              },
-              {
-                time: "2026",
-                title: "AI Impact Summit 2026",
-                desc: "Participated as an active member in Mission Upskill India, focusing on national AI development initiatives and software scaling frameworks.",
-                icon: "✦",
-                color: "#10b981"
-              },
-              {
-                time: "2026",
-                title: "Gen AI on AWS",
-                desc: "Active student builder in the AWS Student Builder Groups at Ganpat University, deploying cloud generative models.",
-                icon: "☁️",
-                color: "#f59e0b"
-              },
-              {
-                time: "2026",
-                title: "Startovate IEEE Certificate",
-                desc: "Awarded participation certificate by IEEE Gujarat Section & IEEE India Council for startup innovation.",
-                icon: "◈",
-                color: "#8b5cf6"
-              },
-              {
-                time: "2023 – Present",
-                title: "B.Tech in Computer Engineering",
-                desc: "Enrolled in B.Tech Computer Engineering at Ganpat University. Maintaining a CGPA of 7.13 / 10 with a core focus on cybersecurity, AI, and full-stack development.",
-                icon: "🎓",
-                color: "#0ea5e9"
-              }
-            ].map((node, idx) => (
-              <Reveal key={idx} delay={idx * 100}>
-                <div style={{ position: "relative", marginBottom: "48px" }}>
-                  {/* Timeline dot */}
-                  <div style={{
-                    position: "absolute",
-                    left: "-42px",
-                    top: "4px",
-                    width: "18px",
-                    height: "18px",
-                    borderRadius: "50%",
-                    background: "#020408",
-                    border: `3px solid ${node.color}`,
-                    boxShadow: `0 0 10px ${node.color}`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    zIndex: 2
-                  }} />
-                  {/* Card content */}
-                  <div className="glass-panel" style={{ borderRadius: "16px", padding: "28px" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "12px", marginBottom: "12px", alignItems: "center" }}>
-                      <span style={{ fontSize: "11px", fontWeight: 700, color: node.color, border: `1px solid ${node.color}30`, background: `${node.color}08`, padding: "4px 12px", borderRadius: "100px", textTransform: "uppercase", letterSpacing: "0.05em" }}>{node.time}</span>
-                      <span style={{ fontSize: "20px" }}>{node.icon}</span>
-                    </div>
-                    <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 800, color: "#f1f5f9", marginBottom: "8px" }}>{node.title}</h3>
-                    <p style={{ color: "#94a3b8", fontSize: "14px", lineHeight: 1.6, fontFamily: "'Space Grotesk', sans-serif" }}>{node.desc}</p>
-                  </div>
-                </div>
               </Reveal>
             ))}
           </div>
