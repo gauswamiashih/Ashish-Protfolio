@@ -1492,12 +1492,11 @@ export default function Portfolio() {
 
             <h1 className="hero-title" style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(34px, 5.5vw, 68px)", fontWeight: 800, lineHeight: 1.05, marginBottom: "24px", letterSpacing: "-0.02em" }}>
               <span style={{ color: "#f1f5f9" }}>GAUSWAMI ASHISH</span><br />
-              <span style={{ background: "var(--theme-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Computer Engineering</span><br />
-              <span style={{ color: "#f1f5f9" }}>&amp; Cybersecurity</span>
+              <span style={{ background: "var(--theme-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Computer Engineering</span>
             </h1>
 
             <p className="hero-desc" style={{ color: "#94a3b8", fontSize: "clamp(15px, 2vw, 17px)", lineHeight: 1.7, maxWidth: "620px", marginBottom: "36px", minHeight: "56px" }}>
-              <Typewriter text="B.Tech Computer Engineering student at Ganpat University. Focused on Generative AI integration, secure full-stack software development, and cybersecurity." speed={25} />
+              <Typewriter text="B.Tech Computer Engineering student at Ganpat University. Focused on Generative AI integration and secure full-stack software development." speed={25} />
             </p>
 
             <div className="hero-actions" style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginBottom: "24px" }}>
@@ -1533,7 +1532,7 @@ export default function Portfolio() {
             </div>
 
             <div className="hero-tags" style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
-              {[["Full Stack Dev", "⬡"], ["AI Explorer", "◈"], ["Cyber Enthusiast", "◉"], ["Hackathon Competitor", "◆"]].map(([label, icon]) => (
+              {[["Full Stack Dev", "⬡"], ["AI Explorer", "◈"], ["Tech Enthusiast", "◉"], ["Hackathon Competitor", "◆"]].map(([label, icon]) => (
                 <div key={label} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <span style={{ color: "var(--accent-primary)", fontSize: "16px" }}>{icon}</span>
                   <span style={{ color: "#94a3b8", fontSize: "14px", fontWeight: 500 }}>{label}</span>
