@@ -107,20 +107,36 @@ const PROJECTS = [
     demoLink: "https://nagriksetu-main.vercel.app/",
   },
   {
-    title: "Ice Cream Web",
-    subtitle: "E-Commerce Django Application",
-    desc: "A complete Django e-commerce application featuring product catalog, cart, checkout, order success/history, authentication, session-based cart, Cash on Delivery, and online payment checkout. Formulated with 4 relational database models (IceCream, Order, OrderItem, Contact).",
-    tech: ["Python", "Django", "SQLite", "Django ORM", "Django Auth", "HTML", "CSS"],
-    color: "#f472b6",
-    glow: "#db2777",
+    title: "ZENiX",
+    subtitle: "AI-Powered Voice & Vision Assistant",
+    desc: "An intelligent desktop assistant integrating speech recognition, computer vision, and AI interaction for smart automation, face detection, and real-time voice commands.",
+    tech: ["Python", "AI/ML", "Computer Vision", "Speech Recognition", "Voice Assistant", "OpenCV", "PyAudio", "Smart Automation"],
+    color: "#0ea5e9",
+    glow: "#0284c7",
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-        <path d="M2 12h20"/>
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" x2="12" y1="19" y2="22"/>
       </svg>
     ),
     demoLink: null,
+  },
+  {
+    title: "Brotherhood Clothing",
+    subtitle: "Luxury Multi-Vendor Fashion Marketplace",
+    desc: "A full-stack luxury fashion marketplace connecting premium boutiques across Palanpur, featuring vendor registration, Google OAuth authentication, admin approval, shop profiles, follow system, analytics, and secure REST APIs.",
+    tech: ["React.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "Supabase", "PostgreSQL", "JWT", "Google OAuth", "Vercel"],
+    color: "#D4AF37",
+    glow: "#8B5CF6",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" x2="21" y1="6" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+    ),
+    demoLink: "https://brotherhood-clothing.vercel.app/",
   },
   {
     title: "Planto.",
@@ -462,7 +478,7 @@ function ProjectPreview({ project }) {
         </div>
       </div>
     );
-  } else if (project.title === "Ice Cream Web") {
+  } else if (project.title === "ZENiX") {
     return (
       <div className="browser-mockup" style={{ borderColor: project.color + "25" }}>
         <div className="browser-header">
@@ -471,29 +487,65 @@ function ProjectPreview({ project }) {
             <span className="dot yellow"></span>
             <span className="dot green"></span>
           </div>
-          <div className="browser-bar">icecreamweb.local</div>
+          <div className="browser-bar">zenix.assistant.local</div>
         </div>
-        <div className="browser-content icecream-mock">
-          <div className="mock-shop-nav">
-            <span className="logo">🍦 Sweet Delights</span>
-            <div className="nav-items">
-              <span className="item">Catalog</span>
-              <span className="item active" style={{ color: "var(--preview-accent)" }}>Cart (3)</span>
+        <div className="browser-content zenix-mock" style={{ background: "linear-gradient(180deg, rgba(2, 6, 23, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%)", padding: "12px", display: "flex", flexDirection: "column", gap: "8px", height: "100%", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(14,165,233,0.2)", paddingBottom: "6px" }}>
+            <span style={{ fontSize: "11px", fontWeight: 800, color: "#38bdf8", letterSpacing: "0.08em", display: "flex", alignItems: "center", gap: "6px" }}>
+              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#38bdf8", boxShadow: "0 0 8px #38bdf8" }}></span>
+              ZENiX AI ASSISTANT
+            </span>
+            <span style={{ fontSize: "8px", background: "rgba(14,165,233,0.15)", color: "#38bdf8", border: "1px solid rgba(14,165,233,0.3)", padding: "2px 6px", borderRadius: "100px", fontWeight: 700 }}>Voice &amp; Vision Active</span>
+          </div>
+          <div style={{ display: "flex", gap: "10px", alignItems: "center", flex: 1, justifyContent: "space-around" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "3px", height: "28px" }}>
+              {[12, 24, 18, 28, 14, 26, 10].map((h, idx) => (
+                <div key={idx} style={{ width: "3px", height: `${h}px`, background: "#38bdf8", borderRadius: "2px", animation: `pulseGlow ${0.8 + idx * 0.2}s infinite alternate` }} />
+              ))}
+            </div>
+            <div style={{ background: "rgba(14,165,233,0.08)", border: "1px dashed rgba(14,165,233,0.4)", borderRadius: "8px", padding: "6px 10px", textAlign: "center" }}>
+              <div style={{ fontSize: "8px", color: "#38bdf8", fontWeight: 700 }}>Vision Engine</div>
+              <div style={{ fontSize: "7px", color: "#94a3b8" }}>Face Detected [98.4%]</div>
             </div>
           </div>
-          <div className="icecream-showcase">
-            <div className="icecream-card">
-              <div className="icecream-cone"></div>
-              <span className="icecream-name">Strawberry Cup</span>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "8px", color: "#94a3b8", background: "rgba(255,255,255,0.03)", padding: "4px 8px", borderRadius: "6px" }}>
+            <span style={{ color: "#38bdf8", fontFamily: "monospace" }}>&gt; "Execute smart automation..."</span>
+            <span style={{ color: "#10b981", fontWeight: 700 }}>Listening 🎙️</span>
+          </div>
+        </div>
+      </div>
+    );
+  } else if (project.title === "Brotherhood Clothing") {
+    return (
+      <div className="browser-mockup" style={{ borderColor: project.color + "25" }}>
+        <div className="browser-header">
+          <div className="browser-dots">
+            <span className="dot red"></span>
+            <span className="dot yellow"></span>
+            <span className="dot green"></span>
+          </div>
+          <div className="browser-bar">brotherhood-clothing.vercel.app</div>
+        </div>
+        <div className="browser-content brotherhood-mock" style={{ background: "linear-gradient(180deg, rgba(10, 8, 4, 0.95) 0%, rgba(24, 20, 10, 0.95) 100%)", padding: "12px", display: "flex", flexDirection: "column", gap: "8px", height: "100%", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(212,175,55,0.2)", paddingBottom: "6px" }}>
+            <span style={{ fontSize: "11px", fontWeight: 800, color: "#D4AF37", letterSpacing: "0.05em", display: "flex", alignItems: "center", gap: "4px" }}>💎 BROTHERHOOD</span>
+            <span style={{ fontSize: "8px", background: "rgba(212,175,55,0.15)", color: "#D4AF37", border: "1px solid rgba(212,175,55,0.3)", padding: "2px 6px", borderRadius: "100px", fontWeight: 700 }}>Palanpur Luxury</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", flex: 1, alignItems: "center" }}>
+            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.2)", borderRadius: "8px", padding: "8px", textAlign: "left" }}>
+              <div style={{ fontSize: "9px", fontWeight: 700, color: "#f1f5f9" }}>Royal Boutique</div>
+              <div style={{ fontSize: "7px", color: "#94a3b8" }}>Verified Founder · 4.9★</div>
+              <div style={{ fontSize: "8px", color: "#D4AF37", fontWeight: 700, marginTop: "4px" }}>240+ Looks</div>
             </div>
-            <div className="icecream-card">
-              <div className="icecream-cone chocolate"></div>
-              <span className="icecream-name">Choco Waffle</span>
+            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "8px", padding: "8px", textAlign: "left" }}>
+              <div style={{ fontSize: "9px", fontWeight: 700, color: "#f1f5f9" }}>Heritage Clothiers</div>
+              <div style={{ fontSize: "7px", color: "#94a3b8" }}>Multi-Vendor · Premium</div>
+              <div style={{ fontSize: "8px", color: "#38bdf8", fontWeight: 700, marginTop: "4px" }}>Admin Approved ✓</div>
             </div>
           </div>
-          <div className="models-badge">
-            <span className="lbl">Django Models</span>
-            <span className="val">IceCream · Order · OrderItem · Contact</span>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "8px", color: "#94a3b8" }}>
+            <span>OAuth 2.0 Auth</span>
+            <span style={{ color: "#10b981", fontWeight: 600 }}>● Multi-Vendor Active</span>
           </div>
         </div>
       </div>
@@ -688,11 +740,13 @@ function Terminal() {
       let out = "";
       
       if (c === "help") {
-        out = "Commands available: help, whoami, skills, hack, neofetch, clear, theme [blue|emerald|pink]";
+        out = "Commands available: help, whoami, skills, projects, hack, neofetch, clear, theme [blue|emerald|pink]";
       } else if (c === "whoami") {
-        out = "Name: Gauswami Ashish Devpuri | Rank: Student CE Engineer | Focus: Intelligent SaaS Systems, Cloud APIs & Cyber Defense.";
+        out = "Name: Gauswami Ashish Devpuri | Rank: Student CE Engineer | Focus: Intelligent SaaS Systems, Voice & Vision AI, and Full Stack Platforms.";
       } else if (c === "skills") {
-        out = "AI Modules (82%) | Full Stack Modules (88%) | Cloud Pipelines (75%) | Security Operations (70%)";
+        out = "AI & LLMs (82%) | Full Stack Dev (88%) | Backend & DB (80%) | Cybersecurity (70%) | Cloud & DevOps (75%) | UI/UX (85%)";
+      } else if (c === "projects") {
+        out = "1. NagrikSetu (Smart Civic SaaS Platform)\n2. ZENiX (AI-Powered Voice & Vision Assistant)\n3. Brotherhood Clothing (Luxury Multi-Vendor Fashion Marketplace)\n4. Planto. (Interactive Botanical Storefront)";
       } else if (c === "hack") {
         out = "INITIALIZING DECRYPT PROTOCOL...\n[SYSTEM PORT 443 OPEN]\nBYPASSING FIREWALL DEFENSES...\nACCESS GRANTED. Ashish Devpuri core database terminal online.";
       } else if (c === "neofetch") {
