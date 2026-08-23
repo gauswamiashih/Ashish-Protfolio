@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Planto from "./Planto.jsx";
+import { submitContactMessage } from "./services/contactService.js";
 
 const NAV_LINKS = [
   { id: "hero", label: "Home" },
@@ -1043,9 +1044,37 @@ export default function Portfolio() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [heroVisible, setHeroVisible] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "", botField: "" });
+  const [contactStatus, setContactStatus] = useState("idle"); // "idle" | "submitting" | "success" | "error"
+  const [contactFeedback, setContactFeedback] = useState("");
   const [currentView, setCurrentView] = useState("portfolio");
   const [activeSection, setActiveSection] = useState("hero");
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    if (contactStatus === "submitting") return;
+
+    setContactStatus("submitting");
+    setContactFeedback("");
+    playSound("click");
+
+    try {
+      const result = await submitContactMessage(contactForm);
+
+      if (result.success) {
+        setContactStatus("success");
+        setContactFeedback(result.message || "Message sent successfully! I'll get back to you soon.");
+        setContactForm({ name: "", email: "", message: "", botField: "" });
+      } else {
+        setContactStatus("error");
+        setContactFeedback(result.error || "Unable to send your message. Please try again.");
+      }
+    } catch (err) {
+      console.error("Contact Form Error:", err);
+      setContactStatus("error");
+      setContactFeedback("Unable to send your message. Please try again.");
+    }
+  };
 
   const handleViewChange = (view) => {
     window.scrollTo(0, 0);
@@ -2234,31 +2263,96 @@ export default function Portfolio() {
             <p style={{ color: "#94a3b8", marginTop: "16px", fontSize: "16px" }}>Have an idea, a project, or just want to connect? Let's talk.</p>
           </div>
 
-          {sent ? (
-            <div className="glass-panel" style={{ borderRadius: "24px", padding: "64px", textAlign: "center", borderColor: "rgba(16,185,129,0.4)" }}>
+          {contactStatus === "success" ? (
+            <div className="glass-panel" style={{ borderRadius: "24px", padding: "64px 32px", textAlign: "center", borderColor: "rgba(16,185,129,0.4)" }}>
               <div style={{ fontSize: "56px", marginBottom: "20px", color: "#10b981", animation: "pulseGlow 2s infinite" }}>✓</div>
-              <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "26px", fontWeight: 800, color: "#f1f5f9", marginBottom: "8px" }}>Transmission Completed</h3>
-              <p style={{ color: "#94a3b8" }}>Your data packet has been successfully sent. I will reply within 24 hours.</p>
-              <div style={{ marginTop: "24px" }}>
-                <GlowBtn onClick={() => setSent(false)}>Send Another Message</GlowBtn>
+              <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "26px", fontWeight: 800, color: "#f1f5f9", marginBottom: "12px" }}>Transmission Completed</h3>
+              <p style={{ color: "#94a3b8", maxWidth: "480px", margin: "0 auto 24px", lineHeight: 1.6 }}>{contactFeedback}</p>
+              <div>
+                <GlowBtn onClick={() => { setContactStatus("idle"); setContactFeedback(""); }}>Send Another Message</GlowBtn>
               </div>
             </div>
           ) : (
             <form 
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }} 
+              onSubmit={handleContactSubmit} 
               className="glass-panel" 
-              style={{ borderRadius: "24px", padding: "48px" }}
+              style={{ borderRadius: "24px", padding: "48px 36px", position: "relative" }}
             >
+              {/* Anti-spam honeypot (hidden from real users) */}
+              <input 
+                type="text" 
+                name="botField" 
+                value={contactForm.botField} 
+                onChange={(e) => setContactForm({ ...contactForm, botField: e.target.value })} 
+                style={{ display: "none" }} 
+                tabIndex={-1} 
+                autoComplete="off" 
+              />
+
+              {contactStatus === "error" && contactFeedback && (
+                <div style={{ 
+                  background: "rgba(239,68,68,0.1)", 
+                  border: "1px solid rgba(239,68,68,0.3)", 
+                  color: "#fca5a5", 
+                  padding: "14px 18px", 
+                  borderRadius: "12px", 
+                  marginBottom: "24px",
+                  fontSize: "14px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px"
+                }}>
+                  <span style={{ fontSize: "16px" }}>⚠️</span>
+                  <span>{contactFeedback}</span>
+                </div>
+              )}
+
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginBottom: "20px" }}>
-                <input type="text" className="form-input" placeholder="Your Name" required />
-                <input type="email" className="form-input" placeholder="Your Email" required />
+                <input 
+                  type="text" 
+                  className="form-input" 
+                  placeholder="Your Name" 
+                  value={contactForm.name}
+                  onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                  disabled={contactStatus === "submitting"}
+                  required 
+                />
+                <input 
+                  type="email" 
+                  className="form-input" 
+                  placeholder="Your Email" 
+                  value={contactForm.email}
+                  onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                  disabled={contactStatus === "submitting"}
+                  required 
+                />
               </div>
-              <textarea className="form-input" placeholder="Your message..." required style={{ marginBottom: "28px" }} />
+              <textarea 
+                className="form-input" 
+                placeholder="Your message..." 
+                value={contactForm.message}
+                onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                disabled={contactStatus === "submitting"}
+                rows={5}
+                required 
+                style={{ marginBottom: "28px", minHeight: "120px", resize: "vertical" }} 
+              />
               
-              <GlowBtn primary type="submit">Send Message ↗</GlowBtn>
+              <GlowBtn 
+                primary 
+                type="submit" 
+                disabled={contactStatus === "submitting"}
+                style={{ 
+                  opacity: contactStatus === "submitting" ? 0.7 : 1, 
+                  cursor: contactStatus === "submitting" ? "not-allowed" : "pointer" 
+                }}
+              >
+                {contactStatus === "submitting" 
+                  ? "Sending..." 
+                  : contactStatus === "error" 
+                    ? "Try Again ↻" 
+                    : "Send Message ↗"}
+              </GlowBtn>
             </form>
           )}
 
