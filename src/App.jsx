@@ -14,38 +14,76 @@ const NAV_LINKS = [
 
 const SKILLS = [
   { 
-    cat: "Proficient", 
-    items: ["Python", "JavaScript", "Firebase", "Supabase", "SQLite", "REST APIs", "Git"], 
-    pct: 85, 
-    color: "#3b82f6",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-        <polyline points="22 4 12 14.01 9 11.01"/>
-      </svg>
-    )
-  },
-  { 
-    cat: "Familiar", 
-    items: ["React", "Node.js", "MySQL", "MongoDB", "Linux"], 
-    pct: 70, 
-    color: "#0ea5e9",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="12" x2="12" y1="8" y2="16"/>
-        <line x1="8" x2="16" y1="12" y2="12"/>
-      </svg>
-    )
-  },
-  { 
-    cat: "AI & Security", 
-    items: ["LLM / AI APIs", "Google Drive API", "Prompt Engineering"], 
-    pct: 80, 
+    cat: "AI & LLM APIs", 
+    items: ["OpenAI API", "Gemini", "ChatGPT", "Cloud", "Antigravity"], 
+    pct: 82, 
     color: "#8b5cf6",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/>
+        <path d="M12 14v6"/>
+        <path d="M9 17h6"/>
+        <path d="M6 8h12"/>
+      </svg>
+    )
+  },
+  { 
+    cat: "Full Stack Dev", 
+    items: ["React", "Next.js", "Node.js", "TypeScript", "Python", "HTML", "CSS", "Basic C"], 
+    pct: 88, 
+    color: "#3b82f6",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect width="18" height="12" x="3" y="4" rx="2" ry="2"/>
+        <line x1="2" x2="22" y1="20" y2="20"/>
+        <line x1="12" x2="12" y1="16" y2="20"/>
+      </svg>
+    )
+  },
+  { 
+    cat: "Backend & DB", 
+    items: ["Supabase", "PostgreSQL", "REST APIs"], 
+    pct: 80, 
+    color: "#0ea5e9",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+        <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+      </svg>
+    )
+  },
+  { 
+    cat: "Cybersecurity", 
+    items: ["Linux", "Network Security", "OWASP", "CTF Basics"], 
+    pct: 70, 
+    color: "#ef4444",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    )
+  },
+  { 
+    cat: "Cloud & DevOps", 
+    items: ["Git", "GitHub Actions", "Vercel", "Docker Basics"], 
+    pct: 75, 
+    color: "#10b981",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.42-1.01-1.04-1.88-1.8-2.58A5.99 5.99 0 0 0 6 12c0 .34.03.67.09 1-.9.64-1.59 1.58-1.93 2.66A3.5 3.5 0 0 0 7.5 19h10z"/>
+      </svg>
+    )
+  },
+  { 
+    cat: "UI/UX Systems", 
+    items: ["Tailwind CSS", "Framer Motion", "Figma", "GSAP"], 
+    pct: 85, 
+    color: "#ec4899",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/>
+        <path d="M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z"/>
       </svg>
     )
   }
