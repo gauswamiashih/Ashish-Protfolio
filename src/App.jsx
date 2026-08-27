@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Planto from "./Planto.jsx";
 import { submitContactMessage } from "./services/contactService.js";
 
@@ -389,7 +389,7 @@ function CountUpElement({ target, duration = 1500 }) {
   return <span ref={ref}>{count}</span>;
 }
 
-function SkillBar({ skill, delay }) {
+function SkillBar({ skill }) {
   const ref = useRef();
 
   return (
@@ -671,7 +671,7 @@ function ProjectsCarousel({ projects, onDemoClick }) {
   const startX = useRef(0);
   const scrollLeftStart = useRef(0);
 
-  const checkScroll = () => {
+  const checkScroll = useCallback(() => {
     if (!carouselRef.current) return;
     const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
     setCanScrollLeft(scrollLeft > 10);
@@ -682,7 +682,7 @@ function ProjectsCarousel({ projects, onDemoClick }) {
     const cardWidth = card ? card.offsetWidth + gap : clientWidth;
     const index = Math.round(scrollLeft / cardWidth);
     setActiveIndex(Math.min(Math.max(index, 0), projects.length - 1));
-  };
+  }, [projects.length]);
 
   useEffect(() => {
     const el = carouselRef.current;
@@ -694,7 +694,7 @@ function ProjectsCarousel({ projects, onDemoClick }) {
       el.removeEventListener("scroll", checkScroll);
       window.removeEventListener("resize", checkScroll);
     };
-  }, [projects.length]);
+  }, [checkScroll]);
 
   const scroll = (direction) => {
     if (!carouselRef.current) return;
@@ -868,7 +868,7 @@ function ProjectsCarousel({ projects, onDemoClick }) {
           userSelect: "none"
         }}
       >
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <div 
             key={p.title} 
             className="carousel-card-item"
@@ -1136,21 +1136,6 @@ export default function Portfolio() {
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
-  };
-
-  const bentoRef1 = useRef(null);
-  const bentoRef2 = useRef(null);
-  const bentoRef3 = useRef(null);
-  const bentoRef4 = useRef(null);
-  const bentoRef5 = useRef(null);
-  const bentoRef6 = useRef(null);
-
-  const handleBentoMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty("--mx", `${x}px`);
-    e.currentTarget.style.setProperty("--my", `${y}px`);
   };
 
   return currentView === "planto" ? (
@@ -2027,7 +2012,7 @@ export default function Portfolio() {
           </div>
           
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px" }}>
-            {SKILLS.map((s, i) => <SkillBar key={s.cat} skill={s} delay={i * 120} />)}
+            {SKILLS.map((s) => <SkillBar key={s.cat} skill={s} />)}
           </div>
         </div>
       </section>

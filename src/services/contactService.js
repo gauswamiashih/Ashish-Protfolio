@@ -1,4 +1,4 @@
-﻿import { saveMessageToSupabase, isSupabaseConfigured } from '../lib/supabase.js';
+import { saveMessageToSupabase, isSupabaseConfigured } from '../lib/supabase.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT_KEY = 'portfolio_last_contact_ts';
@@ -54,7 +54,7 @@ function checkRateLimit() {
         return { allowed: false, remaining };
       }
     }
-  } catch (e) {
+  } catch {
     // localStorage might be restricted in some browser settings
   }
   return { allowed: true };
@@ -63,7 +63,9 @@ function checkRateLimit() {
 function updateRateLimit() {
   try {
     localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
-  } catch (e) {}
+  } catch {
+    // ignore restricted localStorage write
+  }
 }
 
 /**
@@ -93,7 +95,7 @@ export async function submitContactMessage({ name, email, message, botField }) {
   // 3. Save to Supabase (if configured)
   if (isSupabaseConfigured) {
     try {
-      const { data, error } = await saveMessageToSupabase(payload);
+      const { error } = await saveMessageToSupabase(payload);
       if (error) {
         console.warn('Supabase save error:', error.message);
         errors.push(`Database: ${error.message}`);
@@ -150,7 +152,9 @@ export async function submitContactMessage({ name, email, message, botField }) {
         })
       });
       if (w3Res.ok) emailSent = true;
-    } catch (e) {}
+    } catch {
+      // ignore network errors for Web3Forms fallback
+    }
   }
 
   // Determine overall success

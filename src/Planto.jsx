@@ -215,7 +215,7 @@ export default function Planto({ onViewChange }) {
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
       osc.start();
       osc.stop(ctx.currentTime + 0.1);
-    } catch (e) {
+    } catch {
       // Audio block
     }
   };
@@ -234,7 +234,7 @@ export default function Planto({ onViewChange }) {
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
       osc.start();
       osc.stop(ctx.currentTime + 0.25);
-    } catch (e) {
+    } catch {
       // Audio block
     }
   };
