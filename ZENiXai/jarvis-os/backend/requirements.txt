@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pyautogui
+pydantic
+openai
+python-dotenv
+psutil
+pyttsx3
+SpeechRecognition
+Pillow

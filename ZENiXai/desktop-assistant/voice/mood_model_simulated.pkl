@@ -1,0 +1,17 @@
+from sklearn.ensemble import RandomForestClassifier
+import joblib
+
+# Dummy data: [feature1, feature2, feature3]
+X = [
+    [10, 1.0, 210],
+    [5, 0.8, 180],
+    [15, 1.5, 250],
+    [9, 1.2, 190]
+]
+y = ["happy", "confused", "happy", "neutral"]
+
+model = RandomForestClassifier()
+model.fit(X, y)
+
+joblib.dump(model, "mood_model_simulated.pkl")
+print("Model saved successfully ✅")

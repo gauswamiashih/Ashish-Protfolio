@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZENiX AI - Multi-Platform Smart Assistant Ecosystem</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- GSAP for Smooth Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="theme-siri">
+
+  <!-- Background Cyber Grid Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="digital-grid"></div>
+
+  <!-- HUD Container -->
+  <div id="hud-container">
+    
+    <!-- Top Header -->
+    <header class="hud-top hud-element">
+      <div class="brand-group">
+        <div className="logo-badge">⚡</div>
+        <div>
+          <div class="system-id">ZENiX AI // SYS.OP.v4.0.2</div>
+          <div class="subtitle-tag">MULTI-PLATFORM ECOSYSTEM</div>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span>SYSTEM ONLINE</span>
+      </div>
+      <div class="clock-display" id="hud-clock">00:00:00</div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="hud-main">
+      
+      <!-- Left Panel: Diagnostics & Ecosystem Routes -->
+      <aside class="hud-left hud-element">
+        <div class="panel-box">
+          <h3 class="panel-title">SYSTEM DIAGNOSTICS</h3>
+          <div class="data-row">
+            <span>CPU CORE 1</span>
+            <span id="cpu1" class="data-value">28%</span>
+          </div>
+          <div class="progress-bar"><div id="bar-cpu1" class="fill" style="width: 28%"></div></div>
+          
+          <div class="data-row" style="margin-top:8px;">
+            <span>CPU CORE 2</span>
+            <span id="cpu2" class="data-value">19%</span>
+          </div>
+          <div class="progress-bar"><div id="bar-cpu2" class="fill" style="width: 19%"></div></div>
+
+          <div class="data-row" style="margin-top:8px;">
+            <span>MEMORY CORE</span>
+            <span id="mem-usage" class="data-value">4.2 GB</span>
+          </div>
+          <div class="progress-bar"><div id="bar-mem" class="fill" style="width: 32%"></div></div>
+        </div>
+        
+        <div class="panel-box">
+          <h3 class="panel-title">ECOSYSTEM MODULES</h3>
+          <div class="module-row">
+            <span class="badge desktop">DESKTOP</span>
+            <span class="mod-desc">Tkinter + Node.js Exec</span>
+            <span class="mod-status">ACTIVE</span>
+          </div>
+          <div class="module-row">
+            <span class="badge web">WEB API</span>
+            <span class="mod-desc">Flask + HuggingFace</span>
+            <span class="mod-status">ACTIVE</span>
+          </div>
+          <div class="module-row">
+            <span class="badge jarvis">JARVIS OS</span>
+            <span class="mod-desc">FastAPI + PyAutoGUI</span>
+            <span class="mod-status">ACTIVE</span>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3 class="panel-title">3D ORB THEME</h3>
+          <div class="theme-grid">
+            <button class="theme-btn active" data-theme="siri">Siri Hybrid</button>
+            <button class="theme-btn" data-theme="alexa">Alexa Ring</button>
+            <button class="theme-btn" data-theme="nebula">Cyber Nebula</button>
+            <button class="theme-btn" data-theme="matrix">Emerald</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Stage: 3D Siri + Alexa Hybrid Orb & Visualizer -->
+      <section class="hud-center hud-element">
+        
+        <div class="orb-stage-wrapper">
+          <canvas id="orb-canvas" width="420" height="340"></canvas>
+          <div id="ai-status-badge" class="status-badge idle">
+            <span class="dot"></span>
+            <span id="status-text">IDLE</span>
+          </div>
+        </div>
+
+        <!-- Audio Waveform Spectrum Canvas -->
+        <div class="wave-visualizer-box">
+          <canvas id="voice-wave-canvas" width="460" height="50"></canvas>
+        </div>
+
+        <!-- AI Response Banner -->
+        <div class="subtitle-box">
+          <p id="ai-subtitle">Awaiting Voice or Text Input...</p>
+        </div>
+
+        <!-- Voice & Command Bar -->
+        <div class="interactive-bar">
+          <button id="btn-mic" class="mic-action-btn">🎤 SPEAK</button>
+          <input type="text" id="prompt-input" placeholder="Type command or query for ZENiX AI..." />
+          <button id="btn-send" class="send-action-btn">EXECUTE ➔</button>
+        </div>
+
+        <!-- Quick Command Pills -->
+        <div class="quick-pills">
+          <button class="preset-pill" data-cmd="Run full system diagnostic and check memory core health.">⚡ Diagnostics</button>
+          <button class="preset-pill" data-cmd="Play cyber synthwave ambient focus track.">🎵 Play Music</button>
+          <button class="preset-pill" data-cmd="Analyze speech audio feed sentiment score.">🧠 Sentiment AI</button>
+          <button class="preset-pill" data-cmd="Open code editor and arrange split windows for debugging.">🤖 OS Automation</button>
+        </div>
+
+      </section>
+
+      <!-- Right Panel: Routing Stream Logs & Persona Control -->
+      <aside class="hud-right hud-element">
+        
+        <div class="panel-box">
+          <h3 class="panel-title">AI PERSONA SELECTOR</h3>
+          <div class="mode-switch">
+            <button id="btn-jarvis" class="active-mode">JARVIS (MALE)</button>
+            <button id="btn-lady">LADY AI (FEMALE)</button>
+          </div>
+        </div>
+
+        <div class="panel-box log-panel">
+          <h3 class="panel-title">SYSTEM ROUTING LOGS</h3>
+          <div id="log-container" class="log-stream">
+            <div class="log-item ai">
+              <div class="log-head"><span>ZENiX AI Core</span><span>00:00:01</span></div>
+              <p>ZENiX AI multi-platform smart assistant initialized. Systems operational across Desktop, Web, and JarvisOS.</p>
+              <div class="log-foot"><span>📍 Neural Core</span><span>📊 POSITIVE (0.98)</span></div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="hud-bottom hud-element">
+      <div class="auth-status" id="auth-status">SYS.USER: GAUSWAMI // AUTHENTICATED</div>
+      <div class="bottom-nav">
+        <a href="index.html" class="nav-btn active">HUD PORTAL</a>
+        <a href="features.html" class="nav-btn">FEATURES</a>
+        <a href="demo.html" class="nav-btn">DEMO LAB</a>
+        <a href="login.html" class="nav-btn">LOGIN</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

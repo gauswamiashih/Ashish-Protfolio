@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZENiX - Smart Desktop Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Audiowide&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>ZENiX</h1>
+    <ul>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>ZENiX</h1>
+    <p>Your Smart Desktop Assistant</p>
+    <a href="features.html" class="cta-button">Explore Features</a>
+  </header>
+
+  <!-- Voice Section -->
+  <section class="voice">
+    <h2>Voice & Mood Detection</h2>
+    <button id="startMood" class="cta-button">🎤 Start Voice & Mood Detection</button>
+  </section>
+
+<div id="listeningModal">
+  <div class="modal-content">
+    🎤 Listening...
+    <p id="liveText" style="margin-top: 1rem; font-size: 1rem; color: #fff;"></p>
+  </div>
+</div>
+
+<div class="mood-box" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px cyan;
+  font-size: 1.1rem;
+  display:none;
+">
+  Mood: <span id="moodResult">--</span>
+</div>
+
+<button id="micButton">🎤</button>
+<script src="script.js"></script>
+
+
+  <footer class="footer">
+    <p>© 2025 Gauswami | ZENiX Project</p>
+    <p>Contact: gauswami@zenix.dev</p>
+  </footer>
+<button id="micButton">🎤</button>
+  <script src="script.js"></script>
+  <!-- Modal -->
+<div id="listeningModal">
+  <div class="modal-content">
+    🎤 Listening...
+  </div>
+</div>
+
+<button id="micButton">🎤</button>
+<script src="script.js"></script>
+
+</body>
+</html>

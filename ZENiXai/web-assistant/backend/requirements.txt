@@ -1,0 +1,8 @@
+Flask>=2.2.5
+Werkzeug>=2.2.5
+SpeechRecognition
+transformers
+torch
+emoji
+PyJWT
+Flask-SQLAlchemy

@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/desktop-assistant",
+    "${workspaceFolder}/desktop-assistant/scripts",
+    "${workspaceFolder}/web-assistant/backend",
+    "${workspaceFolder}/jarvis-os/backend"
+  ]
+}

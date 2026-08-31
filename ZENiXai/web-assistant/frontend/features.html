@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZENiX - Features</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <header>
+    <div class="brand">
+      <h1>ZENiX</h1>
+      <p>AI Mood & Weather</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="features.html" class="active">Features</a>
+      <a href="demo.html">Demo</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="auth-buttons">
+      <!-- Injected by JS -->
+    </div>
+  </header>
+
+  <main>
+    <div class="glass-panel" style="max-width: 800px; text-align: left;">
+      <h2 style="text-align: center;">Core Features</h2>
+      <p style="color:var(--text-secondary); text-align: center; margin-bottom: 3rem;">Discover what makes ZENiX powerful</p>
+
+      <div style="margin-bottom: 2rem; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--glass-border);">
+        <h3 style="color:var(--primary-color); margin-bottom: 0.5rem; font-size: 1.2rem;">🎙️ Voice-Activated Mood Detection</h3>
+        <p style="color:var(--text-secondary); line-height: 1.6;">Utilizes advanced Speech Recognition and HuggingFace Sentiment Analysis to determine if you are Happy, Sad, or Neutral directly from your voice tone and words.</p>
+      </div>
+
+      <div style="margin-bottom: 2rem; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--glass-border);">
+        <h3 style="color:var(--primary-color); margin-bottom: 0.5rem; font-size: 1.2rem;">☁️ Real-Time Local Weather</h3>
+        <p style="color:var(--text-secondary); line-height: 1.6;">Integrates with OpenWeatherMap API to instantly fetch your exact local weather conditions based on your browser's geolocation.</p>
+      </div>
+
+      <div style="margin-bottom: 2rem; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--glass-border);">
+        <h3 style="color:var(--primary-color); margin-bottom: 0.5rem; font-size: 1.2rem;">🔒 Secure Authentication</h3>
+        <p style="color:var(--text-secondary); line-height: 1.6;">Your account is protected by industry-standard JWT (JSON Web Tokens) and secure password hashing via Werkzeug Security.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ZENiX. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

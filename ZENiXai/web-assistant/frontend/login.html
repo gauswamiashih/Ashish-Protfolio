@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZENiX - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <header>
+    <div class="brand">
+      <h1>ZENiX</h1>
+      <p>AI Mood & Weather</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="demo.html">Demo</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="auth-buttons">
+      <!-- Handled by script.js -->
+    </div>
+  </header>
+
+  <main>
+    <div class="glass-panel" style="max-width: 450px;">
+      <h2>Welcome Back</h2>
+      <p style="color:var(--text-secondary); margin-bottom: 2rem;">Log in to access your dashboard</p>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required placeholder="Enter username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Enter password" />
+        </div>
+        <button type="submit" style="width: 100%;">Login</button>
+      </form>
+      
+      <div id="loginMessage" style="margin-top: 1.5rem; text-align: center;"></div>
+      
+      <p style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+        Don't have an account? <a href="signup.html" style="color: var(--primary-color); text-decoration: none;">Sign Up</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ZENiX. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZENiX Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>ZENiX Dashboard</h1>
+    <p>Welcome back, Gauswami!</p>
+  </header>
+
+  <main class="grid-container">
+    <section class="card mood">
+      <h2>🧠 Mood Status</h2>
+      <p id="mood">You sound focused today 😌</p>
+    </section>
+
+    <section class="card voice-log">
+      <h2>🎙️ Voice Commands</h2>
+      <ul id="voice-log">
+        <li>“Open folder”</li>
+        <li>“Search file”</li>
+        <li>“Create folder”</li>
+      </ul>
+    </section>
+
+    <section class="card weather">
+      <h2>🌦️ Weather</h2>
+      <p id="weather">Mahesana: 32°C, Sunny</p>
+    </section>
+
+    <section class="card file-manager">
+      <h2>📂 File Manager</h2>
+      <button onclick="launchFileManager()">Launch</button>    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 ZENiX by Gauswami</p>
+  </footer>
+<button id="micButton">🎤</button>
+
+  <script>
+    function openFileManager() {
+      alert("Launching File Manager... (Python backend will handle this)");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZENiX - Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <header>
+    <div class="brand">
+      <h1>ZENiX</h1>
+      <p>AI Mood & Weather</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="demo.html" class="active">Demo</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="auth-buttons">
+      <!-- Injected by JS -->
+    </div>
+  </header>
+
+  <main>
+    <div class="glass-panel" style="max-width: 800px;">
+      <h2>Interactive Demo</h2>
+      <p style="color:var(--text-secondary); margin-bottom: 2rem;">Experience the power of ZENiX right here in your browser.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap: 2rem; justify-content: center;">
+        
+        <div style="flex:1; min-width:300px; background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 16px; border: 1px solid var(--glass-border);">
+          <h3 style="margin-bottom: 1rem; color:var(--text-primary);">Mood Engine</h3>
+          <p style="font-size: 0.9rem; color:var(--text-secondary); margin-bottom: 1.5rem;">Say something like "I am having a fantastic day!" or "I feel very sad today".</p>
+          <button id="startRecording">Start Recording</button>
+          <div id="moodResult"></div>
+        </div>
+
+        <div style="flex:1; min-width:300px; background: rgba(0,0,0,0.2); padding: 2rem; border-radius: 16px; border: 1px solid var(--glass-border);">
+          <h3 style="margin-bottom: 1rem; color:var(--text-primary);">Weather Engine</h3>
+          <p style="font-size: 0.9rem; color:var(--text-secondary); margin-bottom: 1.5rem;">Click below to grant location access and see the current weather.</p>
+          <button id="fetchWeather" class="outline">Fetch Weather</button>
+          <div id="weatherDetails"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ZENiX. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

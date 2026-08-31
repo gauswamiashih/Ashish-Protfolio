@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Planto from "./Planto.jsx";
+import Zenix from "./Zenix.jsx";
+import PortfolioChatbot from "./PortfolioChatbot.jsx";
 import { submitContactMessage } from "./services/contactService.js";
 
 const NAV_LINKS = [
@@ -107,12 +109,12 @@ const PROJECTS = [
     demoLink: "https://nagriksetu-main.vercel.app/",
   },
   {
-    title: "ZENiX",
-    subtitle: "AI-Powered Voice & Vision Assistant",
-    desc: "An intelligent desktop assistant integrating speech recognition, computer vision, and AI interaction for smart automation, face detection, and real-time voice commands.",
-    tech: ["Python", "AI/ML", "Computer Vision", "Speech Recognition", "Voice Assistant", "OpenCV", "PyAudio", "Smart Automation"],
-    color: "#0ea5e9",
-    glow: "#0284c7",
+    title: "ZENiX AI",
+    subtitle: "AI-Powered Voice & 3D Assistant",
+    desc: "An intelligent multi-platform assistant integrating a 3D Siri + Alexa hybrid visual orb, speech sentiment recognition, OS task automation, and live interactive voice playground.",
+    tech: ["React", "Python", "Flask", "FastAPI", "3D Canvas", "Web Speech API", "PyAutoGUI", "Hugging Face"],
+    color: "#a855f7",
+    glow: "#ec4899",
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
@@ -120,7 +122,7 @@ const PROJECTS = [
         <line x1="12" x2="12" y1="19" y2="22"/>
       </svg>
     ),
-    demoLink: null,
+    demoLink: "zenix-trigger",
   },
   {
     title: "Brotherhood Clothing",
@@ -621,7 +623,7 @@ function ProjectCard({ project, onDemoClick }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
         <div style={{ fontSize: "28px", color: project.color, filter: `drop-shadow(0 0 10px ${project.color}50)` }}>{project.icon}</div>
         <span style={{ fontSize: "9px", color: project.color, border: `1px solid ${project.color}25`, background: `${project.color}08`, padding: "4px 10px", borderRadius: "100px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-          {project.demoLink === "planto-trigger" ? "UI DESIGN MOCKUP" : "WEB APPLICATION"}
+          {project.demoLink === "planto-trigger" ? "UI DESIGN MOCKUP" : project.demoLink === "zenix-trigger" ? "3D AI PORTAL" : "WEB APPLICATION"}
         </span>
       </div>
 
@@ -636,13 +638,13 @@ function ProjectCard({ project, onDemoClick }) {
       
       <div style={{ display: "flex", gap: "12px" }}>
         {project.demoLink && (
-          project.demoLink === "planto-trigger" ? (
+          (project.demoLink === "planto-trigger" || project.demoLink === "zenix-trigger") ? (
             <button 
-              onClick={(e) => { e.preventDefault(); onDemoClick?.(); }}
+              onClick={(e) => { e.preventDefault(); onDemoClick?.(project); }}
               style={{ display: "block", textAlign: "center", textDecoration: "none", flex: 1, padding: "12px", borderRadius: "12px", background: `${project.color}20`, color: project.color, border: `1px solid ${project.color}35`, fontFamily: "'Space Grotesk', sans-serif", fontWeight: 600, fontSize: "13px", cursor: "pointer", transition: "all 0.3s", outline: "none" }}
               onMouseEnter={e => { e.target.style.background = project.color + "30"; }}
               onMouseLeave={e => { e.target.style.background = project.color + "20"; }}>
-              Interactive UI ↗
+              Launch 3D Portal ↗
             </button>
           ) : (
             <a href={project.demoLink} target="_blank" rel="noopener noreferrer" style={{ display: "block", textAlign: "center", textDecoration: "none", flex: 1, padding: "12px", borderRadius: "12px", background: `${project.color}20`, color: project.color, border: `1px solid ${project.color}35`, fontFamily: "'Space Grotesk', sans-serif", fontWeight: 600, fontSize: "13px", cursor: "pointer", transition: "all 0.3s" }}
@@ -1140,6 +1142,8 @@ export default function Portfolio() {
 
   return currentView === "planto" ? (
     <Planto onViewChange={handleViewChange} />
+  ) : currentView === "zenix" ? (
+    <Zenix onClose={() => handleViewChange("portfolio")} />
   ) : (
     <div className={`theme-${theme}`} style={{ background: "#020408", minHeight: "100vh", color: "#fff", fontFamily: "'Space Grotesk', sans-serif", overflowX: "hidden", position: "relative" }}>
       
@@ -2020,7 +2024,13 @@ export default function Portfolio() {
       {/* PROJECTS CAROUSEL */}
       <section id="projects" style={{ padding: "120px 8%", overflow: "hidden" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <ProjectsCarousel projects={PROJECTS} onDemoClick={() => handleViewChange("planto")} />
+          <ProjectsCarousel projects={PROJECTS} onDemoClick={(proj) => {
+            if (proj?.demoLink === "zenix-trigger") {
+              handleViewChange("zenix");
+            } else {
+              handleViewChange("planto");
+            }
+          }} />
         </div>
       </section>
 
@@ -2388,6 +2398,12 @@ export default function Portfolio() {
         </div>
         <div style={{ color: "#fbbf24", fontSize: "11px", letterSpacing: "0.08em", fontWeight: 700 }}>B.TECH · COMPUTER ENGINEERING · GANPAT UNIVERSITY</div>
       </footer>
+
+      {/* PORTFOLIO AI CHATBOT WIDGET */}
+      <PortfolioChatbot 
+        onOpenZenix={() => handleViewChange("zenix")} 
+        onScrollToSection={scrollTo} 
+      />
 
     </div>
   );
