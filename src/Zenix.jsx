@@ -212,7 +212,70 @@ export default function Zenix({ onClose }) {
       ctx.fillStyle = auraGradient;
       ctx.fill();
 
-      // 3. Render 3D Sphere Particles
+      // 3. Draw Intersecting Fluid Siri Ribbon Waves
+      ctx.save();
+      const ribbonColors = [
+        { start: "#ec4899", end: "#f43f5e", angle: 0 },
+        { start: "#06b6d4", end: "#3b82f6", angle: Math.PI / 3 },
+        { start: "#10b981", end: "#34d399", angle: (2 * Math.PI) / 3 },
+        { start: "#a855f7", end: "#e100ff", angle: Math.PI },
+        { start: "#f59e0b", end: "#ec4899", angle: (4 * Math.PI) / 3 }
+      ];
+
+      ribbonColors.forEach((ribbon, idx) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ribbon.angle + time * 0.35 * (idx % 2 === 0 ? 1 : -1));
+
+        ctx.beginPath();
+        const points = 45;
+        const radius = baseRadius * 0.85;
+
+        for (let i = 0; i <= points; i++) {
+          const t = (i / points) * 2 - 1;
+          const x = t * radius;
+          const clipEnvelope = Math.sqrt(Math.max(0, 1 - t * t));
+          const wave1 = Math.sin(t * 5 + time * 3.5 + idx * 1.2) * (18 + Math.sin(time * 2) * 5) * clipEnvelope;
+          const wave2 = Math.cos(t * 3 - time * 2.5 + idx) * 12 * clipEnvelope;
+          const y = wave1 + wave2;
+
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        const grad = ctx.createLinearGradient(-radius, 0, radius, 0);
+        grad.addColorStop(0, ribbon.start);
+        grad.addColorStop(0.5, ribbon.end);
+        grad.addColorStop(1, ribbon.start);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 3.5;
+        ctx.globalCompositeOperation = "lighter";
+        ctx.shadowColor = ribbon.start;
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.restore();
+
+      // 4. Draw Translucent Siri Glass Sphere Rim
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, baseRadius * 0.92, 0, Math.PI * 2);
+      const glassRimGrad = ctx.createConicGradient(time * 0.5, cx, cy);
+      glassRimGrad.addColorStop(0, "#00f2fe");
+      glassRimGrad.addColorStop(0.25, "#a855f7");
+      glassRimGrad.addColorStop(0.5, "#e100ff");
+      glassRimGrad.addColorStop(0.75, "#10b981");
+      glassRimGrad.addColorStop(1, "#00f2fe");
+      ctx.strokeStyle = glassRimGrad;
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = "#00f2fe";
+      ctx.shadowBlur = 15;
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Render 3D Sphere Particles
       const rotY = time * 0.4;
       const rotX = Math.sin(time * 0.2) * 0.3;
 
@@ -576,8 +639,12 @@ export default function Zenix({ onClose }) {
 
             {activeTab === "playground" && (
               <div className="zenix-playground-view">
-                <div className="zenix-orb-container">
-                  <canvas ref={orbCanvasRef} width={420} height={340} className="zenix-orb-canvas" />
+                <div className="zenix-hero-banner">
+                  <canvas ref={orbCanvasRef} width={440} height={310} className="zenix-orb-canvas" />
+                  <div className="zenix-hero-brand">
+                    <h1 className="zenix-hero-title">EZENiX AI</h1>
+                    <span className="zenix-hero-tagline">INTELLIGENCE. AUTOMATED.</span>
+                  </div>
                   <div className={`zenix-status-badge status-${aiStatus}`}>
                     <span className="pulse-indicator"></span>
                     {aiStatus.toUpperCase()}
