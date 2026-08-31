@@ -386,8 +386,8 @@ form button:hover {
   font-family: 'Audiowide', sans-serif;
   font-size: 2rem;
   background: linear-gradient(90deg, #00f5ff, #ff00ff);
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
   font-weight: bold;
   letter-spacing: 3px;
