@@ -204,6 +204,14 @@ canvas#bg-canvas {
   color: #9ca3af;
 }
 
+.data-row-mt {
+  margin-top: 8px;
+}
+
+#bar-cpu1 { width: 28%; }
+#bar-cpu2 { width: 19%; }
+#bar-mem { width: 32%; }
+
 .data-value {
   color: #fff;
   font-weight: bold;
