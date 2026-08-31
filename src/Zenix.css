@@ -120,6 +120,8 @@
   letter-spacing: 2px;
   background: linear-gradient(90deg, #ffffff, var(--accent-glow));
   -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   -webkit-text-fill-color: transparent;
   margin: 0;
 }
