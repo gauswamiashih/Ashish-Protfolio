@@ -82,6 +82,7 @@ body {
   align-items: center;
   padding: 1.2rem 3rem;
   background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(0, 255, 255, 0.2);
   position: sticky;

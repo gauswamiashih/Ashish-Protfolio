@@ -98,6 +98,7 @@ canvas#bg-canvas {
   align-items: center;
   padding: 10px 24px;
   background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: var(--border);
   border-radius: 12px;
@@ -178,6 +179,7 @@ canvas#bg-canvas {
 .panel-box {
   background: var(--glass-bg);
   border: var(--border);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   padding: 14px;
   border-radius: 12px;
@@ -276,6 +278,7 @@ canvas#bg-canvas {
   align-items: center;
   justify-content: center;
   background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: var(--border);
   border-radius: 14px;
