@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./PortfolioChatbot.css";
 
 // Knowledge Base for Portfolio Q&A
@@ -9,8 +9,23 @@ const KNOWLEDGE_BASE = [
     action: { type: "scroll", target: "about" }
   },
   {
+    keywords: ["internship", "internships", "experience", "pynexia", "swynex", "cohort"],
+    response: "Ashish is currently completing two hands-on internships: AI & ML Intern at Pynexia Tech Cohort (Classical AI, BFS/A*, Minimax in Python) and Data Science & ML Pipeline Intern at SWYNEX (EDA & leak-free scikit-learn pipeline on Telco Churn).",
+    action: { type: "scroll", target: "internships" }
+  },
+  {
+    keywords: ["udanpath", "exam", "career", "gate", "upsc", "counselor", "aspirant"],
+    response: "UDANPATH (उड़ान पथ) is Ashish's AI Career Counselor & Exam Navigator built with Next.js 16, Supabase, and Google Gemini AI. It features a 0–100% exam eligibility engine, 50+ exams, Student DNA & ATS scanner, RBAC portals, and a 1-click Guest Demo at udanpath.vercel.app!",
+    action: { type: "scroll", target: "projects" }
+  },
+  {
+    keywords: ["findit", "lost", "found", "clip", "haversine"],
+    response: "FindIt AI is Ashish's Smart Lost & Found platform powered by OpenAI CLIP ViT-B/32 multimodal embeddings, Haversine geolocation search, Celery/Redis workers, QR item tags, and real-time WebSocket chat!",
+    action: { type: "findit" }
+  },
+  {
     keywords: ["project", "projects", "work", "nagriksetu", "brotherhood", "planto", "portfolio"],
-    response: "Ashish has built impressive projects including NagrikSetu (Smart Civic SaaS Platform), ZENiX AI (3D Voice & OS Assistant), Brotherhood Clothing (Multi-Vendor Fashion Marketplace), and Planto.",
+    response: "Ashish has built impressive projects including UDANPATH (AI Career Counselor & Exam Navigator), FindIt AI (Smart Multimodal Lost & Found), NagrikSetu (Smart Civic SaaS Platform), ZENiX AI (3D Voice & OS Assistant), Brotherhood Clothing, and Planto.",
     action: { type: "scroll", target: "projects" }
   },
   {
@@ -19,8 +34,8 @@ const KNOWLEDGE_BASE = [
     action: { type: "zenix" }
   },
   {
-    keywords: ["skill", "skills", "tech", "stack", "react", "python", "node"],
-    response: "His core tech stack includes React, Next.js, Node.js, TypeScript, Python, Supabase, PostgreSQL, Tailwind CSS, REST APIs, and AI/LLM API integration.",
+    keywords: ["skill", "skills", "tech", "stack", "react", "python", "node", "fastapi", "pytorch", "docker"],
+    response: "His stack spans AI & ML (PyTorch, OpenAI CLIP, Gemini API, Scikit-Learn), Full-Stack (React 19, Next.js 16, TypeScript, FastAPI, Node/Express, Flask), Data & Realtime (PostgreSQL, Supabase, Celery, Redis, WebSockets), Cybersecurity (CLLMSP, OWASP, JWT), and DevOps (Docker, GitHub Actions, Pytest).",
     action: { type: "scroll", target: "skills" }
   },
   {
@@ -99,7 +114,7 @@ const CuteBotIcon = ({ size = 32 }) => (
   </svg>
 );
 
-export default function PortfolioChatbot({ onOpenZenix, onScrollToSection }) {
+export default function PortfolioChatbot({ onOpenZenix, onOpenFindIt, onScrollToSection }) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
@@ -170,6 +185,9 @@ export default function PortfolioChatbot({ onOpenZenix, onScrollToSection }) {
     if (!action) return;
     if (action.type === "zenix") {
       onOpenZenix?.();
+      setIsOpen(false);
+    } else if (action.type === "findit") {
+      onOpenFindIt?.();
       setIsOpen(false);
     } else if (action.type === "scroll" && action.target) {
       onScrollToSection?.(action.target);
@@ -246,7 +264,9 @@ export default function PortfolioChatbot({ onOpenZenix, onScrollToSection }) {
                   >
                     {msg.action.type === "zenix"
                       ? "⚡ Launch ZENiX 3D Portal ↗"
-                      : `View ${msg.action.target.toUpperCase()} ➔`}
+                      : msg.action.type === "findit"
+                        ? "🔍 Explore FindIt AI ↗"
+                        : `View ${msg.action.target.toUpperCase()} ➔`}
                   </button>
                 )}
                 <span className="msg-time">{msg.time}</span>
@@ -268,17 +288,20 @@ export default function PortfolioChatbot({ onOpenZenix, onScrollToSection }) {
             <button onClick={() => handleSendMessage("Tell me about projects")}>
               🚀 Projects
             </button>
+            <button onClick={() => handleSendMessage("Tell me about UDANPATH")}>
+              🎓 UDANPATH
+            </button>
+            <button onClick={() => handleSendMessage("Tell me about FindIt AI")}>
+              🔍 FindIt AI
+            </button>
+            <button onClick={() => handleSendMessage("Show internships")}>
+              💼 Internships
+            </button>
             <button onClick={() => handleSendMessage("What are your skills?")}>
               💻 Skills
             </button>
-            <button onClick={() => handleSendMessage("Show certifications")}>
-              📜 Certs
-            </button>
             <button onClick={() => handleSendMessage("Launch ZENiX 3D AI")}>
               ⚡ ZENiX AI
-            </button>
-            <button onClick={() => handleSendMessage("How to contact Ashish?")}>
-              ✉️ Contact
             </button>
           </div>
 
