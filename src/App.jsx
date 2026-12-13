@@ -1,347 +1,13 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
+import "./App.css";
 import PortfolioChatbot from "./PortfolioChatbot.jsx";
 import { submitContactMessage } from "./services/contactService.js";
+import { NAV_LINKS, SKILLS, PROJECTS, INTERNSHIPS, CERTS } from "./data/portfolioData.jsx";
 
 const Planto = lazy(() => import("./Planto.jsx"));
 const Zenix = lazy(() => import("./Zenix.jsx"));
 const FindIt = lazy(() => import("./FindIt.jsx"));
 const ProjectDetails = lazy(() => import("./ProjectDetails.jsx"));
-
-const NAV_LINKS = [
-  { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "internships", label: "Internships" },
-  { id: "certs", label: "Certs" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" }
-];
-
-const SKILLS = [
-  { 
-    cat: "AI, Multimodal & ML", 
-    items: ["OpenAI CLIP", "PyTorch", "Google Gemini API", "Hugging Face", "Scikit-Learn", "BFS / A* / Minimax"], 
-    level: "Production",
-    usage: "4+ AI/ML Apps",
-    color: "#8b5cf6",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/>
-        <path d="M12 14v6"/>
-        <path d="M9 17h6"/>
-        <path d="M6 8h12"/>
-      </svg>
-    )
-  },
-  { 
-    cat: "Full-Stack Engineering", 
-    items: ["React 19", "Next.js 16", "TypeScript", "FastAPI", "Node.js / Express", "Flask", "Python", "Vite"], 
-    level: "Core Stack",
-    usage: "6 Projects",
-    color: "#3b82f6",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect width="18" height="12" x="3" y="4" rx="2" ry="2"/>
-        <line x1="2" x2="22" y1="20" y2="20"/>
-        <line x1="12" x2="12" y1="16" y2="20"/>
-      </svg>
-    )
-  },
-  { 
-    cat: "Backend, Data & Realtime", 
-    items: ["PostgreSQL", "Supabase & RLS", "SQLAlchemy", "Celery & Redis", "WebSockets", "REST APIs", "Pandas / EDA"], 
-    level: "Production",
-    usage: "5+ Backends",
-    color: "#0ea5e9",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <ellipse cx="12" cy="5" rx="9" ry="3"/>
-        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-        <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
-      </svg>
-    )
-  },
-  { 
-    cat: "Cybersecurity & Auth", 
-    items: ["CLLMSP", "JWT & Google OAuth", "OWASP", "Rate Limiting", "MIME / PIL Safety", "Linux"], 
-    level: "Certified",
-    usage: "2nd @ Hackathon",
-    color: "#ef4444",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      </svg>
-    )
-  },
-  { 
-    cat: "Cloud, DevOps & Testing", 
-    items: ["Docker & Compose", "GitHub Actions CI", "Pytest (62+)", "Vercel", "Nginx", "Git"], 
-    level: "Production",
-    usage: "CI/CD Ready",
-    color: "#10b981",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.42-1.01-1.04-1.88-1.8-2.58A5.99 5.99 0 0 0 6 12c0 .34.03.67.09 1-.9.64-1.59 1.58-1.93 2.66A3.5 3.5 0 0 0 7.5 19h10z"/>
-      </svg>
-    )
-  },
-  { 
-    cat: "UI/UX, Maps & 3D", 
-    items: ["Tailwind CSS v4", "shadcn/ui", "Framer Motion", "Leaflet & OSM", "3D Canvas", "Web Speech API", "PWA"], 
-    level: "Core Stack",
-    usage: "6 Projects",
-    color: "#ec4899",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/>
-        <path d="M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8Z"/>
-      </svg>
-    )
-  }
-];
-
-const PROJECTS = [
-  {
-    title: "UDANPATH",
-    subtitle: "AI Career Counselor & Exam Navigator",
-    category: "AI / ML",
-    impact: "50+ Exams · 1-Click Guest Demo · Gemini AI",
-    desc: "Personalized AI career counselor and exam eligibility navigator for Indian aspirants. Features a multi-dimensional 0–100% eligibility engine, 50+ national/state exams, Student DNA & ATS scanner, Gemini AI guide, RBAC portals, and 1-click Guest Demo.",
-    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Supabase", "PostgreSQL", "Google Gemini AI", "Framer Motion", "PWA"],
-    color: "#f97316",
-    glow: "#f59e0b",
-    badge: "AI EDTECH PLATFORM",
-    portalTrigger: "details",
-    details: {
-      headline: "UDANPATH (उड़ान पथ) — AI Career Counselor & Exam Navigator",
-      summary: "Bridging the ambition gap for millions of Indian students navigating higher education, engineering, medical, civil services, banking, and government career pathways with an explainable 0–100% eligibility engine and 1-click Guest Demo.",
-      kpis: [
-        { value: "0–100%", label: "Explainable Eligibility Match Score" },
-        { value: "50+ Exams", label: "National & State Competitive Catalog" },
-        { value: "1-Click", label: "Instant Guest Demo (Preloaded Profile)" },
-      ],
-      features: [
-        { title: "Eligibility Engine", desc: "Evaluates 10th/12th percentages, PCM/PCB/PCMB subjects, degree/CGPA, quotas (GEN/OBC/SC/ST/EWS), domicile, and age relaxations." },
-        { title: "Student DNA & ATS Scanner", desc: "Interactive completeness ring, competency matrix, vertical academic roadmap, bio ATS scanner, and instant PDF print export." },
-        { title: "Gemini AI Career Guide", desc: "24/7 AI counselor with phase-by-phase roadmaps, recommended books, and deadline/admit card notifications." },
-        { title: "Role-Based Portals (RBAC)", desc: "Dedicated Student (/student), Exam Coordinator (/exam-coordinator), and Administrator (/admin) workspaces." },
-      ],
-      highlights: [
-        "Offline master dataset fallback activates automatically when no remote Supabase DB is configured.",
-        "Preloaded 1-Click Guest Demo with B.Tech CSE (8.75 CGPA) matching GATE CS, UPSC CSE, and SSC CGL.",
-        "PWA-ready with Apple Touch Icons, Web App Manifest, and Vercel Global Edge CDN caching.",
-      ],
-      architecture: [
-        { layer: "Framework & UI", tech: "Next.js 16 (App Router + Turbopack), React 19, Tailwind CSS v4, Framer Motion, Lucide React" },
-        { layer: "Backend & AI", tech: "Supabase (PostgreSQL, Row-Level Security, Auth) + Google Gemini API (@google/generative-ai)" },
-        { layer: "Edge & PWA", tech: "Vercel Global Edge Network (RFC 9213 CDN-Cache-Control), Web App Manifest, Offline Fallback" },
-      ],
-      accounts: [
-        { role: "Guest Demo", creds: "1-Click (No Password)", access: "Full student portal, GATE/UPSC matches, bookmarks, ATS scanner" },
-        { role: "Student", creds: "student@udanpath.in / Student@123", access: "Complete student portal, personal onboarding & profile" },
-        { role: "Coordinator", creds: "coordinator@udanpath.in / Coord@123", access: "Exam Catalog management, deadline editor, eligibility rules" },
-        { role: "Administrator", creds: "admin@udanpath.in / Admin@123", access: "Master database, user roles, system metrics" },
-      ],
-    },
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-      </svg>
-    ),
-    demoLink: "https://udanpath.vercel.app/",
-    githubLink: "https://github.com/gauswamiashih/UDANPATH",
-  },
-  {
-    title: "FindIt AI",
-    subtitle: "Smart Multimodal Lost & Found Platform",
-    category: "AI / ML",
-    impact: "62/62 Pytest · CLIP ViT-B/32 · Haversine",
-    desc: "An intelligent full-stack Lost & Found platform connecting owners and finders using OpenAI CLIP ViT-B/32 multimodal embeddings, Haversine geolocation search, Celery/Redis async matching, QR item tags, and real-time WebSocket chat.",
-    tech: ["React 19", "FastAPI", "PyTorch CLIP", "PostgreSQL", "Supabase Auth", "Celery", "Redis", "WebSockets", "Leaflet", "Docker"],
-    color: "#06b6d4",
-    glow: "#10b981",
-    badge: "AI & VISION PLATFORM",
-    portalTrigger: "findit",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="11" cy="11" r="8"/>
-        <path d="m21 21-4.3-4.3"/>
-        <path d="M11 8v6"/>
-        <path d="M8 11h6"/>
-      </svg>
-    ),
-    demoLink: "https://find-it-ai-liard.vercel.app/",
-    githubLink: "https://github.com/gauswamiashih?tab=repositories&q=FindIt",
-  },
-  {
-    title: "NagrikSetu",
-    subtitle: "Smart Civic Management Platform",
-    category: "Full-Stack",
-    impact: "Live Civic SaaS · Leaflet Geolocation",
-    desc: "A full-stack civic SaaS platform for complaint reporting and tracking. Key capabilities include complaint reporting/tracking, role-based dashboards, real-time updates, geolocation tracking, notifications, analytics, and secure data handling.",
-    tech: ["HTML", "React", "Vite", "TypeScript", "Tailwind CSS", "shadcn/ui", "React Router", "Supabase", "PostgreSQL", "OpenStreetMap", "Leaflet", "Geolocation", "REST APIs"],
-    color: "#3b82f6",
-    glow: "#1d4ed8",
-    portalTrigger: "details",
-    details: {
-      headline: "NagrikSetu — Smart Civic Management SaaS Platform",
-      summary: "A full-stack civic SaaS platform built for streamlined citizen complaint reporting, real-time status tracking, interactive geolocation mapping, and role-based municipal dashboards.",
-      kpis: [
-        { value: "Real-Time", label: "Complaint Lifecycle & Notifications" },
-        { value: "Leaflet + OSM", label: "Interactive Civic Geolocation Pinning" },
-        { value: "RBAC", label: "Citizen & Authority Dashboards" },
-      ],
-      features: [
-        { title: "Complaint Reporting & Tracking", desc: "Citizens submit geo-tagged civic issues with real-time status updates from submission to resolution." },
-        { title: "Geolocation & Map View", desc: "OpenStreetMap and Leaflet integration pinpoints exact complaint coordinates across city zones." },
-        { title: "Role-Based Dashboards", desc: "Separate views for citizens and municipal administrators with analytics and priority filtering." },
-      ],
-      highlights: [
-        "Secure Supabase PostgreSQL storage with REST APIs and role-based access control.",
-        "Responsive modern UI crafted with React, TypeScript, Tailwind CSS, and shadcn/ui.",
-        "Live production deployment on Vercel at nagriksetu-main.vercel.app.",
-      ],
-      architecture: [
-        { layer: "Frontend", tech: "React, Vite, TypeScript, Tailwind CSS, shadcn/ui, React Router" },
-        { layer: "Maps & Geo", tech: "OpenStreetMap, Leaflet, Browser Geolocation API" },
-        { layer: "Backend & DB", tech: "Supabase, PostgreSQL, REST APIs, Vercel Deployment" },
-      ],
-    },
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-        <polyline points="3.29 7 12 12 20.71 7"/>
-        <line x1="12" x2="12" y1="22" y2="12"/>
-      </svg>
-    ),
-    demoLink: "https://nagriksetu-main.vercel.app/",
-    githubLink: "https://github.com/gauswamiashih?tab=repositories&q=Nagrik",
-  },
-  {
-    title: "ZENiX AI",
-    subtitle: "AI-Powered Voice & 3D Assistant",
-    category: "AI / ML",
-    impact: "3D Voice Orb · Sentiment AI · OS Control",
-    desc: "An intelligent multi-platform assistant integrating a 3D Siri + Alexa hybrid visual orb, speech sentiment recognition, OS task automation, and live interactive voice playground.",
-    tech: ["React", "Python", "Flask", "FastAPI", "3D Canvas", "Web Speech API", "PyAutoGUI", "Hugging Face"],
-    color: "#a855f7",
-    glow: "#ec4899",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-        <line x1="12" x2="12" y1="19" y2="22"/>
-      </svg>
-    ),
-    demoLink: "zenix-trigger",
-    githubLink: "https://github.com/gauswamiashih?tab=repositories&q=ZENiX",
-  },
-  {
-    title: "Brotherhood Clothing",
-    subtitle: "Luxury Multi-Vendor Fashion Marketplace",
-    category: "Full-Stack",
-    impact: "Multi-Vendor · Google OAuth · Admin Portal",
-    desc: "A full-stack luxury fashion marketplace connecting premium boutiques across Palanpur, featuring vendor registration, Google OAuth authentication, admin approval, shop profiles, follow system, analytics, and secure REST APIs.",
-    tech: ["React.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "Supabase", "PostgreSQL", "JWT", "Google OAuth", "Vercel"],
-    color: "#D4AF37",
-    glow: "#8B5CF6",
-    portalTrigger: "details",
-    details: {
-      headline: "Brotherhood Clothing — Luxury Multi-Vendor Fashion Marketplace",
-      summary: "A full-stack luxury fashion marketplace connecting curated boutiques across Palanpur with multi-vendor onboarding, admin approval workflows, shop profiles, follow systems, and vendor analytics.",
-      kpis: [
-        { value: "Multi-Vendor", label: "Curated Boutique Storefronts" },
-        { value: "Google OAuth", label: "JWT & Secure Auth Flow" },
-        { value: "Admin Portal", label: "Vendor Approval & Analytics" },
-      ],
-      features: [
-        { title: "Vendor Registration & Approval", desc: "Boutiques apply to join the marketplace and are verified through an admin approval pipeline." },
-        { title: "Shop Profiles & Follow System", desc: "Customers browse luxury collections, follow favorite boutiques, and explore curated apparel." },
-        { title: "Vendor Analytics", desc: "Real-time store metrics and inventory insights backed by secure Express.js REST APIs." },
-      ],
-      highlights: [
-        "JWT and Google OAuth authentication protecting vendor and admin endpoints.",
-        "Full-stack Node.js + Express.js backend paired with Supabase PostgreSQL.",
-        "Deployed live at brotherhood-ebon-omega.vercel.app.",
-      ],
-      architecture: [
-        { layer: "Frontend", tech: "React.js, TypeScript, Tailwind CSS, Vercel" },
-        { layer: "Backend API", tech: "Node.js, Express.js, REST APIs, JWT Authentication" },
-        { layer: "Database & Auth", tech: "Supabase, PostgreSQL, Google OAuth" },
-      ],
-    },
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-        <line x1="3" x2="21" y1="6" y2="6"/>
-        <path d="M16 10a4 4 0 0 1-8 0"/>
-      </svg>
-    ),
-    demoLink: "https://brotherhood-ebon-omega.vercel.app/",
-    githubLink: "https://github.com/gauswamiashih?tab=repositories&q=Brotherhood",
-  },
-  {
-    title: "Planto.",
-    subtitle: "Premium Plant E-Commerce Storefront",
-    category: "UI / 3D",
-    impact: "Glassmorphic UI · Canvas Leaf Particles",
-    desc: "A stunning e-commerce landing page featuring forest-green aesthetics, glassmorphic card overlays, active review banners, and an interactive plant carousel widget.",
-    tech: ["React", "Vite", "CSS Glassmorphism", "Micro-Interactions", "Canvas Leaf Particles"],
-    color: "#abd667",
-    glow: "#0e3c23",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/>
-        <path d="M12 6c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/>
-      </svg>
-    ),
-    demoLink: "planto-trigger",
-    githubLink: "https://github.com/gauswamiashih?tab=repositories&q=Planto",
-  },
-];
-
-const INTERNSHIPS = [
-  {
-    company: "Pynexia Tech Cohort",
-    role: "AI & Machine Learning Intern",
-    status: "In Progress",
-    phase: "Phase 1 · Active",
-    desc: "Hands-on AI & Machine Learning internship focused on Classical AI Foundations, State-Space Search (BFS, A*), Rule-Based Systems, and Minimax Game AI in Python.",
-    milestones: [
-      { label: "Classical AI & State-Space Search (BFS, A*)", state: "done" },
-      { label: "Rule-Based Systems & Minimax Game AI", state: "active" },
-      { label: "Applied ML & Model Evaluation Modules", state: "pending" }
-    ],
-    tech: ["Python", "BFS / A* Search", "Minimax AI", "Rule-Based Systems"],
-    repo: "https://github.com/gauswamiashih/Pynexia",
-    color: "#3b82f6"
-  },
-  {
-    company: "SWYNEX",
-    role: "Data Science & ML Pipeline Intern",
-    status: "In Progress",
-    phase: "Phase 1 · Active",
-    desc: "End-to-end exploratory data analysis (EDA), data cleaning, feature engineering, and a leak-free scikit-learn preprocessing pipeline on the Telco Customer Churn dataset.",
-    milestones: [
-      { label: "Exploratory Data Analysis & Data Cleaning", state: "done" },
-      { label: "Feature Engineering & Leak-Free Scikit-Learn Pipeline", state: "active" },
-      { label: "Predictive Modeling & Deployment", state: "pending" }
-    ],
-    tech: ["Jupyter Notebook", "Python", "Scikit-Learn", "EDA & Preprocessing"],
-    repo: "https://github.com/gauswamiashih/SWYNEX-Dataset-Exploration-Preprocessing",
-    color: "#f97316"
-  }
-];
-
-const CERTS = [
-  { title: "Certified LLM Security Professional (CLLMSP)", org: "Red Team Leaders (June 22, 2026)", icon: "🛡️", color: "#ef4444", link: "https://drive.google.com/file/d/1xlaFwDrUHWNfEhDnaNQ2lMFtffuzlwqN/view?usp=drive_link" },
-  { title: "Gen AI on AWS", org: "AWS Student Builder Groups, Ganpat University", icon: "✦", color: "#f97316", link: "https://drive.google.com/file/d/13Lih68iN1IrwwpOMOXkhl_mOPLQIyujH/view?usp=drivesdk" },
-  { title: "2nd Position — Cyber Hackathon", org: "UVPCE / Ganpat University TechVerse 2026", icon: "🏆", color: "#3b82f6", link: "https://drive.google.com/file/d/1sTe9kr1RO046HAJnqFF-FnhG_K97x19-/view?usp=drivesdk" },
-  { title: "AI Impact Summit 2026", org: "Mission Upskill India Participant", icon: "◉", color: "#10b981", link: "https://drive.google.com/file/d/14gIowMQdKeXcMKMljfoe9sNn6f1qBaxv/view?usp=drivesdk" },
-  { title: "Startovate Participation Certificate", org: "IEEE Gujarat Section & IEEE India Council", icon: "◈", color: "#8b5cf6", link: "https://drive.google.com/file/d/1YRJUp4aPU83S1cAIQX-DM_12HrXDndGe/view?usp=drivesdk" }
-];
 
 const playSound = (type) => {
   if (!window.soundEnabled) return;
@@ -1261,6 +927,9 @@ function CertCard({ cert }) {
       onMouseEnter={() => setHov(true)} 
       onMouseLeave={() => setHov(false)} 
       onClick={handleClick}
+      onKeyDown={isClickable ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleClick(); } } : undefined}
+      role={isClickable ? "button" : undefined}
+      tabIndex={isClickable ? 0 : undefined}
       className="glass-panel"
       style={{
         borderRadius: "16px",
@@ -1434,10 +1103,56 @@ export default function Portfolio() {
     }
   };
 
-  const handleViewChange = (view) => {
+  const handleViewChange = (view, project = null) => {
     window.scrollTo(0, 0);
+    if (view === "portfolio") {
+      if (window.location.hash) {
+        window.history.pushState(null, "", window.location.pathname + window.location.search);
+      }
+      setSelectedProject(null);
+      setCurrentView("portfolio");
+      return;
+    }
+    const nextHash = view === "project-details" && project
+      ? `#details/${encodeURIComponent(project.title.toLowerCase().replace(/\s+/g, "-"))}`
+      : `#${view}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState({ view }, "", nextHash);
+    }
+    if (project) setSelectedProject(project);
     setCurrentView(view);
   };
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      if (hash === "#findit") {
+        setCurrentView("findit");
+      } else if (hash === "#zenix") {
+        setCurrentView("zenix");
+      } else if (hash === "#planto") {
+        setCurrentView("planto");
+      } else if (hash.startsWith("#details/")) {
+        const slug = decodeURIComponent(hash.replace("#details/", ""));
+        const match = PROJECTS.find((p) => p.title.toLowerCase().replace(/\s+/g, "-") === slug);
+        if (match) {
+          setSelectedProject(match);
+          setCurrentView("project-details");
+          return;
+        }
+        setCurrentView("portfolio");
+      } else {
+        setCurrentView("portfolio");
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("popstate", syncFromHash);
+    };
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("portfolio-theme", theme);
@@ -1507,533 +1222,6 @@ export default function Portfolio() {
   ) : (
     <div className={`theme-${theme}`} style={{ background: "#020408", minHeight: "100vh", color: "#fff", fontFamily: "'Space Grotesk', sans-serif", overflowX: "hidden", position: "relative" }}>
       
-      <style>{`
-        * { box-sizing: border-box; margin: 0; }
-        html { scroll-behavior: smooth; }
-        section { scroll-margin-top: 80px; }
-        
-        .cursor-glow { 
-          pointer-events: none; 
-          position: fixed; 
-          z-index: 9999; 
-          width: 350px; 
-          height: 350px; 
-          border-radius: 50%; 
-          background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, rgba(139,92,246,0.02) 40%, transparent 70%); 
-          transform: translate(-50%,-50%); 
-          transition: transform 0.08s ease-out; 
-        }
-        
-        .nav-link { 
-          color: #94a3b8; 
-          text-decoration: none; 
-          font-size: 14px; 
-          font-weight: 500; 
-          letter-spacing: 0.05em; 
-          transition: all 0.3s; 
-          cursor: pointer; 
-        }
-        .nav-link:hover { 
-          color: #63b3ed; 
-          text-shadow: 0 0 10px rgba(99,179,237,0.3);
-        }
-        
-        .section-label { 
-          font-size: 12px; 
-          font-weight: 700; 
-          letter-spacing: 0.25em; 
-          text-transform: uppercase; 
-          color: #3b82f6; 
-          margin-bottom: 16px; 
-          text-shadow: 0 0 8px rgba(59,130,246,0.3);
-        }
-        .section-title { 
-          font-family: 'Syne', sans-serif; 
-          font-size: clamp(36px, 5vw, 60px); 
-          font-weight: 800; 
-          line-height: 1.1; 
-          color: #f1f5f9; 
-        }
-        
-        .form-input { 
-          width: 100%; 
-          padding: 16px 20px; 
-          background: rgba(255,255,255,0.03); 
-          border: 1px solid rgba(255,255,255,0.08); 
-          border-radius: 14px; 
-          color: #e2e8f0; 
-          font-family: 'Space Grotesk', sans-serif; 
-          font-size: 14px; 
-          outline: none; 
-          transition: all 0.3s; 
-        }
-        .form-input:focus { 
-          background: rgba(255,255,255,0.06); 
-          border-color: rgba(59,130,246,0.6); 
-          box-shadow: 0 0 0 4px rgba(59,130,246,0.15), 0 0 20px rgba(59,130,246,0.2) inset; 
-        }
-        
-        textarea.form-input { resize: vertical; min-height: 130px; }
-        
-        .status-badge { 
-          display: flex; 
-          align-items: center; 
-          gap: 8px; 
-          background: rgba(16,185,129,0.08); 
-          border: 1px solid rgba(16,185,129,0.25); 
-          padding: 6px 14px; 
-          border-radius: 50px; 
-        }
-
-        .hologram-wireframe {
-          transform-style: preserve-3d;
-          animation: holographicRotation 25s linear infinite;
-        }
-
-        .bento-glow-card {
-          background: radial-gradient(800px circle at var(--mx, 0px) var(--my, 0px), rgba(99,179,237,0.08), transparent 40%), rgba(255,255,255,0.02);
-          border: 1px solid rgba(255, 255, 255, 0.06);
-          border-radius: 24px;
-          padding: 32px;
-          position: relative;
-          overflow: hidden;
-          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .bento-glow-card:hover {
-          border-color: rgba(99, 179, 237, 0.35);
-          transform: translateY(-4px);
-        }
-
-        @media (max-width: 992px) {
-          .hero-layout {
-            grid-template-columns: 1fr !important;
-            gap: 48px !important;
-            text-align: center;
-          }
-          .hero-right {
-            justify-content: center !important;
-          }
-          .about-layout {
-            grid-template-columns: 1fr !important;
-            gap: 60px !important;
-          }
-        }
-
-        .bento-col-1 { grid-column: span 1; }
-        .bento-col-2 { grid-column: span 2; }
-        .bento-row-1 { grid-row: span 1; }
-        .bento-row-2 { grid-row: span 2; }
-
-        @media (max-width: 768px) {
-          .nav-desktop { display: none !important; }
-          .menu-toggle { display: flex !important; }
-          .bento-grid {
-            grid-template-columns: 1fr !important;
-            grid-auto-rows: auto !important;
-          }
-          .bento-col-1, .bento-col-2 {
-            grid-column: span 1 !important;
-          }
-          .bento-row-1, .bento-row-2 {
-            grid-row: span 1 !important;
-          }
-        }
-
-        /* Floating Capsule Header Navbar */
-        .capsule-nav-container {
-          position: fixed;
-          top: 20px;
-          left: 50%;
-          transform: translateX(-50%);
-          z-index: 1000;
-          display: flex;
-          align-items: center;
-          gap: 28px;
-          background: rgba(2, 4, 8, 0.45);
-          backdrop-filter: blur(24px);
-          -webkit-backdrop-filter: blur(24px);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 100px;
-          padding: 8px 24px;
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-          width: auto;
-          max-width: 90%;
-        }
-
-        .capsule-nav-logo {
-          font-family: 'Syne', sans-serif;
-          font-weight: 800;
-          font-size: 16px;
-          background: var(--theme-gradient);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          cursor: pointer;
-          letter-spacing: -0.02em;
-          white-space: nowrap;
-        }
-
-        .capsule-nav-links {
-          display: flex;
-          align-items: center;
-          gap: 4px;
-        }
-
-        .capsule-nav-link {
-          color: #94a3b8;
-          text-decoration: none;
-          font-size: 12.5px;
-          font-weight: 600;
-          padding: 6px 14px;
-          border-radius: 100px;
-          cursor: pointer;
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-          position: relative;
-          white-space: nowrap;
-        }
-
-        .capsule-nav-link:hover {
-          color: #fff;
-        }
-
-        .capsule-nav-link.active {
-          background: rgba(255, 255, 255, 0.06);
-          color: #fff;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          box-shadow: 0 4px 12px rgba(255, 255, 255, 0.02);
-        }
-
-        .capsule-status {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          background: rgba(16, 185, 129, 0.06);
-          border: 1px solid rgba(16, 185, 129, 0.2);
-          padding: 6px 12px;
-          border-radius: 50px;
-          white-space: nowrap;
-        }
-
-        .capsule-status-dot {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #10b981;
-          animation: pulseGlow 1.5s infinite;
-        }
-
-        .capsule-status-text {
-          font-size: 8.5px;
-          color: #10b981;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-
-        .capsule-theme-picker {
-          display: flex;
-          gap: 6px;
-          background: rgba(255, 255, 255, 0.02);
-          border: 1px solid rgba(255, 255, 255, 0.06);
-          padding: 4px 8px;
-          border-radius: 100px;
-        }
-
-        .capsule-mobile-toggle {
-          display: none;
-          cursor: pointer;
-        }
-
-        @media (max-width: 992px) {
-          .capsule-nav-links, .capsule-status, .capsule-theme-picker, .capsule-sound-btn, .capsule-connect-btn {
-            display: none !important;
-          }
-          .capsule-mobile-toggle {
-            display: flex !important;
-            flex-direction: column;
-            gap: 5px;
-            width: 20px;
-            height: 14px;
-            justify-content: center;
-          }
-          .capsule-nav-container {
-            justify-content: space-between;
-            width: 90%;
-            padding: 12px 24px;
-          }
-        }
-
-        /* Premium Browser Mockup Previews */
-        .browser-mockup {
-          background: rgba(2, 4, 8, 0.4);
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          border-radius: 16px;
-          overflow: hidden;
-          margin-bottom: 24px;
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-          transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-          transform-style: preserve-3d;
-          perspective: 1000px;
-        }
-
-        .browser-header {
-          background: rgba(14, 20, 30, 0.6);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-          height: 32px;
-          display: flex;
-          align-items: center;
-          padding: 0 16px;
-          gap: 12px;
-          position: relative;
-        }
-
-        .browser-dots {
-          display: flex;
-          gap: 6px;
-          align-items: center;
-        }
-
-        .browser-dots .dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          display: inline-block;
-        }
-
-        .browser-dots .dot.red { background: #ff5f56; }
-        .browser-dots .dot.yellow { background: #ffbd2e; }
-        .browser-dots .dot.green { background: #27c93f; }
-
-        .browser-bar {
-          background: rgba(255, 255, 255, 0.02);
-          border: 1px solid rgba(255, 255, 255, 0.05);
-          border-radius: 4px;
-          font-size: 10px;
-          font-family: monospace;
-          color: #64748b;
-          padding: 2px 16px;
-          margin-left: 24px;
-          flex: 0.6;
-          text-align: center;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-
-        .browser-content {
-          height: 160px;
-          position: relative;
-          overflow: hidden;
-          background: radial-gradient(150px circle at 50% 50%, rgba(255, 255, 255, 0.015), transparent 70%);
-        }
-
-        /* NagrikSetu Mock */
-        .nagriksetu-mock {
-          --preview-accent: #3b82f6;
-          display: flex;
-        }
-        .nagriksetu-mock .mock-sidebar {
-          width: 32px;
-          background: rgba(14, 20, 30, 0.4);
-          border-right: 1px solid rgba(255,255,255,0.03);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          padding: 10px 0;
-          gap: 12px;
-        }
-        .nagriksetu-mock .mock-sidebar .mock-logo {
-          width: 14px;
-          height: 14px;
-          border-radius: 3px;
-          background: var(--preview-accent);
-          opacity: 0.8;
-        }
-        .nagriksetu-mock .mock-sidebar .mock-item {
-          width: 12px;
-          height: 4px;
-          background: rgba(255,255,255,0.1);
-          border-radius: 1px;
-        }
-        .nagriksetu-mock .mock-sidebar .mock-item.active {
-          background: var(--preview-accent);
-        }
-        .nagriksetu-mock .mock-main {
-          flex: 1;
-          padding: 12px;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-        .nagriksetu-mock .mock-stats-row {
-          display: flex;
-          gap: 8px;
-        }
-        .nagriksetu-mock .mock-stat-card {
-          flex: 1;
-          height: 24px;
-          background: rgba(255,255,255,0.02);
-          border: 1px solid rgba(255,255,255,0.04);
-          border-radius: 6px;
-          position: relative;
-          overflow: hidden;
-        }
-        .nagriksetu-mock .mock-stat-card .glow-bar {
-          position: absolute;
-          left: 0;
-          top: 0;
-          height: 100%;
-          width: 40%;
-          background: linear-gradient(90deg, var(--preview-accent), transparent);
-          opacity: 0.15;
-        }
-        .nagriksetu-mock .mock-map-container {
-          flex: 1;
-          background: rgba(255,255,255,0.01);
-          border: 1px solid rgba(255,255,255,0.03);
-          border-radius: 8px;
-          position: relative;
-          overflow: hidden;
-        }
-        .nagriksetu-mock .mock-floating-panel {
-          position: absolute;
-          bottom: 8px;
-          right: 8px;
-          background: rgba(4,9,15,0.85);
-          backdrop-filter: blur(8px);
-          border: 1px solid rgba(255,255,255,0.08);
-          border-radius: 4px;
-          padding: 4px 8px;
-          display: flex;
-          flex-direction: column;
-          font-family: monospace;
-        }
-        .nagriksetu-mock .mock-floating-panel .label { font-size: 6px; color: #64748b; }
-        .nagriksetu-mock .mock-floating-panel .val { font-size: 7px; color: var(--preview-accent); font-weight: 700; }
-
-        @keyframes pulseDot {
-          0%, 100% { opacity: 0.5; transform: scale(1); }
-          50% { opacity: 1; transform: scale(1.3); }
-        }
-        .pulse-dot {
-          animation: pulseDot 2s infinite ease-in-out;
-          transform-origin: center;
-        }
-
-        /* Brotherhood Clothing Mock */
-        /* Ice Cream Web Mock */
-        .icecream-mock {
-          --preview-accent: #f472b6;
-          background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(25, 15, 20, 0.45) 100%);
-          padding: 8px;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          height: 100%;
-        }
-        .icecream-mock .mock-shop-nav {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          background: rgba(255,255,255,0.02);
-          border-bottom: 1px solid rgba(255,255,255,0.04);
-          padding: 4px 10px;
-          border-radius: 6px;
-        }
-        .icecream-mock .mock-shop-nav .logo {
-          font-size: 9px;
-          font-weight: 700;
-          color: #fff;
-        }
-        .icecream-mock .mock-shop-nav .nav-items {
-          display: flex;
-          gap: 8px;
-        }
-        .icecream-mock .mock-shop-nav .nav-items .item {
-          font-size: 7px;
-          color: #64748b;
-        }
-        .icecream-mock .icecream-showcase {
-          display: flex;
-          gap: 12px;
-          justify-content: center;
-          align-items: center;
-          flex: 1;
-        }
-        .icecream-mock .icecream-card {
-          background: rgba(255,255,255,0.02);
-          border: 1px solid rgba(255,255,255,0.04);
-          border-radius: 8px;
-          padding: 6px;
-          width: 60px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 4px;
-        }
-        .icecream-mock .icecream-cone {
-          width: 14px;
-          height: 14px;
-          border-radius: 50%;
-          background: #f472b6;
-          box-shadow: 0 0 10px rgba(244,114,182,0.4);
-          position: relative;
-        }
-        .icecream-mock .icecream-cone.chocolate {
-          background: #854d0e;
-          box-shadow: 0 0 10px rgba(133,77,14,0.4);
-        }
-        .icecream-mock .icecream-cone::after {
-          content: '';
-          position: absolute;
-          bottom: -8px;
-          left: 3px;
-          width: 0;
-          height: 0;
-          border-left: 4px solid transparent;
-          border-right: 4px solid transparent;
-          border-top: 10px solid #d97706;
-        }
-        .icecream-mock .icecream-name {
-          font-size: 5.5px;
-          color: #94a3b8;
-          text-align: center;
-        }
-        .icecream-mock .models-badge {
-          position: absolute;
-          bottom: 6px;
-          right: 6px;
-          background: rgba(4,9,15,0.9);
-          backdrop-filter: blur(6px);
-          border: 1px solid rgba(255,255,255,0.06);
-          border-radius: 4px;
-          padding: 3px 6px;
-          font-family: monospace;
-          display: flex;
-          flex-direction: column;
-        }
-        .icecream-mock .models-badge .lbl { font-size: 5px; color: #64748b; }
-        .icecream-mock .models-badge .val { font-size: 6px; color: var(--preview-accent); font-weight: 700; white-space: nowrap; }
-
-        /* Planto Mock */
-        .planto-mock {
-          --preview-accent: #abd667;
-          background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(7, 14, 10, 0.4) 100%);
-        }
-
-        /* Project Card 3D tilt effects */
-        .project-card-container:hover .browser-mockup {
-          transform: perspective(1000px) rotateX(10deg) rotateY(-8deg) translateY(-6px);
-          border-color: rgba(var(--project-glow-rgb, 255,255,255), 0.25);
-          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(var(--project-glow-rgb, 255,255,255), 0.08);
-        }
-        .project-card-container:hover .project-card-title {
-          background: var(--theme-gradient);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-      `}</style>
-
       {/* Global Cursor Glow */}
       <div className="cursor-glow" style={{ left: cursor.x, top: cursor.y }} />
 
@@ -2043,22 +1231,23 @@ export default function Portfolio() {
         borderColor: scrollY > 50 ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.08)",
         padding: scrollY > 50 ? "6px 24px" : "8px 32px"
       }}>
-        <div className="capsule-nav-logo" onClick={() => scrollTo("hero")}>
+        <button type="button" className="capsule-nav-logo" onClick={() => scrollTo("hero")}>
           Ashish
-        </div>
+        </button>
 
         {/* Desktop Navigation */}
-        <div className="capsule-nav-links">
+        <nav className="capsule-nav-links" aria-label="Primary Navigation">
           {NAV_LINKS.map(l => (
-            <span 
-              key={l.id} 
+            <button
+              key={l.id}
+              type="button"
               className={`capsule-nav-link ${activeSection === l.id ? "active" : ""}`}
               onClick={() => scrollTo(l.id)}
             >
               {l.label}
-            </span>
+            </button>
           ))}
-        </div>
+        </nav>
 
         {/* System Online badge */}
         <div className="capsule-status">
@@ -2089,14 +1278,16 @@ export default function Portfolio() {
         </div>
 
         {/* Mobile menu hamburger toggle */}
-        <div 
+        <button
+          type="button"
           className="capsule-mobile-toggle"
+          aria-label="Toggle Navigation Menu"
           onClick={() => { playSound("click"); setMenuOpen(!menuOpen); }} 
         >
           <div style={{ width: "100%", height: "2px", background: "#fff", transition: "0.3s", transform: menuOpen ? "rotate(45deg) translate(5px, 5px)" : "none" }} />
           <div style={{ width: "100%", height: "2px", background: "#fff", transition: "0.3s", opacity: menuOpen ? 0 : 1 }} />
           <div style={{ width: "100%", height: "2px", background: "#fff", transition: "0.3s", transform: menuOpen ? "rotate(-45deg) translate(4px, -4px)" : "none" }} />
-        </div>
+        </button>
       </div>
 
       {/* Mobile Menu Drawer */}
@@ -2120,7 +1311,7 @@ export default function Portfolio() {
         pointerEvents: menuOpen ? "auto" : "none"
       }}>
         {NAV_LINKS.map(l => (
-          <span key={l.id} style={{ fontSize: "26px", fontWeight: 800, fontFamily: "'Syne', sans-serif", color: "#f1f5f9", cursor: "pointer" }} onClick={() => scrollTo(l.id)}>{l.label}</span>
+          <button key={l.id} type="button" style={{ background: "transparent", border: "none", fontSize: "26px", fontWeight: 800, fontFamily: "'Syne', sans-serif", color: "#f1f5f9", cursor: "pointer" }} onClick={() => scrollTo(l.id)}>{l.label}</button>
         ))}
 
         {/* Mobile Theme Selector */}
@@ -2434,8 +1625,7 @@ export default function Portfolio() {
             } else if (proj?.demoLink === "findit-trigger") {
               handleViewChange("findit");
             } else if (proj?.demoLink === "details-trigger") {
-              setSelectedProject(proj);
-              handleViewChange("project-details");
+              handleViewChange("project-details", proj);
             } else {
               handleViewChange("planto");
             }
