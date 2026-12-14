@@ -164,7 +164,7 @@ export const PROJECTS = [
       </svg>
     ),
     demoLink: "https://find-it-ai-liard.vercel.app/",
-    githubLink: "https://github.com/gauswamiashih?tab=repositories&q=FindIt",
+    githubLink: "https://github.com/gauswamiashih/FindIt-AI",
   },
   {
     title: "NagrikSetu",
@@ -208,7 +208,7 @@ export const PROJECTS = [
       </svg>
     ),
     demoLink: "https://nagriksetu-main.vercel.app/",
-    githubLink: "https://github.com/gauswamiashih?tab=repositories&q=Nagrik",
+    githubLink: "https://github.com/gauswamiashih/Nagriksetu-main",
   },
   {
     title: "ZENiX AI",

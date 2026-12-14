@@ -4,6 +4,7 @@
 
 A next-generation, interactive dark-tech portfolio engineered for **Gauswami Ashish Devpuri** (B.Tech Computer Engineering, Ganpat University UVPCE · 2023–2027 · CGPA `7.36 / 10`). Designed to showcase production AI/ML platforms, full-stack SaaS applications, ongoing internships, and high-craft interactive UX.
 
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-ashish--protfolio--phi.vercel.app-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://ashish-protfolio-phi.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-gauswamiashih-020408?style=for-the-badge&logo=github)](https://github.com/gauswamiashih)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Gauswami_Ashish-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/gauswami-ashish-078870293)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -26,13 +27,13 @@ A next-generation, interactive dark-tech portfolio engineered for **Gauswami Ash
 
 ## 🚀 Featured Projects
 
-| Project | Category | Highlights | Live Demo |
+| Project | Category | Highlights | Links |
 | :--- | :--- | :--- | :--- |
-| **UDANPATH (उड़ान पथ)** | AI / ML | 0–100% Exam Eligibility Engine, 50+ Exams, Student DNA & ATS Scanner, Gemini AI Guide, 1-Click Guest Demo | [udanpath.vercel.app](https://udanpath.vercel.app/) |
-| **FindIt AI** | AI / ML | PyTorch CLIP ViT-B/32 Multimodal Search, Haversine Geolocation, Celery/Redis, WebSockets, QR Tags, 62/62 Pytest | [find-it-ai-liard.vercel.app](https://find-it-ai-liard.vercel.app/) |
-| **NagrikSetu** | Full-Stack | Smart Civic SaaS for Complaint Tracking, Leaflet + OpenStreetMap Geolocation, Role-Based Dashboards | [nagriksetu-main.vercel.app](https://nagriksetu-main.vercel.app/) |
+| **UDANPATH (उड़ान पथ)** | AI / ML | 0–100% Exam Eligibility Engine, 50+ Exams, Student DNA & ATS Scanner, Gemini AI Guide, 1-Click Guest Demo | [Live](https://udanpath.vercel.app/) · [GitHub](https://github.com/gauswamiashih/UDANPATH) |
+| **FindIt AI** | AI / ML | PyTorch CLIP ViT-B/32 Multimodal Search, Haversine Geolocation, Celery/Redis, WebSockets, QR Tags, 62/62 Pytest | [Live](https://find-it-ai-liard.vercel.app/) · [GitHub](https://github.com/gauswamiashih/FindIt-AI) |
+| **NagrikSetu** | Full-Stack | Smart Civic SaaS for Complaint Tracking, Leaflet + OpenStreetMap Geolocation, Role-Based Dashboards | [Live](https://nagriksetu-main.vercel.app/) · [GitHub](https://github.com/gauswamiashih/Nagriksetu-main) |
 | **ZENiX AI** | AI / ML | 3D Siri + Alexa Hybrid Orb, Speech Sentiment AI, Web Speech API, OS Task Automation | *Interactive Portal* |
-| **Brotherhood Clothing** | Full-Stack | Luxury Multi-Vendor Fashion Marketplace, Google OAuth + JWT, Admin Approval, Vendor Analytics | [brotherhood-ebon-omega.vercel.app](https://brotherhood-ebon-omega.vercel.app/) |
+| **Brotherhood Clothing** | Full-Stack | Luxury Multi-Vendor Fashion Marketplace, Google OAuth + JWT, Admin Approval, Vendor Analytics | [Live](https://brotherhood-ebon-omega.vercel.app/) |
 | **Planto.** | UI / 3D | Forest-Green Glassmorphic Botanical Storefront with Organic Canvas Leaf Particles | *Interactive Portal* |
 
 ---

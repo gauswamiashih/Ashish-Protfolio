@@ -112,6 +112,15 @@ export default function FindIt({ onClose }) {
             >
               Live Demo ↗
             </a>
+            <a
+              href="https://github.com/gauswamiashih/FindIt-AI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="findit-back-btn"
+              style={{ textDecoration: "none" }}
+            >
+              GitHub ⌥
+            </a>
           </div>
         </div>
 
