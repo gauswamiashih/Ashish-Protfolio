@@ -1,13 +1,15 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
 import "./App.css";
-import PortfolioChatbot from "./PortfolioChatbot.jsx";
+import PortfolioChatbot from "./components/PortfolioChatbot.jsx";
+import CommandPalette from "./components/CommandPalette.jsx";
+import CosmicWallpaper from "./components/CosmicWallpaper.jsx";
 import { submitContactMessage } from "./services/contactService.js";
 import { NAV_LINKS, SKILLS, PROJECTS, INTERNSHIPS, CERTS } from "./data/portfolioData.jsx";
 
-const Planto = lazy(() => import("./Planto.jsx"));
-const Zenix = lazy(() => import("./Zenix.jsx"));
-const FindIt = lazy(() => import("./FindIt.jsx"));
-const ProjectDetails = lazy(() => import("./ProjectDetails.jsx"));
+const Planto = lazy(() => import("./portals/Planto.jsx"));
+const Zenix = lazy(() => import("./portals/Zenix.jsx"));
+const FindIt = lazy(() => import("./portals/FindIt.jsx"));
+const ProjectDetails = lazy(() => import("./portals/ProjectDetails.jsx"));
 
 const playSound = (type) => {
   if (!window.soundEnabled) return;
@@ -761,7 +763,7 @@ function ProjectsCarousel({ projects, onDemoClick }) {
                 outline: "none",
               }}
             >
-              {cat}
+              {cat} ({cat === "All" ? projects.length : projects.filter((p) => p.category === cat).length})
             </button>
           ))}
         </div>
@@ -1076,6 +1078,28 @@ export default function Portfolio() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [skillFilter, setSkillFilter] = useState("All");
   const [activeSection, setActiveSection] = useState("hero");
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      } else if (e.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen || cmdOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen, cmdOpen]);
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
@@ -1221,7 +1245,20 @@ export default function Portfolio() {
     <Suspense fallback={<div style={{ minHeight: "100vh", background: "#020408" }} />}><ProjectDetails project={selectedProject} onClose={() => handleViewChange("portfolio")} /></Suspense>
   ) : (
     <div className={`theme-${theme}`} style={{ background: "#020408", minHeight: "100vh", color: "#fff", fontFamily: "'Space Grotesk', sans-serif", overflowX: "hidden", position: "relative" }}>
+
+      {/* Global Living Cosmic Nebula + Falling Stars Wallpaper */}
+      <CosmicWallpaper scrollY={scrollY} />
       
+      {/* Top Scroll-Progress Neon Bar */}
+      <div
+        className="scroll-progress-bar"
+        style={{
+          width: `${typeof document !== "undefined" && document.documentElement.scrollHeight > window.innerHeight
+            ? Math.min(100, Math.max(0, (scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100))
+            : 0}%`
+        }}
+      />
+
       {/* Global Cursor Glow */}
       <div className="cursor-glow" style={{ left: cursor.x, top: cursor.y }} />
 
@@ -1273,7 +1310,27 @@ export default function Portfolio() {
           {soundEnabled ? "🔊" : "🔇"}
         </button>
 
-        <div className="capsule-connect-btn">
+        <div className="capsule-connect-btn" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <button
+            type="button"
+            onClick={() => { playSound("click"); setCmdOpen(true); }}
+            title="Command Palette (Ctrl+K)"
+            style={{
+              background: "rgba(255,255,255,0.04)",
+              border: "1px solid rgba(255,255,255,0.1)",
+              color: "#94a3b8",
+              borderRadius: "100px",
+              padding: "6px 12px",
+              fontSize: "11px",
+              fontFamily: "monospace",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: "4px"
+            }}
+          >
+            <span>⌘K</span>
+          </button>
           <GlowBtn primary onClick={() => scrollTo("contact")} style={{ padding: "8px 20px", fontSize: "12px" }}>Connect ↗</GlowBtn>
         </div>
 
@@ -1331,6 +1388,13 @@ export default function Portfolio() {
         >
           <span>Sound FX:</span>
           <span style={{ color: soundEnabled ? "var(--accent-secondary)" : "#94a3b8" }}>{soundEnabled ? "ON 🔊" : "OFF 🔇"}</span>
+        </button>
+        <button 
+          type="button"
+          onClick={() => { setMenuOpen(false); setCmdOpen(true); }}
+          style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)", color: "#e2e8f0", borderRadius: "30px", padding: "12px 26px", cursor: "pointer", fontSize: "14px", fontWeight: 600 }}
+        >
+          ⌘ Quick Search
         </button>
         <GlowBtn primary onClick={() => scrollTo("contact")}>Connect ↗</GlowBtn>
       </div>
@@ -1918,7 +1982,7 @@ export default function Portfolio() {
                 </div>
               )}
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginBottom: "20px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", marginBottom: "20px" }}>
                 <input 
                   type="text" 
                   className="form-input" 
@@ -1999,6 +2063,34 @@ export default function Portfolio() {
                 <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>{s.label}</span>
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                playSound("click");
+                navigator.clipboard?.writeText("gauswamiashish760@gmail.com");
+                setEmailCopied(true);
+                setTimeout(() => setEmailCopied(false), 2000);
+              }}
+              className="glass-panel"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                color: emailCopied ? "#34d399" : "#94a3b8",
+                cursor: "pointer",
+                transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+                padding: "16px 24px",
+                borderRadius: "14px",
+                border: `1px solid ${emailCopied ? "rgba(16,185,129,0.45)" : "rgba(255,255,255,0.05)"}`,
+                background: emailCopied ? "rgba(16,185,129,0.08)" : "transparent",
+                fontFamily: "inherit"
+              }}
+            >
+              <span style={{ fontSize: "18px" }}>{emailCopied ? "✓" : "📋"}</span>
+              <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                {emailCopied ? "Email Copied" : "Copy Email"}
+              </span>
+            </button>
           </div>
 
         </div>
@@ -2015,7 +2107,44 @@ export default function Portfolio() {
         <div style={{ color: "#fbbf24", fontSize: "11px", letterSpacing: "0.08em", fontWeight: 700 }}>B.TECH · COMPUTER ENGINEERING · GANPAT UNIVERSITY</div>
       </footer>
 
+      {/* Back-to-Top Floating Pill */}
+      {scrollY > 450 && (
+        <button
+          type="button"
+          onClick={() => { playSound("click"); scrollTo("hero"); }}
+          aria-label="Back to top"
+          title="Back to top"
+          style={{
+            position: "fixed",
+            bottom: "24px",
+            left: "24px",
+            zIndex: 900,
+            padding: "10px 14px",
+            borderRadius: "100px",
+            background: "rgba(10, 15, 28, 0.85)",
+            backdropFilter: "blur(14px)",
+            border: "1px solid rgba(255, 255, 255, 0.14)",
+            color: "#e2e8f0",
+            fontSize: "12px",
+            fontWeight: 700,
+            cursor: "pointer",
+            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.45)",
+            transition: "all 0.25s ease",
+          }}
+        >
+          ↑ Top
+        </button>
+      )}
+
       {/* PORTFOLIO AI CHATBOT WIDGET */}
+      <CommandPalette
+        isOpen={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onScrollTo={scrollTo}
+        onOpenPortal={(view, proj) => handleViewChange(view, proj)}
+        onSetTheme={setTheme}
+      />
+
       <PortfolioChatbot 
         onOpenZenix={() => handleViewChange("zenix")} 
         onOpenFindIt={() => handleViewChange("findit")}

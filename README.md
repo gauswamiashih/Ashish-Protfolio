@@ -1,114 +1,102 @@
-# Gauswami Ashish - Cybernetic AI & Cybersecurity Portfolio
+# Gauswami Ashish — Full-Stack & AI Systems Portfolio
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Syne&size=24&pause=1000&color=3b82f6&width=500&lines=Gauswami+Ashish+Devpuri;AI+%26+Full+Stack+Developer;Cybersecurity+Enthusiast;Interactive+Systems+Creator)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Syne&size=24&pause=1000&color=3b82f6&width=540&lines=Gauswami+Ashish+Devpuri;Full-Stack+%26+AI+Systems+Engineer;Multimodal+AI+%26+LLM+Security;Interactive+Web+Architectures)](https://git.io/typing-svg)
 
-A premium, dark-tech cybernetic portfolio showcasing advanced full-stack development, AI integrations, and high-fidelity interactive web systems. Built with React.js, Vite, and scoped Vanilla CSS.
+A next-generation, interactive dark-tech portfolio engineered for **Gauswami Ashish Devpuri** (B.Tech Computer Engineering, Ganpat University UVPCE · 2023–2027 · CGPA `7.36 / 10`). Designed to showcase production AI/ML platforms, full-stack SaaS applications, ongoing internships, and high-craft interactive UX.
 
-[![Ask Me Anything!](https://img.shields.io/badge/Ask%20me-anything-3b82f6.svg)](https://github.com/gauswamiashih "Ask Me Anything!")
-[![GitHub license](https://img.shields.io/github/license/gauswamiashih/Ashish-Protfolio)](https://github.com/gauswamiashih/Ashish-Protfolio/blob/main/LICENSE "GitHub license")
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-emerald.svg)](https://github.com/gauswamiashih/Ashish-Protfolio/commits/main "Maintenance")
-[![GitHub stars](https://img.shields.io/github/stars/gauswamiashih/Ashish-Protfolio?style=flat&color=3b82f6)](https://github.com/gauswamiashih/Ashish-Protfolio/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/gauswamiashih/Ashish-Protfolio?style=flat&color=8b5cf6)](https://github.com/gauswamiashih/Ashish-Protfolio/network/members)
-[![GitHub issues](https://img.shields.io/github/issues/gauswamiashih/Ashish-Protfolio)](https://github.com/gauswamiashih/Ashish-Protfolio/issues)
-[![GitHub pull requests](https://img.shields.io/github/issues-pr/gauswamiashih/Ashish-Protfolio)](https://github.com/gauswamiashih/Ashish-Protfolio/pulls)
+[![GitHub](https://img.shields.io/badge/GitHub-gauswamiashih-020408?style=for-the-badge&logo=github)](https://github.com/gauswamiashih)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Gauswami_Ashish-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/gauswami-ashish-078870293)
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 
 ---
 
-## ⚠️ Before you start
+## ✨ What Makes This Portfolio Unique
 
-1. Make sure **Git** and **Node.js (v18+)** are installed on your computer.
-2. Clone this repository to your local machine:
-   ```bash
-   git clone https://github.com/gauswamiashih/Ashish-Protfolio.git
-   ```
-3. Open your terminal in the root directory:
-   ```bash
-   cd Ashish-Protfolio/portfolio-app
-   ```
-4. Install all required dependencies:
-   ```bash
-   npm install
-   ```
-5. App is fully configured! Start the local dev server:
-   ```bash
-   npm run dev
-   ```
-6. Build the compiled production bundle:
-   ```bash
-   npm run build
-   ```
+- **🌌 Living Cosmic Nebula & Falling Starfield (`CosmicWallpaper.jsx`):** A fixed, multi-layered cosmic backdrop combining a drifting nebula image with scroll-driven parallax and hue shifts—so every section feels subtly distinct—paired with a 60fps HTML5 Canvas of twinkling falling stars and diagonal shooting meteors.
+- **🛸 3D Holographic Avatar Core:** A floating, rotating wireframe sphere displaying the profile avatar with orbiting light nodes above the living cosmic nebula sky.
+- **⌘ Command Palette (`Ctrl + K` / `⌘K`):** Spotlight-style quick launcher (`CommandPalette.jsx`) to search and jump to any section, open project portals, switch themes, or copy contact email using keyboard navigation (`↑` `↓` `Enter` `Esc`).
+- **🖥️ Interactive Project Portals & Hash Routing:** Instead of static cards, clicking **Details** or **Launch Portal** opens full interactive sub-views (`FindIt AI` CLIP similarity simulator, `UDANPATH` eligibility & role accounts breakdown, `ZENiX AI` 3D voice/OS portal, `Planto.` interactive storefront, `NagrikSetu`, and `Brotherhood Clothing`) with browser **Back/Forward** hash routing (`#findit`, `#zenix`, `#planto`, `#details/...`).
+- **💼 Live Internships & Progress Tracker:** Dedicated **Internships & Cohorts** section tracking active work, completed milestones, and pending modules across **Pynexia Tech Cohort** and **SWYNEX** with direct repository links.
+- **🤖 Built-in Portfolio AI Chatbot (`PortfolioChatbot.jsx`):** Conversational assistant with quick-action chips (`Projects`, `UDANPATH`, `FindIt AI`, `Internships`, `Skills`, `ZENiX AI`) and Web Speech API voice output.
+- **📟 Interactive `GAUSWAMI-OS` Terminal:** Embedded collapsible terminal supporting `help`, `whoami`, `skills`, `projects`, `neofetch`, `hack`, `theme [blue|emerald|pink]`, and `clear`.
+- **🎨 4-Theme Dynamic Engine & Micro-UX:** Instant switching between **Cyber Blue**, **Midnight Purple**, **Emerald Green**, and **Neon Pink** themes, top scroll-progress neon bar, optional Web Audio sound FX, 1-click **Copy Email** feedback, and full `prefers-reduced-motion` + keyboard accessibility.
 
 ---
 
-## :camera: Key Features & Screenshots:
+## 🚀 Featured Projects
 
-- 🌌 **Cyberpunk Holographic Core:** A floating, rotating avatar sphere displaying your stylized cybersecurity profile avatar, reacting to hover transforms.
-- 🎛️ **Floating Capsule Navbar:** Modern center-aligned capsule nav with glassmorphism backgrounds (`backdrop-filter`), theme picker dot grid, and built-in scroll spy tracking.
-- 🖥️ **3D Project Previews:** Custom browser mockup layouts (NagrikSetu dashboard map, Brotherhood Clothing storefront, Planto mockup) that pivot in 3D perspective (`perspective(1000px) rotateX() rotateY()`) on mouse hover.
-- 📟 **Interactive Web Terminal:** Custom terminal command line interface accepting commands like `help`, `clear`, `about`, and `projects` with a typing terminal response log.
-- 🌿 **Organic Canvas Particle Loop:** Floating canvas particles rendered inside the Planto plant storefront mockup for continuous, smooth organic motion.
-- 🎨 **Multi-Theme Palette:** Toggle between Cyber Blue, Midnight Purple, Emerald Green, and Neon Pink themes instantly.
-
----
-
-## :gear: Built with
-
-[![React JS](https://skillicons.dev/icons?i=react)](https://react.dev/) 
-[![Vite](https://skillicons.dev/icons?i=vite)](https://vite.dev/) 
-[![Tailwind CSS](https://skillicons.dev/icons?i=tailwind)](https://tailwindcss.com/) 
-[![HTML5](https://skillicons.dev/icons?i=html)](https://html.spec.whatwg.org/) 
-[![CSS3](https://skillicons.dev/icons?i=css)](https://www.w3.org/Style/CSS/) 
-[![JavaScript](https://skillicons.dev/icons?i=js)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 
-[![TypeScript](https://skillicons.dev/icons?i=ts)](https://www.typescriptlang.org/) 
-[![Supabase](https://skillicons.dev/icons?i=supabase)](https://supabase.com/)
+| Project | Category | Highlights | Live Demo |
+| :--- | :--- | :--- | :--- |
+| **UDANPATH (उड़ान पथ)** | AI / ML | 0–100% Exam Eligibility Engine, 50+ Exams, Student DNA & ATS Scanner, Gemini AI Guide, 1-Click Guest Demo | [udanpath.vercel.app](https://udanpath.vercel.app/) |
+| **FindIt AI** | AI / ML | PyTorch CLIP ViT-B/32 Multimodal Search, Haversine Geolocation, Celery/Redis, WebSockets, QR Tags, 62/62 Pytest | [find-it-ai-liard.vercel.app](https://find-it-ai-liard.vercel.app/) |
+| **NagrikSetu** | Full-Stack | Smart Civic SaaS for Complaint Tracking, Leaflet + OpenStreetMap Geolocation, Role-Based Dashboards | [nagriksetu-main.vercel.app](https://nagriksetu-main.vercel.app/) |
+| **ZENiX AI** | AI / ML | 3D Siri + Alexa Hybrid Orb, Speech Sentiment AI, Web Speech API, OS Task Automation | *Interactive Portal* |
+| **Brotherhood Clothing** | Full-Stack | Luxury Multi-Vendor Fashion Marketplace, Google OAuth + JWT, Admin Approval, Vendor Analytics | [brotherhood-ebon-omega.vercel.app](https://brotherhood-ebon-omega.vercel.app/) |
+| **Planto.** | UI / 3D | Forest-Green Glassmorphic Botanical Storefront with Organic Canvas Leaf Particles | *Interactive Portal* |
 
 ---
 
-## :wrench: GitHub Stats
+## 💼 Active Internships & Cohorts
 
-<div align="center" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-  <img src="https://github-readme-stats.vercel.app/api?username=gauswamiashih&show_icons=true&theme=dark&hide_border=true&bg_color=050a14&title_color=3b82f6&text_color=94a3b8&icon_color=3b82f6" alt="Gauswami Ashish GitHub Stats" width="48%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=gauswamiashih&layout=compact&theme=dark&hide_border=true&bg_color=050a14&title_color=3b82f6&text_color=94a3b8" alt="Top Languages Stats" width="48%" />
-</div>
+- **Pynexia Tech Cohort — AI & Machine Learning Intern (`In Progress`)**: Classical AI Foundations, State-Space Search (`BFS`, `A*`), Rule-Based Systems, and Minimax Game AI in Python ([Pynexia Repo](https://github.com/gauswamiashih/Pynexia)).
+- **SWYNEX — Data Science & ML Pipeline Intern (`In Progress`)**: End-to-end EDA, data cleaning, feature engineering, and leak-free `scikit-learn` preprocessing pipeline on the Telco Customer Churn dataset ([SWYNEX Repo](https://github.com/gauswamiashih/SWYNEX-Dataset-Exploration-Preprocessing)).
 
 ---
 
-## :raised_hands: Contribute
+## 🛠️ Latest Tech Stack & Performance Architecture
 
-You might encounter some bugs or want to extend sections while running this portfolio. Contributions are more than welcome!
-1. Fork the Project.
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your Changes (`git commit -m 'feat: Add some AmazingFeature'`).
-4. Push to the Branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
-
----
-
-## :coffee: Buy Me a Coffee
-
-[<img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" width="200" />](https://www.buymeacoffee.com/ "Buy me a Coffee")
+- **Core Frontend:** React 19.2, Vite 8.0 (Rolldown bundling with `manualChunks` for `vendor-react` & `vendor-supabase`), JavaScript (ES Modules)
+- **Code-Splitting:** `React.lazy()` + `Suspense` splits `FindIt`, `Zenix`, `Planto`, and `ProjectDetails` into on-demand chunks, keeping the initial entry bundle compact (~`122 kB` / `31 kB` gzip)
+- **Visuals & Styling:** Scoped CSS Glassmorphism (`App.css`, `index.css`), CSS 3D Perspective Mockups, HTML5 Canvas (`CosmicWallpaper`, `Particles`), `prefers-reduced-motion` support
+- **Backend & Messaging:** Supabase (`@supabase/supabase-js`), Resend Serverless Contact API (`api/`), anti-spam honeypot protection
+- **Tooling & SEO:** ESLint 10 (`eslint-plugin-react-hooks`, `react-refresh`), Open Graph & Twitter `summary_large_image` metadata
 
 ---
 
-## :rocket: Follow Me
+## 📂 Project Structure
 
-[![GitHub followers](https://img.shields.io/github/followers/gauswamiashih?style=social&label=Follow)](https://github.com/gauswamiashih "Follow Me")
-[![Twitter/X](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Fx.com%2Fgauswamiashih)](https://x.com/ "Follow on X")
+```text
+Ashish-Protfolio-main/
+├── api/                         # Serverless contact endpoint
+├── public/                      # Static assets (avatar.jpg, cosmic-nebula.jpg, favicon.svg, icons.svg)
+├── src/
+│   ├── assets/                  # Bundled static assets
+│   ├── components/              # Reusable UI & interactive widgets
+│   │   ├── CosmicWallpaper.jsx  # Living nebula + 60fps falling stars & shooting meteors canvas
+│   │   ├── CommandPalette.jsx   # Ctrl+K / ⌘K quick launcher modal
+│   │   └── PortfolioChatbot.jsx # Interactive AI portfolio assistant + styles
+│   ├── portals/                 # Lazy-loaded interactive project portals
+│   │   ├── FindIt.jsx & .css    # FindIt AI CLIP simulator & architecture portal
+│   │   ├── ProjectDetails.jsx   # Case-study portal for live projects
+│   │   ├── Zenix.jsx & .css     # 3D voice & OS assistant portal
+│   │   └── Planto.jsx & .css    # Botanical storefront showcase
+│   ├── data/
+│   │   └── portfolioData.jsx    # Centralized projects, skills, internships, certs, and nav data
+│   ├── lib/
+│   │   └── supabase.js          # Supabase client initialization
+│   ├── services/
+│   │   └── contactService.js    # Supabase + Resend contact submission handler
+│   ├── App.jsx & App.css        # Main portfolio shell, carousel, sections, and hash routing
+│   └── main.jsx & index.css     # App entry point and base design tokens
+├── index.html                   # SEO, Open Graph, and Twitter Card metadata
+└── vite.config.js               # Vite 8 + Rolldown manual chunking configuration
+```
 
 ---
 
-## :star: Give A Star
+## 🏆 Certifications & Recognition
 
-If you loved this interactive cyberpunk portfolio template, consider giving the repository a star to support its reach! 🌟
+- **Certified LLM Security Professional (CLLMSP)** — Red Team Leaders
+- **Gen AI on AWS** — AWS Student Builder Groups, Ganpat University
+- **2nd Position — Cyber Hackathon** — UVPCE / Ganpat University TechVerse 2026
+- **AI Impact Summit 2026** — Mission Upskill India Participant
+- **Startovate Participation Certificate** — IEEE Gujarat Section & IEEE India Council
 
 ---
 
-## :star2: Star History
+## 📬 Connect
 
-<a href="https://star-history.com/#gauswamiashih/Ashish-Protfolio&Timeline">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=gauswamiashih/Ashish-Protfolio&type=Timeline&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=gauswamiashih/Ashish-Protfolio&type=Timeline" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=gauswamiashih/Ashish-Protfolio&type=Timeline" />
-  </picture>
-</a>
+- **GitHub:** [github.com/gauswamiashih](https://github.com/gauswamiashih)
+- **LinkedIn:** [Gauswami Ashish](https://www.linkedin.com/in/gauswami-ashish-078870293)
+- **Email:** `gauswamiashish760@gmail.com`
