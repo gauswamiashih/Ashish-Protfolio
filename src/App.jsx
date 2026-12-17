@@ -45,7 +45,35 @@ function RevealBlock({ children, className = "" }) {
 }
 
 export default function App() {
+  const [themeMode, setThemeMode] = useState(() => {
+    const saved = typeof window !== "undefined" ? localStorage.getItem("portfolio-theme-mode") : null;
+    return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+  });
+  const [systemPrefersDark, setSystemPrefersDark] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches
+      : true
+  );
   const [activeFilter, setActiveFilter] = useState("All");
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e) => setSystemPrefersDark(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const resolvedTheme = themeMode === "system" ? (systemPrefersDark ? "dark" : "light") : themeMode;
+
+  useEffect(() => {
+    localStorage.setItem("portfolio-theme-mode", themeMode);
+    document.documentElement.dataset.theme = resolvedTheme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", resolvedTheme === "light" ? "#fafafa" : "#09090b");
+    }
+  }, [themeMode, resolvedTheme]);
   const [activeProject, setActiveProject] = useState(null);
   const [askOpen, setAskOpen] = useState(false);
   const [roleFitOpen, setRoleFitOpen] = useState(false);
@@ -106,8 +134,8 @@ export default function App() {
 
   return (
     <div className="portfolio-shell">
-      {/* Dark Black Background with Realistic Glowing Falling Stars */}
-      <StarfieldBackground />
+      {/* Theme-Aware Starfield Background */}
+      <StarfieldBackground theme={resolvedTheme} />
 
       {/* Subtle Top Scroll Progress Bar */}
       <div className="reading-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
@@ -137,15 +165,38 @@ export default function App() {
             </a>
           </nav>
 
-          <button
-            type="button"
-            className="nav-ai-btn"
-            onClick={() => setAskOpen(true)}
-            aria-label="Ask AI about Gauswami Ashish"
-          >
-            <span className="status-dot" aria-hidden="true" />
-            <span>Ask AI</span>
-          </button>
+          <div className="header-controls">
+            <div className="theme-switcher" role="group" aria-label="Color theme mode">
+              {[
+                { id: "light", icon: "☀", label: "Light" },
+                { id: "dark", icon: "☾", label: "Dark" },
+                { id: "system", icon: "◐", label: "Auto" },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`theme-opt-btn ${themeMode === opt.id ? "active" : ""}`}
+                  onClick={() => setThemeMode(opt.id)}
+                  aria-pressed={themeMode === opt.id}
+                  aria-label={`Use ${opt.label} theme`}
+                  title={`Theme: ${opt.label}`}
+                >
+                  <span aria-hidden="true">{opt.icon}</span>
+                  <span className="theme-opt-label">{opt.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="nav-ai-btn"
+              onClick={() => setAskOpen(true)}
+              aria-label="Ask AI about Gauswami Ashish"
+            >
+              <span className="status-dot" aria-hidden="true" />
+              <span>Ask AI</span>
+            </button>
+          </div>
         </div>
       </header>
 

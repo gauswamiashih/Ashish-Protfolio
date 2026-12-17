@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 
-export default function StarfieldBackground() {
+export default function StarfieldBackground({ theme = "dark" }) {
   const canvasRef = useRef(null);
+  const isLight = theme === "light";
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,8 +37,11 @@ export default function StarfieldBackground() {
     const stars = Array.from({ length: starCount }, (_, idx) => {
       const layer = idx % 3; // 0: distant, 1: mid, 2: close glowing star
       const colorRoll = Math.random();
-      const rgb =
-        colorRoll > 0.84
+      const rgb = isLight
+        ? colorRoll > 0.72
+          ? "2, 132, 199" // subtle sky blue on white
+          : "113, 113, 122" // subtle slate on white
+        : colorRoll > 0.84
           ? "56, 189, 248" // subtle cool accent starlight
           : colorRoll > 0.55
             ? "226, 232, 240" // silver-white
@@ -55,7 +59,17 @@ export default function StarfieldBackground() {
               : Math.random() * 1.35 + 0.85,
         speedY: layer === 0 ? 0.14 : layer === 1 ? 0.32 : 0.58,
         speedX: (Math.random() - 0.5) * 0.06,
-        baseAlpha: layer === 0 ? 0.42 : layer === 1 ? 0.72 : 0.95,
+        baseAlpha: isLight
+          ? layer === 0
+            ? 0.14
+            : layer === 1
+              ? 0.24
+              : 0.34
+          : layer === 0
+            ? 0.42
+            : layer === 1
+              ? 0.72
+              : 0.95,
         twinkleSpeed: Math.random() * 0.022 + 0.008,
         phase: Math.random() * Math.PI * 2,
         rgb,
@@ -71,7 +85,7 @@ export default function StarfieldBackground() {
         len: Math.random() * 95 + 75,
         speed: Math.random() * 7 + 9,
         angle: Math.PI * 0.3 + (Math.random() - 0.5) * 0.14,
-        alpha: 0.95,
+        alpha: isLight ? 0.45 : 0.95,
       });
     };
 
@@ -102,7 +116,6 @@ export default function StarfieldBackground() {
         const twinkle = 0.58 + 0.42 * Math.sin(s.phase);
         const alpha = s.baseAlpha * twinkle;
 
-        // Soft radial glow halo for realistic luminous stars (mid & close layers)
         if (s.layer >= 1) {
           const glowRadius = s.layer === 2 ? s.r * 5.5 : s.r * 3.2;
           const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowRadius);
@@ -115,7 +128,6 @@ export default function StarfieldBackground() {
           ctx.fill();
         }
 
-        // Crisp star core
         ctx.fillStyle = `rgba(${s.rgb}, ${alpha})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -136,9 +148,16 @@ export default function StarfieldBackground() {
           const tailX = m.x - Math.cos(m.angle) * m.len;
           const tailY = m.y - Math.sin(m.angle) * m.len;
 
+          const headColor = isLight
+            ? `rgba(2, 132, 199, ${Math.max(0, m.alpha)})`
+            : `rgba(255, 255, 255, ${Math.max(0, m.alpha)})`;
+          const midColor = isLight
+            ? `rgba(2, 132, 199, ${Math.max(0, m.alpha * 0.35)})`
+            : `rgba(56, 189, 248, ${Math.max(0, m.alpha * 0.55)})`;
+
           const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${Math.max(0, m.alpha)})`);
-          grad.addColorStop(0.3, `rgba(56, 189, 248, ${Math.max(0, m.alpha * 0.55)})`);
+          grad.addColorStop(0, headColor);
+          grad.addColorStop(0.3, midColor);
           grad.addColorStop(1, "rgba(56, 189, 248, 0)");
 
           ctx.strokeStyle = grad;
@@ -149,7 +168,7 @@ export default function StarfieldBackground() {
           ctx.lineTo(tailX, tailY);
           ctx.stroke();
 
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, m.alpha)})`;
+          ctx.fillStyle = headColor;
           ctx.beginPath();
           ctx.arc(m.x, m.y, 1.5, 0, Math.PI * 2);
           ctx.fill();
@@ -169,7 +188,7 @@ export default function StarfieldBackground() {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [isLight]);
 
   return (
     <div
@@ -179,8 +198,10 @@ export default function StarfieldBackground() {
         inset: 0,
         zIndex: 0,
         pointerEvents: "none",
-        background:
-          "radial-gradient(ellipse 80% 60% at 50% 0%, #0b0e14 0%, #050507 55%, #020203 100%)",
+        background: isLight
+          ? "radial-gradient(ellipse 80% 60% at 50% 0%, #ffffff 0%, #fafafa 60%, #f4f4f5 100%)"
+          : "radial-gradient(ellipse 80% 60% at 50% 0%, #0b0e14 0%, #050507 55%, #020203 100%)",
+        transition: "background 0.25s ease",
       }}
     >
       <canvas

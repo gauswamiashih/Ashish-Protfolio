@@ -24,7 +24,7 @@ export const NAV_LINKS = [
 
 export const PROOF_STRIP = [
   { value: "2nd Place", label: "Hackathon Winner", detail: "TechVerse 2026 · April 2026" },
-  { value: "9 Badges", label: "Google Cloud Skill Badges", detail: "GKE · Vision · Speech-to-Text" },
+  { value: "10 Badges", label: "Google Cloud Skill Badges", detail: "GKE · Vision · Speech-to-Text" },
   { value: "B.Tech CE", label: "Ganpat University", detail: "U.V. Patel College of Engineering" },
   {
     value: `${kb.projects.filter((p) => Boolean(p.liveUrl)).length}+ Apps`,
@@ -105,7 +105,7 @@ export const CERTIFICATIONS = [
     link: "https://drive.google.com/file/d/13Lih68iN1IrwwpOMOXkhl_mOPLQIyujH/view?usp=drivesdk",
   },
   {
-    title: "9 Google Cloud Skill Badges",
+    title: "10 Google Cloud Skill Badges",
     issuer: "Google Cloud Arcade Facilitator (Credly)",
     link: kb.links.credly,
   },
