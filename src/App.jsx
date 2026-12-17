@@ -3,6 +3,7 @@ import "./App.css";
 import CaseStudyDrawer from "./components/CaseStudyDrawer.jsx";
 import AskAshishDrawer from "./components/AskAshishDrawer.jsx";
 import RoleFitModal from "./components/RoleFitModal.jsx";
+import StarfieldBackground from "./components/StarfieldBackground.jsx";
 import { submitContactMessage } from "./services/contactService.js";
 import {
   PROFILE,
@@ -105,6 +106,9 @@ export default function App() {
 
   return (
     <div className="portfolio-shell">
+      {/* Dark Black Background with Realistic Glowing Falling Stars */}
+      <StarfieldBackground />
+
       {/* Subtle Top Scroll Progress Bar */}
       <div className="reading-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
 
@@ -181,8 +185,8 @@ export default function App() {
                 <img
                   src="/avatar.jpg"
                   alt="Portrait of Gauswami Ashish, Software Engineer specializing in AI/ML and Cybersecurity"
-                  width="260"
-                  height="260"
+                  width="280"
+                  height="350"
                   fetchPriority="high"
                 />
               </div>
