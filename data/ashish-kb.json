@@ -1,0 +1,128 @@
+{
+  "name": "Gauswami Ashish",
+  "alternateName": "Ashish Gauswami",
+  "role": "Software Engineer | AI/ML & Cybersecurity",
+  "location": "Palanpur, Gujarat, India",
+  "education": "B.Tech in Computer Engineering, U.V. Patel College of Engineering, Ganpat University",
+  "educationDetails": {
+    "degree": "B.Tech in Computer Engineering",
+    "college": "U.V. Patel College of Engineering, Ganpat University",
+    "years": "2023 – 2027",
+    "cgpa": "7.36 / 10"
+  },
+  "links": {
+    "portfolio": "https://ashish-protfolio-phi.vercel.app/",
+    "github": "https://github.com/gauswamiashih",
+    "linkedin": "https://www.linkedin.com/in/gauswami-ashish-078870293?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "credly": "https://www.credly.com/users/gauswami-ashish.c82a2709",
+    "email": "gauswamiashish760@gmail.com",
+    "resume": "https://drive.google.com/file/d/1omiAJaShbHWiSwm_QEx_OQCCqfQfnOHr/view?usp=sharing"
+  },
+  "highlights": [
+    "2nd Place Hackathon Winner (April 2026)",
+    "9 Google Cloud Skill Badges (GKE microservices, Cloud Vision API, Cloud Speech-to-Text API) via Google Cloud Arcade Facilitator",
+    "Tata Cybersecurity Security Analyst Job Simulation (IAM & security documentation)",
+    "Google & Kaggle 5-Day AI Agents Intensive Course",
+    "FutureSkills Prime Security and Breach Notification course",
+    "National Intellectual Property Awareness Mission (NIPAM) Certificate (April 2026)"
+  ],
+  "projects": [
+    {
+      "id": "nagriksetu",
+      "name": "NagrikSetu",
+      "badge": "Fund My Crazy — Build Night",
+      "categories": ["Civic / Agri-Tech", "Full-Stack"],
+      "liveUrl": "https://nagriksetu-main.vercel.app",
+      "githubUrl": "https://github.com/gauswamiashih/Nagriksetu-main",
+      "tech": ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Leaflet", "OpenStreetMap"],
+      "summary": "Geo-tagged civic issue reporting and complaint prioritization web app featuring live GPS capture and camera-only photo watermarking. Submitted to Fund My Crazy — Build Night at Ganpat University.",
+      "problem": "Municipal complaint portals suffer from inaccurate locations and fake or recycled gallery photo uploads.",
+      "solution": "Engineered a civic-tech web app enforcing live GPS coordinate capture and camera-only photo watermarking at submission time, backed by role-based authority dashboards.",
+      "impact": "Submitted to Fund My Crazy — Build Night; enables tamper-resistant civic reporting with real-time map pinning and lifecycle status updates."
+    },
+    {
+      "id": "udanpath",
+      "name": "UdanPath",
+      "badge": "Production · Guest Demo",
+      "categories": ["AI / ML", "Full-Stack"],
+      "liveUrl": "https://udanpath.vercel.app",
+      "githubUrl": "https://github.com/gauswamiashih/UDANPATH",
+      "tech": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Google Gemini API"],
+      "summary": "AI-guided exam roadmap and student recommendation platform backed by Supabase authentication and database services.",
+      "problem": "Indian aspirants struggle to decode scattered eligibility criteria across 50+ competitive exams, reservation quotas, and degree combinations.",
+      "solution": "Built a deterministic 0–100% eligibility engine paired with Google Gemini career roadmaps, Student DNA ATS scanning, and Supabase Row-Level Security.",
+      "impact": "Live on Vercel with a 1-click Guest Demo, role-based Student/Coordinator/Admin portals, and automatic offline master dataset fallback."
+    },
+    {
+      "id": "khedut-ai",
+      "name": "GAUSWAMI_Khedut_AI",
+      "badge": "Regional Agri-Tech AI",
+      "categories": ["AI / ML", "Civic / Agri-Tech"],
+      "liveUrl": "",
+      "githubUrl": "YOUR_KHEDUT_AI_GITHUB_URL",
+      "tech": ["Python", "Generative AI", "NLP (Gujarati)", "Prompt Engineering", "Web UI"],
+      "summary": "Gujarati-language agricultural AI assistant built to help farmers with crop disease identification and practical farming guidance.",
+      "problem": "Farmers in Gujarat rarely have instant access to localized agronomy advice or crop disease diagnosis in Gujarati.",
+      "solution": "Developed a Gujarati-language conversational AI assistant tailored for crop disease symptom identification, treatment steps, and seasonal farming guidance.",
+      "impact": "Removes the English-language barrier to modern AI agronomy tools for regional farming communities."
+    },
+    {
+      "id": "findit-ai",
+      "name": "FindIt AI",
+      "badge": "62/62 Pytest · Multimodal CLIP",
+      "categories": ["AI / ML", "Full-Stack"],
+      "liveUrl": "https://find-it-ai-liard.vercel.app",
+      "githubUrl": "https://github.com/gauswamiashih/FindIt-AI",
+      "tech": ["React 19", "FastAPI", "PyTorch CLIP", "PostgreSQL", "Celery", "Redis", "WebSockets", "Docker"],
+      "summary": "Multimodal Lost & Found platform using OpenAI CLIP ViT-B/32 embeddings, Haversine geolocation search, Celery/Redis workers, QR item tags, and WebSocket chat.",
+      "problem": "Keyword-only lost-and-found boards miss synonym reports ('blue bag' vs 'navy backpack') and expose personal phone numbers.",
+      "solution": "Architected an async FastAPI + Celery/Redis pipeline computing 512-dim CLIP image/text embeddings, Haversine geo-filtering, QR tags, and private WebSocket chat.",
+      "impact": "Automated weighted similarity matching (S >= 0.65) backed by MIME/PIL upload validation and a 62-test Pytest suite."
+    },
+    {
+      "id": "brotherhood-clothing",
+      "name": "Brotherhood Clothing",
+      "badge": "Multi-Vendor Commerce",
+      "categories": ["Full-Stack"],
+      "liveUrl": "https://brotherhood-ebon-omega.vercel.app",
+      "githubUrl": "https://github.com/gauswamiashih",
+      "tech": ["React", "TypeScript", "Node.js", "Express.js", "Supabase", "PostgreSQL", "JWT", "Google OAuth"],
+      "summary": "Multi-vendor fashion marketplace connecting Palanpur boutiques with Google OAuth, admin store approval workflows, shop profiles, and vendor analytics.",
+      "problem": "Independent boutiques in Palanpur lacked a unified multi-vendor digital marketplace with verified onboarding.",
+      "solution": "Built a full-stack marketplace featuring vendor registration, admin approval gates, shop profiles, follow system, and analytics over Express.js REST APIs.",
+      "impact": "Live multi-vendor storefront secured with Google OAuth and JWT role guards."
+    },
+    {
+      "id": "zenix-ai",
+      "name": "ZENiX AI",
+      "badge": "Voice & OS Assistant",
+      "categories": ["AI / ML", "Full-Stack"],
+      "liveUrl": "",
+      "githubUrl": "https://github.com/gauswamiashih",
+      "tech": ["React", "Python", "Flask", "FastAPI", "Web Speech API", "PyAutoGUI", "Hugging Face", "3D Canvas"],
+      "summary": "Multi-platform AI voice and OS automation assistant integrating speech sentiment recognition, a 3D visual orb, and desktop workflow execution.",
+      "problem": "Standard browser voice assistants cannot automate local desktop workflows or visualize real-time audio sentiment.",
+      "solution": "Combined a React Web Speech HUD with Python/Flask/FastAPI services, Hugging Face sentiment analysis, and PyAutoGUI desktop task automation.",
+      "impact": "Unifies web and desktop automation behind a low-latency voice interface."
+    },
+    {
+      "id": "planto",
+      "name": "Planto.",
+      "badge": "Interactive UI Storefront",
+      "categories": ["UI / Frontend"],
+      "liveUrl": "",
+      "githubUrl": "https://github.com/gauswamiashih",
+      "tech": ["React", "Vite", "CSS Glassmorphism", "HTML5 Canvas"],
+      "summary": "Botanical e-commerce storefront UI featuring forest-green glassmorphism, interactive product carousels, and an organic canvas leaf particle loop.",
+      "problem": "Botanical e-commerce templates often feel flat and fail to convey a tactile, modern storefront feel.",
+      "solution": "Built a responsive React storefront featuring layered CSS glassmorphism, interactive plant cards, and a lightweight Canvas particle system.",
+      "impact": "Demonstrates high-contrast UI craft and smooth 60fps Canvas motion without heavy animation libraries."
+    }
+  ],
+  "skills": {
+    "engineering": ["Python", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Supabase", "Firebase", "Vercel", "Render", "SQL", "Git"],
+    "ai_ml": ["AI Agents", "Prompt Engineering", "Cloud Vision API", "Cloud Speech-to-Text API", "AI-assisted full-stack prototyping"],
+    "cloud_security": ["Google Cloud (GKE)", "Ethical Hacking", "Identity & Access Management (IAM)", "Linux", "Security & Breach Notification"]
+  },
+  "availability": "Open to software engineering, AI/ML, and cybersecurity internships and collaborations (remote or in Ahmedabad, Gandhinagar, and Palanpur)."
+}

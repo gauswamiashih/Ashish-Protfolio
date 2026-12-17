@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashish-protfolio-phi.vercel.app/sitemap.xml
