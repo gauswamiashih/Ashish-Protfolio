@@ -51,7 +51,7 @@ export const SKILL_GROUPS = [
   },
 ];
 
-export const PROJECT_FILTERS = ["All", "AI / ML", "Full-Stack", "Civic / Agri-Tech"];
+export const PROJECT_FILTERS = ["All", "AI / ML", "Full-Stack", "Civic / Agri-Tech", "UI / Frontend"];
 
 export const PROJECTS = kb.projects.map((project) => ({
   id: project.id,

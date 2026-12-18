@@ -56,9 +56,14 @@ export default function CaseStudyDrawer({ project, onClose }) {
             </a>
           )}
           {isPlaceholderGithub ? (
-            <span className="btn-secondary btn-disabled" title="Repository link pending update">
-              GitHub (Link Pending)
-            </span>
+            <a
+              href="https://github.com/gauswamiashih"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              GitHub Profile ↗
+            </a>
           ) : (
             <a
               href={project.githubUrl}

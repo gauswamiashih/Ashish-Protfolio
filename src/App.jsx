@@ -1,9 +1,12 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import "./App.css";
 import CaseStudyDrawer from "./components/CaseStudyDrawer.jsx";
 import AskAshishDrawer from "./components/AskAshishDrawer.jsx";
 import RoleFitModal from "./components/RoleFitModal.jsx";
 import StarfieldBackground from "./components/StarfieldBackground.jsx";
+
+const loadStudioMode = () => import("./modes/StudioMode.jsx");
+const StudioMode = lazy(loadStudioMode);
 import { submitContactMessage } from "./services/contactService.js";
 import {
   PROFILE,
@@ -45,6 +48,10 @@ function RevealBlock({ children, className = "" }) {
 }
 
 export default function App() {
+  const [layoutMode, setLayoutMode] = useState(() => {
+    const saved = typeof window !== "undefined" ? localStorage.getItem("portfolio-layout-mode") : null;
+    return saved === "studio" || saved === "classic" ? saved : "classic";
+  });
   const [themeMode, setThemeMode] = useState(() => {
     const saved = typeof window !== "undefined" ? localStorage.getItem("portfolio-theme-mode") : null;
     return saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
@@ -67,13 +74,28 @@ export default function App() {
   const resolvedTheme = themeMode === "system" ? (systemPrefersDark ? "dark" : "light") : themeMode;
 
   useEffect(() => {
+    localStorage.setItem("portfolio-layout-mode", layoutMode);
+    document.documentElement.dataset.layout = layoutMode;
+    document.documentElement.style.backgroundColor = "";
+  }, [layoutMode]);
+
+  useEffect(() => {
     localStorage.setItem("portfolio-theme-mode", themeMode);
-    document.documentElement.dataset.theme = resolvedTheme;
+    const activeTheme = layoutMode === "studio" ? "dark" : resolvedTheme;
+    document.documentElement.dataset.theme = activeTheme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", resolvedTheme === "light" ? "#fafafa" : "#09090b");
+      metaTheme.setAttribute("content", layoutMode === "studio" ? "#0b0b0b" : activeTheme === "light" ? "#fafafa" : "#09090b");
     }
-  }, [themeMode, resolvedTheme]);
+  }, [themeMode, resolvedTheme, layoutMode]);
+
+  const switchLayoutMode = (nextMode) => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    setLayoutMode(nextMode);
+  };
   const [activeProject, setActiveProject] = useState(null);
   const [askOpen, setAskOpen] = useState(false);
   const [roleFitOpen, setRoleFitOpen] = useState(false);
@@ -83,6 +105,7 @@ export default function App() {
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "", botField: "" });
   const [contactStatus, setContactStatus] = useState("idle");
   const [contactFeedback, setContactFeedback] = useState("");
+  const [avatarError, setAvatarError] = useState(false);
 
   useEffect(() => {
     const updateScroll = () => {
@@ -133,9 +156,27 @@ export default function App() {
   };
 
   return (
-    <div className="portfolio-shell">
-      {/* Theme-Aware Starfield Background */}
-      <StarfieldBackground theme={resolvedTheme} />
+    <>
+      {layoutMode === "studio" ? (
+        <Suspense
+          fallback={
+            <div className="studio-loading-fallback" role="status" aria-live="polite">
+              <span className="studio-loading-spinner" aria-hidden="true" />
+              <span>Loading Studio Experience…</span>
+            </div>
+          }
+        >
+          <StudioMode
+            onSelectProject={setActiveProject}
+            onOpenAsk={() => setAskOpen(true)}
+            onOpenRoleFit={() => setRoleFitOpen(true)}
+            onSwitchToClassic={() => switchLayoutMode("classic")}
+          />
+        </Suspense>
+      ) : (
+        <div className="portfolio-shell">
+          {/* Theme-Aware Starfield Background */}
+          <StarfieldBackground theme={resolvedTheme} />
 
       {/* Subtle Top Scroll Progress Bar */}
       <div className="reading-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
@@ -145,7 +186,9 @@ export default function App() {
         <div className="container top-nav-inner">
           <a href="#top" className="brand-link" aria-label="Gauswami Ashish Home">
             <span className="brand-dot" aria-hidden="true" />
-            <span>{PROFILE.name}</span>
+            <span>
+              <span className="brand-name-first">Gauswami </span>Ashish
+            </span>
           </a>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -186,6 +229,19 @@ export default function App() {
                 </button>
               ))}
             </div>
+
+            <button
+              type="button"
+              className="nav-resume-btn mode-switch-btn"
+              onMouseEnter={loadStudioMode}
+              onFocus={loadStudioMode}
+              onClick={() => switchLayoutMode("studio")}
+              aria-label="Switch to Editorial Studio layout mode"
+              title="Switch to Mode 2 (Editorial Studio)"
+            >
+              <span aria-hidden="true">✦</span>
+              <span>Studio</span>
+            </button>
 
             <button
               type="button"
@@ -233,13 +289,34 @@ export default function App() {
 
             <div className="hero-portrait-wrap">
               <div className="hero-portrait-frame">
-                <img
-                  src="/avatar.jpg"
-                  alt="Portrait of Gauswami Ashish, Software Engineer specializing in AI/ML and Cybersecurity"
-                  width="280"
-                  height="350"
-                  fetchPriority="high"
-                />
+                {!avatarError ? (
+                  <img
+                    src="/avatar.jpg"
+                    alt="Portrait of Gauswami Ashish, Software Engineer specializing in AI/ML and Cybersecurity"
+                    width="280"
+                    height="350"
+                    fetchPriority="high"
+                    onError={() => setAvatarError(true)}
+                  />
+                ) : (
+                  <div
+                    role="img"
+                    aria-label="Gauswami Ashish initials avatar"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: "48px",
+                      fontWeight: 800,
+                      color: "var(--accent)",
+                      background: "var(--surface)",
+                    }}
+                  >
+                    GA
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -684,10 +761,12 @@ export default function App() {
         </a>
       </nav>
 
-      {/* COPY TOAST */}
-      {copiedToast && (
-        <div className="copy-toast" role="status" aria-live="polite">
-          Copied! {PROFILE.email}
+          {/* COPY TOAST */}
+          {copiedToast && (
+            <div className="copy-toast" role="status" aria-live="polite">
+              Copied! {PROFILE.email}
+            </div>
+          )}
         </div>
       )}
 
@@ -710,6 +789,6 @@ export default function App() {
         onClose={() => setRoleFitOpen(false)}
         email={PROFILE.email}
       />
-    </div>
+    </>
   );
 }

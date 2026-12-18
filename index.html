@@ -18,10 +18,17 @@
     <script>
       (function () {
         try {
+          var layout = localStorage.getItem("portfolio-layout-mode") === "studio" ? "studio" : "classic";
           var mode = localStorage.getItem("portfolio-theme-mode") || "system";
           var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var resolved = mode === "system" ? (dark ? "dark" : "light") : mode;
+          var resolved = layout === "studio" ? "dark" : (mode === "system" ? (dark ? "dark" : "light") : mode);
+          document.documentElement.dataset.layout = layout;
           document.documentElement.dataset.theme = resolved;
+          if (layout === "studio") {
+            document.documentElement.style.backgroundColor = "#0b0b0b";
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#0b0b0b");
+          }
         } catch (e) {}
       })();
     </script>
@@ -51,7 +58,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Pinyon+Script&display=swap"
       rel="stylesheet"
     />
 

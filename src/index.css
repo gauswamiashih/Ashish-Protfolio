@@ -59,6 +59,22 @@ html {
   color: var(--text);
 }
 
+html[data-layout="studio"] {
+  --bg: #0b0b0b;
+  --drawer-bg: #111114;
+  --accent: #e03a4e;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(139, 13, 26, 0.22);
+  --accent-border: rgba(224, 58, 78, 0.45);
+  background: #0b0b0b;
+  color: #f5f2ed;
+}
+
+html[data-layout="studio"] body {
+  background: #0b0b0b;
+  color: #f5f2ed;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -72,6 +88,11 @@ body {
 ::selection {
   background: var(--accent-soft);
   color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 a:focus-visible,
