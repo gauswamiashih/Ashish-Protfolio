@@ -641,8 +641,8 @@ export default function StudioMode({
               <div className="st-portrait-wrap">
                 {!avatarError ? (
                   <img
-                    src="/avatar-studio.jpg"
-                    alt="Gauswami Ashish editorial studio portrait"
+                    src="/avatar-studio.png"
+                    alt="Gauswami Ashish editorial studio cutout portrait"
                     width="864"
                     height="1152"
                     fetchPriority="high"
