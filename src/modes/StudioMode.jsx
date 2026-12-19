@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import "./StudioMode.css";
+import StudioSkillsArc from "./StudioSkillsArc.jsx";
+import StudioCertificatesBook from "./StudioCertificatesBook.jsx";
+import StudioAiBuddy from "./StudioAiBuddy.jsx";
 import { submitContactMessage } from "../services/contactService.js";
 import {
   PROFILE,
@@ -48,9 +51,67 @@ const SLIDES = [
   { id: "st-work", label: "Projects" },
   { id: "st-skills", label: "Skills" },
   { id: "st-experience", label: "Experience" },
+  { id: "st-certificates", label: "Certificates" },
   { id: "st-contact", label: "Contact" },
   { id: "st-closing", label: "Closing" },
 ];
+
+function RotatingBullet({ pillar, staggerMs, isPaused, reducedMotion }) {
+  const [index, setIndex] = useState(0);
+  const [animState, setAnimState] = useState("visible");
+  const descriptions = pillar.descriptions;
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    let intervalId;
+    const initialTimer = setTimeout(() => {
+      intervalId = setInterval(() => {
+        if (!isPaused) {
+          setAnimState("exiting");
+          setTimeout(() => {
+            setIndex((prev) => (prev + 1) % descriptions.length);
+            setAnimState("entering");
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => setAnimState("visible"));
+            });
+          }, 280);
+        }
+      }, 5000);
+    }, staggerMs);
+
+    return () => {
+      clearTimeout(initialTimer);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [descriptions.length, isPaused, reducedMotion, staggerMs]);
+
+  const textStyle = {
+    fontSize: "12px",
+    color: "var(--st-cream-70)",
+    lineHeight: 1.45,
+    transition: reducedMotion ? "none" : "opacity 300ms ease, transform 300ms ease",
+    opacity: reducedMotion ? 0.72 : animState === "visible" ? 0.72 : 0,
+    transform: reducedMotion
+      ? "none"
+      : animState === "exiting"
+        ? "translateY(-8px)"
+        : animState === "entering"
+          ? "translateY(8px)"
+          : "translateY(0)",
+  };
+
+  return (
+    <div className="st-pillar-item">
+      <div style={{ fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "4px" }}>
+        <span style={{ color: "var(--st-crimson-hi)", marginRight: "6px" }}>+</span>
+        {pillar.title}
+      </div>
+      <div style={{ minHeight: "36px", overflow: "hidden" }}>
+        <p style={textStyle}>{descriptions[reducedMotion ? 0 : index]}</p>
+      </div>
+    </div>
+  );
+}
 
 function useTypewriter(roles, reducedMotion) {
   const [display, setDisplay] = useState(reducedMotion ? roles[0] : "");
@@ -199,16 +260,16 @@ function StudioCursor({ reducedMotion }) {
 
 export default function StudioMode({
   onSelectProject,
-  onOpenAsk,
   onOpenRoleFit,
   onSwitchToClassic,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [activeSlide, setActiveSlide] = useState("st-hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [buddyOpen, setBuddyOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All");
-  const [pillarIdx, setPillarIdx] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [bulletsHovered, setBulletsHovered] = useState(false);
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "", botField: "" });
   const [contactStatus, setContactStatus] = useState("idle");
   const [contactFeedback, setContactFeedback] = useState("");
@@ -226,12 +287,6 @@ export default function StudioMode({
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const id = setInterval(() => setPillarIdx((v) => (v + 1) % 2), 4500);
-    return () => clearInterval(id);
-  }, [reducedMotion]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -396,7 +451,7 @@ export default function StudioMode({
           </a>
 
           <nav className="st-nav" aria-label="Studio navigation">
-            {SLIDES.slice(1, 5).map((item) => (
+            {SLIDES.slice(1, 6).map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
@@ -428,7 +483,7 @@ export default function StudioMode({
             <button
               type="button"
               className="st-pill-btn st-font-mono"
-              onClick={onOpenAsk}
+              onClick={() => setBuddyOpen((v) => !v)}
               aria-label="Ask AI about Gauswami Ashish"
             >
               <span aria-hidden="true">✦</span>
@@ -460,7 +515,7 @@ export default function StudioMode({
               overflowY: "auto",
             }}
           >
-            {SLIDES.slice(1, 5).map((item, idx) => (
+            {SLIDES.slice(1, 6).map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
@@ -618,7 +673,11 @@ export default function StudioMode({
             </div>
 
             {/* Right Column: Philosophy + Rotating Pillars */}
-            <div className="st-pillars-col">
+            <div
+              className="st-pillars-col"
+              onMouseEnter={() => setBulletsHovered(true)}
+              onMouseLeave={() => setBulletsHovered(false)}
+            >
               <div className="st-philosophy-card">
                 <div className="st-font-mono" style={{ fontSize: "10px", color: "var(--st-crimson-hi)", textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: "6px" }}>
                   + Philosophy
@@ -628,16 +687,14 @@ export default function StudioMode({
                 </p>
               </div>
 
-              {EDITORIAL_PILLARS.map((pillar) => (
-                <div key={pillar.title} className="st-pillar-item">
-                  <div style={{ fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "4px" }}>
-                    <span style={{ color: "var(--st-crimson-hi)", marginRight: "6px" }}>+</span>
-                    {pillar.title}
-                  </div>
-                  <p style={{ fontSize: "12px", color: "var(--st-cream-70)", lineHeight: 1.45 }}>
-                    {pillar.descriptions[pillarIdx]}
-                  </p>
-                </div>
+              {EDITORIAL_PILLARS.map((pillar, i) => (
+                <RotatingBullet
+                  key={pillar.title}
+                  pillar={pillar}
+                  staggerMs={i * 1500}
+                  isPaused={bulletsHovered}
+                  reducedMotion={reducedMotion}
+                />
               ))}
             </div>
           </div>
@@ -831,6 +888,10 @@ export default function StudioMode({
               </button>
             </div>
 
+            <div data-st-reveal="false">
+              <StudioSkillsArc reducedMotion={reducedMotion} />
+            </div>
+
             <div className="st-grid-3" style={{ marginBottom: "20px" }}>
               {SKILL_GROUPS.map((group) => (
                 <div key={group.title} data-st-reveal="false" className="st-card">
@@ -962,12 +1023,31 @@ export default function StudioMode({
           </div>
         </section>
 
+        {/* 4B. INTERACTIVE 3D CERTIFICATES BOOK */}
+        <section id="st-certificates" className="st-section">
+          <div className="st-container">
+            <div className="st-section-header">
+              <div>
+                <span className="st-font-mono st-eyebrow">04. CERTIFICATES</span>
+                <h2 className="st-font-display st-h2">CREDENTIALS ARCHIVE</h2>
+              </div>
+              <span className="st-font-mono" style={{ fontSize: "11.5px", color: "var(--st-cream-50)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                3D Flip Book · Click cover or pages to inspect
+              </span>
+            </div>
+
+            <div data-st-reveal="false">
+              <StudioCertificatesBook reducedMotion={reducedMotion} />
+            </div>
+          </div>
+        </section>
+
         {/* 5. CONTACT */}
         <section id="st-contact" className="st-section">
           <div className="st-container">
             <div className="st-section-header">
               <div>
-                <span className="st-font-mono st-eyebrow">04. DIRECT LINE</span>
+                <span className="st-font-mono st-eyebrow">05. DIRECT LINE</span>
                 <h2 className="st-font-display st-h2">CONTACT</h2>
               </div>
               <div className="st-contact-actions" style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
@@ -1061,7 +1141,7 @@ export default function StudioMode({
             <p className="st-font-mono" style={{ fontSize: "11.5px", color: "var(--st-cream-50)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: "32px" }}>
               {PROFILE.location}
             </p>
-            <div style={{ paddingTop: "20px", borderTop: "1px solid var(--st-border)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", fontSize: "12px", color: "var(--st-cream-50)" }} className="st-font-mono">
+            <div style={{ paddingTop: "20px", paddingLeft: "68px", borderTop: "1px solid var(--st-border)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", fontSize: "12px", color: "var(--st-cream-50)" }} className="st-font-mono">
               <span>© {new Date().getFullYear()} {PROFILE.name}.</span>
               <button
                 type="button"
@@ -1074,6 +1154,13 @@ export default function StudioMode({
           </div>
         </section>
       </main>
+
+      <StudioAiBuddy
+        isOpen={buddyOpen}
+        onToggle={() => setBuddyOpen((v) => !v)}
+        onClose={() => setBuddyOpen(false)}
+        reducedMotion={reducedMotion}
+      />
     </div>
   );
 }
