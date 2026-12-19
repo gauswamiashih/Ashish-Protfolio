@@ -131,7 +131,7 @@ export default function StudioSkillsArc({ reducedMotion }) {
     if (isHovered || clickPaused || reducedMotion) return;
     const id = setInterval(() => {
       setActive((prev) => (prev + 1) % n);
-    }, 4500);
+    }, 2500);
     return () => clearInterval(id);
   }, [isHovered, clickPaused, reducedMotion, n]);
 
