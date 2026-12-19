@@ -494,6 +494,222 @@ function DescriptionPage({ cert, onOpenLightbox }) {
   );
 }
 
+function CornerFiligree({ style }) {
+  return (
+    <svg
+      width="56"
+      height="56"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      style={{ position: "absolute", pointerEvents: "none", ...style }}
+    >
+      <path
+        d="M6 54C6 34 10 22 22 14C30 9 42 7 56 7M12 46C12 31 18 22 28 16C34 12 43 11 50 11"
+        stroke="#D8BC7E"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 26C19 26 23 22 22 17C17 17 14 21 14 26ZM26 15C31 17 34 13 33 8C28 9 25 12 26 15ZM10 38C15 37 18 33 17 28C12 29 9 33 10 38Z"
+        fill="#D8BC7E"
+        fillOpacity="0.88"
+      />
+      <path
+        d="M8 8L20 20M8 14C12 10 16 10 18 14"
+        stroke="#F0D89C"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <circle cx="9" cy="9" r="2.2" fill="#F0D89C" />
+    </svg>
+  );
+}
+
+function CrestEmblem({ compact = false }) {
+  const s = compact ? 58 : 74;
+  return (
+    <svg width={s} height={s} viewBox="0 0 80 80" fill="none" aria-hidden="true" style={{ marginBottom: compact ? "10px" : "14px" }}>
+      {/* Laurel Wreath */}
+      <path
+        d="M20 56C13 48 11 36 16 25C18 21 22 17 25 16M60 56C67 48 69 36 64 25C62 21 58 17 55 16"
+        stroke="#D8BC7E"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M18 52C14 49 12 45 14 42C17 44 19 48 18 52ZM14 41C11 38 11 33 14 31C16 34 16 38 14 41ZM16 30C15 26 17 22 20 21C21 25 19 28 16 30ZM23 21C24 17 27 15 30 16C29 19 26 21 23 21Z"
+        fill="#E6CB88"
+      />
+      <path
+        d="M62 52C66 49 68 45 66 42C63 44 61 48 62 52ZM66 41C69 38 69 33 66 31C64 34 64 38 66 41ZM64 30C65 26 63 22 60 21C59 25 61 28 64 30ZM57 21C56 17 53 15 50 16C51 19 54 21 57 21Z"
+        fill="#E6CB88"
+      />
+      {/* Torch & Flame */}
+      <path d="M40 12C43 17 44 21 40 25C36 21 37 17 40 12Z" fill="#F2DA9B" />
+      <path d="M36 27H44L41.5 52H38.5L36 27Z" fill="#D8BC7E" />
+      {/* Open Book */}
+      <path
+        d="M24 33C29 31 35 32 40 36C45 32 51 31 56 33V49C51 47 45 48 40 52C35 48 29 47 24 49V33Z"
+        fill="#8B0D1A"
+        stroke="#F0D89C"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M40 36V52M28 38C31 37 34 38 37 39M28 43C31 42 34 43 37 44M43 39C46 38 49 37 52 38M43 44C46 43 49 42 52 44" stroke="#E6CB88" strokeWidth="1.3" strokeLinecap="round" />
+      {/* Base Ribbon */}
+      <path d="M27 59C32 63 48 63 53 59" stroke="#D8BC7E" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function RosetteDivider({ compact = false }) {
+  return (
+    <div style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "center", justifyContent: "center", width: compact ? "200px" : "250px", margin: compact ? "12px 0 18px" : "14px 0 22px" }}>
+      <div style={{ flex: 1, height: "1px", background: "linear-gradient(90deg, transparent, #D8BC7E)" }} />
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ margin: "0 10px", flexShrink: 0 }}>
+        <circle cx="12" cy="12" r="8" stroke="#D8BC7E" strokeWidth="1.2" />
+        <circle cx="12" cy="12" r="2.5" fill="#F0D89C" />
+        <path d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19" stroke="#D8BC7E" strokeWidth="1" strokeOpacity="0.85" />
+      </svg>
+      <div style={{ flex: 1, height: "1px", background: "linear-gradient(90deg, #D8BC7E, transparent)" }} />
+    </div>
+  );
+}
+
+function OrnateCoverFace({ name, compact = false }) {
+  return (
+    <>
+      {/* Leather grain overlay */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          opacity: 0.16,
+          pointerEvents: "none",
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        }}
+      />
+
+      {/* Subtle Dark Vignette */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "radial-gradient(circle at 55% 45%, transparent 45%, rgba(0,0,0,0.34) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Spine strip with 3 raised gold bands */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: compact ? "14px" : "20px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: compact ? "36px 0" : "44px 0",
+          background: "linear-gradient(90deg, #670B15 0%, #A8111F 45%, #820B17 100%)",
+          borderLeft: "1px solid rgba(240,216,156,0.55)",
+          boxShadow: "inset 2px 0 0 rgba(255,255,255,0.22), inset -6px 0 12px rgba(0,0,0,0.4)",
+        }}
+      >
+        <span style={{ width: "100%", height: "2.5px", background: "linear-gradient(90deg, #B8914A, #F0D89C, #B8914A)" }} />
+        <span style={{ width: "100%", height: "2.5px", background: "linear-gradient(90deg, #B8914A, #F0D89C, #B8914A)" }} />
+        <span style={{ width: "100%", height: "2.5px", background: "linear-gradient(90deg, #B8914A, #F0D89C, #B8914A)" }} />
+      </div>
+
+      {/* Ornate Double Gold Frame & Filigree Corners */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: compact ? "12px 12px 12px 22px" : "16px 16px 16px 28px",
+          border: "1.5px solid rgba(216,188,126,0.68)",
+          borderRadius: "4px",
+          pointerEvents: "none",
+        }}
+      >
+        <div style={{ position: "absolute", inset: "5px", border: "1px dashed rgba(216,188,126,0.48)" }} />
+        <div style={{ position: "absolute", inset: "9px", border: "1px solid rgba(216,188,126,0.34)" }} />
+        <CornerFiligree style={{ top: "-2px", left: "-2px", width: compact ? "42px" : "56px", height: compact ? "42px" : "56px" }} />
+        <CornerFiligree style={{ top: "-2px", right: "-2px", transform: "scaleX(-1)", width: compact ? "42px" : "56px", height: compact ? "42px" : "56px" }} />
+        <CornerFiligree style={{ bottom: "-2px", left: "-2px", transform: "scaleY(-1)", width: compact ? "42px" : "56px", height: compact ? "42px" : "56px" }} />
+        <CornerFiligree style={{ bottom: "-2px", right: "-2px", transform: "scale(-1, -1)", width: compact ? "42px" : "56px", height: compact ? "42px" : "56px" }} />
+      </div>
+
+      <CrestEmblem compact={compact} />
+
+      <span
+        className="st-font-mono"
+        style={{
+          position: "relative",
+          zIndex: 2,
+          fontSize: compact ? "10.5px" : "12px",
+          textTransform: "uppercase",
+          letterSpacing: "0.24em",
+          color: "#F3E3B8",
+          marginBottom: "8px",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "8px",
+        }}
+      >
+        <span style={{ color: "#D8BC7E" }}>✦</span>
+        <span>{name}</span>
+        <span style={{ color: "#D8BC7E" }}>✦</span>
+      </span>
+
+      <h3
+        style={{
+          position: "relative",
+          zIndex: 2,
+          fontFamily: "Georgia, 'Times New Roman', serif",
+          fontSize: compact ? "30px" : "42px",
+          fontWeight: 700,
+          letterSpacing: "0.06em",
+          textTransform: "uppercase",
+          background: "linear-gradient(180deg, #FCEAC0 0%, #D8BC7E 55%, #B58C45 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.45))",
+          lineHeight: 1.05,
+        }}
+      >
+        CERTIFICATES
+      </h3>
+
+      <RosetteDivider compact={compact} />
+
+      <span
+        className="st-font-mono"
+        style={{
+          position: "relative",
+          zIndex: 2,
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "8px",
+          fontSize: "11.5px",
+          textTransform: "uppercase",
+          letterSpacing: "0.16em",
+          color: "rgba(245,242,237,0.88)",
+        }}
+      >
+        <BookOpen size={15} />
+        {compact ? "TAP TO OPEN" : "CLICK TO OPEN"}
+      </span>
+    </>
+  );
+}
+
 export default function StudioCertificatesBook({ reducedMotion }) {
   const certs = BOOK_CREDENTIALS;
   const n = certs.length;
@@ -675,72 +891,7 @@ export default function StudioCertificatesBook({ reducedMotion }) {
                       animation: !isTurned && !reducedMotion ? "certGoldPulse 3.5s ease-in-out infinite" : "none",
                     }}
                   >
-                    {/* Leather grain overlay */}
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: "absolute",
-                        inset: 0,
-                        opacity: 0.14,
-                        pointerEvents: "none",
-                        backgroundImage:
-                          "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-                      }}
-                    />
-
-                    {/* Spine strip with 3 raised gold bands */}
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: "absolute",
-                        left: 0,
-                        top: 0,
-                        bottom: 0,
-                        width: "18px",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                        padding: "44px 0",
-                        background: "linear-gradient(90deg, #7A0F1B 0%, #A8111F 45%, #8B0D1A 100%)",
-                        borderLeft: "1px solid rgba(216,188,126,0.6)",
-                        boxShadow: "inset 2px 0 0 rgba(255,255,255,0.2), inset -6px 0 10px rgba(0,0,0,0.35)",
-                      }}
-                    >
-                      <span style={{ width: "100%", height: "2px", background: "rgba(216,188,126,0.9)" }} />
-                      <span style={{ width: "100%", height: "2px", background: "rgba(216,188,126,0.9)" }} />
-                      <span style={{ width: "100%", height: "2px", background: "rgba(216,188,126,0.9)" }} />
-                    </div>
-
-                    {/* Double gold inset border & corners */}
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: "absolute",
-                        inset: "18px 18px 18px 28px",
-                        border: "1px solid rgba(201,169,106,0.55)",
-                        borderRadius: "4px",
-                        pointerEvents: "none",
-                      }}
-                    >
-                      <div style={{ position: "absolute", inset: "4px", border: "1px solid rgba(201,169,106,0.28)" }} />
-                      <span style={{ position: "absolute", top: "-4px", left: "-4px", width: "9px", height: "9px", borderTop: "2px solid #C9A96A", borderLeft: "2px solid #C9A96A" }} />
-                      <span style={{ position: "absolute", top: "-4px", right: "-4px", width: "9px", height: "9px", borderTop: "2px solid #C9A96A", borderRight: "2px solid #C9A96A" }} />
-                      <span style={{ position: "absolute", bottom: "-4px", left: "-4px", width: "9px", height: "9px", borderBottom: "2px solid #C9A96A", borderLeft: "2px solid #C9A96A" }} />
-                      <span style={{ position: "absolute", bottom: "-4px", right: "-4px", width: "9px", height: "9px", borderBottom: "2px solid #C9A96A", borderRight: "2px solid #C9A96A" }} />
-                    </div>
-
-                    <span className="st-font-mono" style={{ position: "relative", zIndex: 2, fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.26em", color: "rgba(245,242,237,0.85)", marginBottom: "14px" }}>
-                      {PROFILE.name}
-                    </span>
-                    <div style={{ position: "relative", zIndex: 2, width: "56px", height: "1px", background: "rgba(201,169,106,0.75)", marginBottom: "18px" }} />
-                    <h3 className="st-font-display" style={{ position: "relative", zIndex: 2, fontSize: "48px", fontWeight: 900, textTransform: "uppercase", color: "#D8BC7E", textShadow: "0 1px 0 rgba(0,0,0,0.5)" }}>
-                      CERTIFICATES
-                    </h3>
-                    <div style={{ position: "relative", zIndex: 2, width: "56px", height: "1px", background: "rgba(201,169,106,0.75)", marginTop: "18px", marginBottom: "26px" }} />
-                    <span className="st-font-mono" style={{ position: "relative", zIndex: 2, display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11.5px", textTransform: "uppercase", letterSpacing: "0.14em", color: "rgba(245,242,237,0.78)" }}>
-                      <BookOpen size={15} />
-                      CLICK TO OPEN
-                    </span>
+                    <OrnateCoverFace name={PROFILE.name} />
                   </button>
 
                   <div
@@ -948,18 +1099,7 @@ export default function StudioCertificatesBook({ reducedMotion }) {
                 cursor: "pointer",
               }}
             >
-              <div aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "12px", background: "#680913" }} />
-              <span className="st-font-mono" style={{ fontSize: "11px", letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(245,242,237,0.8)", marginBottom: "14px" }}>
-                {PROFILE.name}
-              </span>
-              <div style={{ width: "48px", height: "1px", background: "#D8BC7E", marginBottom: "16px" }} />
-              <h3 className="st-font-display" style={{ fontSize: "38px", fontWeight: 900, textTransform: "uppercase", color: "#D8BC7E" }}>
-                CERTIFICATES
-              </h3>
-              <div style={{ width: "48px", height: "1px", background: "#D8BC7E", marginTop: "16px", marginBottom: "22px" }} />
-              <span className="st-font-mono" style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.14em", color: "#F5F2ED" }}>
-                <BookOpen size={14} /> TAP TO OPEN
-              </span>
+              <OrnateCoverFace name={PROFILE.name} compact />
             </button>
           ) : mobilePage > n * 2 ? (
             <div

@@ -18,7 +18,8 @@
     <script>
       (function () {
         try {
-          var layout = localStorage.getItem("portfolio-layout-mode") === "studio" ? "studio" : "classic";
+          var savedLayout = localStorage.getItem("portfolio-layout-mode");
+          var layout = savedLayout === "classic" ? "classic" : "studio";
           var mode = localStorage.getItem("portfolio-theme-mode") || "system";
           var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
           var resolved = layout === "studio" ? "dark" : (mode === "system" ? (dark ? "dark" : "light") : mode);

@@ -1,12 +1,10 @@
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import CaseStudyDrawer from "./components/CaseStudyDrawer.jsx";
 import AskAshishDrawer from "./components/AskAshishDrawer.jsx";
 import RoleFitModal from "./components/RoleFitModal.jsx";
 import StarfieldBackground from "./components/StarfieldBackground.jsx";
-
-const loadStudioMode = () => import("./modes/StudioMode.jsx");
-const StudioMode = lazy(loadStudioMode);
+import StudioMode from "./modes/StudioMode.jsx";
 import { submitContactMessage } from "./services/contactService.js";
 import {
   PROFILE,
@@ -50,7 +48,7 @@ function RevealBlock({ children, className = "" }) {
 export default function App() {
   const [layoutMode, setLayoutMode] = useState(() => {
     const saved = typeof window !== "undefined" ? localStorage.getItem("portfolio-layout-mode") : null;
-    return saved === "studio" || saved === "classic" ? saved : "classic";
+    return saved === "classic" || saved === "studio" ? saved : "studio";
   });
   const [themeMode, setThemeMode] = useState(() => {
     const saved = typeof window !== "undefined" ? localStorage.getItem("portfolio-theme-mode") : null;
@@ -158,21 +156,12 @@ export default function App() {
   return (
     <>
       {layoutMode === "studio" ? (
-        <Suspense
-          fallback={
-            <div className="studio-loading-fallback" role="status" aria-live="polite">
-              <span className="studio-loading-spinner" aria-hidden="true" />
-              <span>Loading Studio Experience…</span>
-            </div>
-          }
-        >
-          <StudioMode
-            onSelectProject={setActiveProject}
-            onOpenAsk={() => setAskOpen(true)}
-            onOpenRoleFit={() => setRoleFitOpen(true)}
-            onSwitchToClassic={() => switchLayoutMode("classic")}
-          />
-        </Suspense>
+        <StudioMode
+          onSelectProject={setActiveProject}
+          onOpenAsk={() => setAskOpen(true)}
+          onOpenRoleFit={() => setRoleFitOpen(true)}
+          onSwitchToClassic={() => switchLayoutMode("classic")}
+        />
       ) : (
         <div className="portfolio-shell">
           {/* Theme-Aware Starfield Background */}
@@ -233,11 +222,9 @@ export default function App() {
             <button
               type="button"
               className="nav-resume-btn mode-switch-btn"
-              onMouseEnter={loadStudioMode}
-              onFocus={loadStudioMode}
               onClick={() => switchLayoutMode("studio")}
               aria-label="Switch to Editorial Studio layout mode"
-              title="Switch to Mode 2 (Editorial Studio)"
+              title="Switch to Editorial Studio"
             >
               <span aria-hidden="true">✦</span>
               <span>Studio</span>
