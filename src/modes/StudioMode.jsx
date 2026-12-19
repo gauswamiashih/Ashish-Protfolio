@@ -635,16 +635,16 @@ export default function StudioMode({
               </div>
             </div>
 
-            {/* Center Column: Framed Monochrome Portrait with Crimson Backlight */}
+            {/* Center Column: Editorial Studio Portrait with Crimson Backlight */}
             <div className="st-portrait-col">
               <div className="st-portrait-glow" aria-hidden="true" />
               <div className="st-portrait-wrap">
                 {!avatarError ? (
                   <img
-                    src="/avatar.jpg"
-                    alt="Gauswami Ashish editorial portrait"
-                    width="360"
-                    height="450"
+                    src="/avatar-studio.jpg"
+                    alt="Gauswami Ashish editorial studio portrait"
+                    width="864"
+                    height="1152"
                     fetchPriority="high"
                     onError={() => setAvatarError(true)}
                   />
