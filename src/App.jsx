@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import "./App.css";
-import CaseStudyDrawer from "./components/CaseStudyDrawer.jsx";
-import AskAshishDrawer from "./components/AskAshishDrawer.jsx";
-import RoleFitModal from "./components/RoleFitModal.jsx";
-import StarfieldBackground from "./components/StarfieldBackground.jsx";
 import StudioMode from "./modes/StudioMode.jsx";
+
+const CaseStudyDrawer = lazy(() => import("./components/CaseStudyDrawer.jsx"));
+const AskAshishDrawer = lazy(() => import("./components/AskAshishDrawer.jsx"));
+const RoleFitModal = lazy(() => import("./components/RoleFitModal.jsx"));
+const StarfieldBackground = lazy(() => import("./components/StarfieldBackground.jsx"));
 import { submitContactMessage } from "./services/contactService.js";
 import {
   PROFILE,
@@ -165,7 +166,9 @@ export default function App() {
       ) : (
         <div className="portfolio-shell">
           {/* Theme-Aware Starfield Background */}
-          <StarfieldBackground theme={resolvedTheme} />
+          <Suspense fallback={null}>
+            <StarfieldBackground theme={resolvedTheme} />
+          </Suspense>
 
       {/* Subtle Top Scroll Progress Bar */}
       <div className="reading-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
@@ -255,6 +258,7 @@ export default function App() {
 
               <h1 id="hero-name" className="hero-h1">
                 {PROFILE.name}
+                <span className="sr-only"> — AI/ML, Python, Cybersecurity &amp; Full-Stack Developer</span>
               </h1>
 
               <p className="hero-lead">{PROFILE.headline}</p>
@@ -277,14 +281,19 @@ export default function App() {
             <div className="hero-portrait-wrap">
               <div className="hero-portrait-frame">
                 {!avatarError ? (
-                  <img
-                    src="/avatar.jpg"
-                    alt="Portrait of Gauswami Ashish, Software Engineer specializing in AI/ML and Cybersecurity"
-                    width="280"
-                    height="350"
-                    fetchPriority="high"
-                    onError={() => setAvatarError(true)}
-                  />
+                  <picture>
+                    <source srcSet="/avatar.avif" type="image/avif" />
+                    <source srcSet="/avatar.webp" type="image/webp" />
+                    <img
+                      src="/avatar.jpg"
+                      alt="Gauswami Ashish — AI/ML, Python, Cybersecurity and Full-Stack Developer portrait"
+                      width="280"
+                      height="350"
+                      decoding="async"
+                      fetchPriority="high"
+                      onError={() => setAvatarError(true)}
+                    />
+                  </picture>
                 ) : (
                   <div
                     role="img"
@@ -309,8 +318,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* PROOF STRIP */}
-        <section className="proof-strip container" aria-label="Key credentials">
+        {/* PROOF STRIP / ABOUT HIGHLIGHTS */}
+        <section id="about" className="proof-strip container" aria-labelledby="about-heading">
+          <h2 id="about-heading" className="sr-only">
+            About Gauswami Ashish — Key Credentials
+          </h2>
           <div className="proof-grid">
             {PROOF_STRIP.map((item) => (
               <div key={item.label} className="proof-card">
@@ -496,7 +508,7 @@ export default function App() {
                 {INTERNSHIPS.map((intern) => (
                   <div key={intern.company} className="exp-card">
                     <div className="project-card-top">
-                      <strong style={{ fontSize: "16px" }}>{intern.role}</strong>
+                      <h3 style={{ fontSize: "16px", fontWeight: 700 }}>{intern.role}</h3>
                       <span className="mono-badge">{intern.status}</span>
                     </div>
                     <div style={{ fontSize: "13px", color: "var(--accent)", fontWeight: 600 }}>
@@ -521,7 +533,7 @@ export default function App() {
 
                 <div className="exp-card">
                   <div className="project-card-top">
-                    <strong style={{ fontSize: "16px" }}>{PROFILE.education.degree}</strong>
+                    <h3 style={{ fontSize: "16px", fontWeight: 700 }}>{PROFILE.education.degree}</h3>
                     <span className="mono-badge">{PROFILE.education.years}</span>
                   </div>
                   <div style={{ fontSize: "13px", color: "var(--text-muted)" }}>
@@ -557,7 +569,7 @@ export default function App() {
                 ))}
 
                 <div className="exp-card" style={{ marginTop: "6px" }}>
-                  <strong style={{ fontSize: "14px" }}>Verified Highlights &amp; Simulations</strong>
+                  <h3 style={{ fontSize: "14px", fontWeight: 700 }}>Verified Highlights &amp; Simulations</h3>
                   <ul className="gaps-list" style={{ marginTop: "4px" }}>
                     {HIGHLIGHTS.slice(2).map((hl) => (
                       <li key={hl}>{hl}</li>
@@ -582,9 +594,9 @@ export default function App() {
 
           <div className="contact-bar">
             <div>
-              <div style={{ fontSize: "16px", fontWeight: 700, marginBottom: "4px" }}>
+              <h3 style={{ fontSize: "16px", fontWeight: 700, marginBottom: "4px" }}>
                 {PROFILE.email}
-              </div>
+              </h3>
               <div style={{ fontSize: "13px", color: "var(--text-muted)" }}>
                 {PROFILE.location} · Fast response for internships &amp; engineering roles.
               </div>
@@ -757,25 +769,31 @@ export default function App() {
         </div>
       )}
 
-      {/* CASE STUDY DRAWER */}
-      <CaseStudyDrawer
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+      {/* LAZY-LOADED OVERLAYS & MODALS */}
+      <Suspense fallback={null}>
+        {activeProject && (
+          <CaseStudyDrawer
+            project={activeProject}
+            onClose={() => setActiveProject(null)}
+          />
+        )}
 
-      {/* ASK ABOUT ASHISH AI DRAWER */}
-      <AskAshishDrawer
-        isOpen={askOpen}
-        onClose={() => setAskOpen(false)}
-        email={PROFILE.email}
-      />
+        {askOpen && (
+          <AskAshishDrawer
+            isOpen={askOpen}
+            onClose={() => setAskOpen(false)}
+            email={PROFILE.email}
+          />
+        )}
 
-      {/* CHECK ROLE FIT (HR) MODAL */}
-      <RoleFitModal
-        isOpen={roleFitOpen}
-        onClose={() => setRoleFitOpen(false)}
-        email={PROFILE.email}
-      />
+        {roleFitOpen && (
+          <RoleFitModal
+            isOpen={roleFitOpen}
+            onClose={() => setRoleFitOpen(false)}
+            email={PROFILE.email}
+          />
+        )}
+      </Suspense>
     </>
   );
 }
