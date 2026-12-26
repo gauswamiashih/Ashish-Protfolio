@@ -1,5 +1,3 @@
-import { saveMessageToSupabase, isSupabaseConfigured } from '../lib/supabase.js';
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT_KEY = 'portfolio_last_contact_ts';
 const MIN_SUBMISSION_INTERVAL_MS = 15000; // 15 seconds cooldown
@@ -90,11 +88,14 @@ export async function submitContactMessage({ name, email, message, botField }) {
   const payload = validation.data;
   let dbSaved = false;
   let emailSent = false;
+  let supabaseReady = false;
   let errors = [];
 
-  // 3. Save to Supabase (if configured)
-  if (isSupabaseConfigured) {
-    try {
+  // 3. Dynamically load & save to Supabase (keeps initial bundle slim & fast)
+  try {
+    const { saveMessageToSupabase, isSupabaseConfigured } = await import('../lib/supabase.js');
+    supabaseReady = Boolean(isSupabaseConfigured);
+    if (supabaseReady) {
       const { error } = await saveMessageToSupabase(payload);
       if (error) {
         console.warn('Supabase save error:', error.message);
@@ -102,10 +103,10 @@ export async function submitContactMessage({ name, email, message, botField }) {
       } else {
         dbSaved = true;
       }
-    } catch (dbErr) {
-      console.warn('Supabase execution error:', dbErr);
-      errors.push('Database connection failed');
     }
+  } catch (dbErr) {
+    console.warn('Supabase execution error:', dbErr);
+    errors.push('Database connection failed');
   }
 
   // 4. Send Email Notification
@@ -167,7 +168,7 @@ export async function submitContactMessage({ name, email, message, botField }) {
   }
 
   // In local development or before keys are set up:
-  if (!isSupabaseConfigured && !emailSent) {
+  if (!supabaseReady && !emailSent) {
     if (import.meta.env.DEV) {
       console.info('[Dev Mode] Contact submission simulated. Configure .env with Supabase / Resend for production delivery.');
       updateRateLimit();

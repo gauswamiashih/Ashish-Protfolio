@@ -61,6 +61,7 @@ export const PROJECTS = kb.projects.map((project) => ({
   badge: project.badge || "Project",
   liveUrl: project.liveUrl || null,
   githubUrl: project.githubUrl || "",
+  previewImage: project.previewImage || null,
   tech: project.tech || [],
   caseStudy: {
     problem: project.problem,

@@ -640,14 +640,19 @@ export default function StudioMode({
               <div className="st-portrait-glow" aria-hidden="true" />
               <div className="st-portrait-wrap">
                 {!avatarError ? (
-                  <img
-                    src="/avatar-studio.png"
-                    alt="Gauswami Ashish editorial studio cutout portrait"
-                    width="864"
-                    height="1152"
-                    fetchPriority="high"
-                    onError={() => setAvatarError(true)}
-                  />
+                  <picture>
+                    <source srcSet="/avatar-studio.avif" type="image/avif" />
+                    <source srcSet="/avatar-studio.webp" type="image/webp" />
+                    <img
+                      src="/avatar-studio.png"
+                      alt="Gauswami Ashish editorial studio cutout portrait"
+                      width="864"
+                      height="1152"
+                      decoding="async"
+                      fetchPriority="high"
+                      onError={() => setAvatarError(true)}
+                    />
+                  </picture>
                 ) : (
                   <div
                     role="img"
@@ -775,35 +780,56 @@ export default function StudioMode({
                   </span>
                 </div>
 
-                <h3 className="st-font-display" style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 800, textTransform: "uppercase", marginBottom: "8px", overflowWrap: "anywhere" }}>
-                  {featuredProject.title}
-                </h3>
-                <p style={{ fontSize: "15px", color: "var(--st-cream-70)", lineHeight: 1.6, marginBottom: "16px", maxWidth: "780px" }}>
-                  {featuredProject.tagline}
-                </p>
+                <div className={featuredProject.previewImage ? "st-featured-split" : undefined}>
+                  <div>
+                    <h3 className="st-font-display" style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 800, textTransform: "uppercase", marginBottom: "8px", overflowWrap: "anywhere" }}>
+                      {featuredProject.title}
+                    </h3>
+                    <p style={{ fontSize: "15px", color: "var(--st-cream-70)", lineHeight: 1.6, marginBottom: "16px", maxWidth: "780px" }}>
+                      {featuredProject.tagline}
+                    </p>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "18px", fontSize: "13px", color: "var(--st-cream-70)" }}>
-                  <div><strong style={{ color: "var(--st-crimson-hi)" }}>• Problem:</strong> {featuredProject.caseStudy.problem}</div>
-                  <div><strong style={{ color: "var(--st-crimson-hi)" }}>• Solution:</strong> {featuredProject.caseStudy.solution}</div>
-                  <div><strong style={{ color: "var(--st-crimson-hi)" }}>• Impact:</strong> {featuredProject.caseStudy.impact}</div>
-                </div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "18px", fontSize: "13px", color: "var(--st-cream-70)" }}>
+                      <div><strong style={{ color: "var(--st-crimson-hi)" }}>• Problem:</strong> {featuredProject.caseStudy.problem}</div>
+                      <div><strong style={{ color: "var(--st-crimson-hi)" }}>• Solution:</strong> {featuredProject.caseStudy.solution}</div>
+                      <div><strong style={{ color: "var(--st-crimson-hi)" }}>• Impact:</strong> {featuredProject.caseStudy.impact}</div>
+                    </div>
 
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "18px" }}>
-                  {featuredProject.tech.map((t) => (
-                    <span key={t} className="st-font-mono st-tag">{t}</span>
-                  ))}
-                </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "18px" }}>
+                      {featuredProject.tech.map((t) => (
+                        <span key={t} className="st-font-mono st-tag">{t}</span>
+                      ))}
+                    </div>
 
-                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }} onClick={(e) => e.stopPropagation()}>
-                  {featuredProject.liveUrl && (
-                    <a href={featuredProject.liveUrl} target="_blank" rel="noopener noreferrer" className="st-btn-crimson st-font-mono">
-                      Live Demo ↗
-                    </a>
-                  )}
-                  {featuredProject.githubUrl && !featuredProject.githubUrl.startsWith("YOUR_") && (
-                    <a href={featuredProject.githubUrl} target="_blank" rel="noopener noreferrer" className="st-btn-outline st-font-mono">
-                      GitHub ⌥
-                    </a>
+                    <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }} onClick={(e) => e.stopPropagation()}>
+                      {featuredProject.liveUrl && (
+                        <a href={featuredProject.liveUrl} target="_blank" rel="noopener noreferrer" className="st-btn-crimson st-font-mono">
+                          Live Demo ↗
+                        </a>
+                      )}
+                      {featuredProject.githubUrl && !featuredProject.githubUrl.startsWith("YOUR_") && (
+                        <a href={featuredProject.githubUrl} target="_blank" rel="noopener noreferrer" className="st-btn-outline st-font-mono">
+                          GitHub ⌥
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {featuredProject.previewImage && (
+                    <div className="st-featured-preview">
+                      <picture>
+                        <source srcSet={featuredProject.previewImage.replace(/\.(webp|jpg|png)$/i, ".avif")} type="image/avif" />
+                        <source srcSet={featuredProject.previewImage} type="image/webp" />
+                        <img
+                          src={featuredProject.previewImage.replace(/\.(webp|avif)$/i, ".jpg")}
+                          alt={`${featuredProject.title} live application interface preview`}
+                          width="1200"
+                          height="529"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
+                    </div>
                   )}
                 </div>
               </div>

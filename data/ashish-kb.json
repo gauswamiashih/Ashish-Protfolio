@@ -28,6 +28,20 @@
   ],
   "projects": [
     {
+      "id": "udanpath",
+      "name": "UdanPath",
+      "badge": "Production · Guest Demo",
+      "categories": ["AI / ML", "Full-Stack"],
+      "liveUrl": "https://udanpath.vercel.app",
+      "githubUrl": "https://github.com/gauswamiashih/UDANPATH",
+      "previewImage": "/udanpath-preview.webp",
+      "tech": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Google Gemini API"],
+      "summary": "AI-guided exam roadmap and student recommendation platform backed by Supabase authentication and database services.",
+      "problem": "Indian aspirants struggle to decode scattered eligibility criteria across 50+ competitive exams, reservation quotas, and degree combinations.",
+      "solution": "Built a deterministic 0–100% eligibility engine paired with Google Gemini career roadmaps, Student DNA ATS scanning, and Supabase Row-Level Security.",
+      "impact": "Live on Vercel with a 1-click Guest Demo, role-based Student/Coordinator/Admin portals, and automatic offline master dataset fallback."
+    },
+    {
       "id": "nagriksetu",
       "name": "NagrikSetu",
       "badge": "Fund My Crazy — Build Night",
@@ -39,19 +53,6 @@
       "problem": "Municipal complaint portals suffer from inaccurate locations and fake or recycled gallery photo uploads.",
       "solution": "Engineered a civic-tech web app enforcing live GPS coordinate capture and camera-only photo watermarking at submission time, backed by role-based authority dashboards.",
       "impact": "Submitted to Fund My Crazy — Build Night; enables tamper-resistant civic reporting with real-time map pinning and lifecycle status updates."
-    },
-    {
-      "id": "udanpath",
-      "name": "UdanPath",
-      "badge": "Production · Guest Demo",
-      "categories": ["AI / ML", "Full-Stack"],
-      "liveUrl": "https://udanpath.vercel.app",
-      "githubUrl": "https://github.com/gauswamiashih/UDANPATH",
-      "tech": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Google Gemini API"],
-      "summary": "AI-guided exam roadmap and student recommendation platform backed by Supabase authentication and database services.",
-      "problem": "Indian aspirants struggle to decode scattered eligibility criteria across 50+ competitive exams, reservation quotas, and degree combinations.",
-      "solution": "Built a deterministic 0–100% eligibility engine paired with Google Gemini career roadmaps, Student DNA ATS scanning, and Supabase Row-Level Security.",
-      "impact": "Live on Vercel with a 1-click Guest Demo, role-based Student/Coordinator/Admin portals, and automatic offline master dataset fallback."
     },
     {
       "id": "khedut-ai",
