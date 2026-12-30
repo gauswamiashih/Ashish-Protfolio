@@ -41,7 +41,7 @@ const EDITORIAL_PILLARS = [
     title: "Cloud & Security",
     descriptions: [
       `${PROOF_STRIP[1].value} in Google Cloud (${PROOF_STRIP[1].detail}).`,
-      `${CERTIFICATIONS[0].title} & ${PROOF_STRIP[0].value} ${PROOF_STRIP[0].label}.`,
+      `${CERTIFICATIONS[1]?.title || "Certified LLM Security Professional (CLLMSP)"} & ${PROOF_STRIP[0].value} ${PROOF_STRIP[0].label}.`,
     ],
   },
 ];
@@ -856,6 +856,23 @@ export default function StudioMode({
                     <span className="st-font-mono st-crimson-badge">{project.badge}</span>
                   </div>
 
+                  {project.previewImage && (
+                    <div className="st-card-preview">
+                      <picture>
+                        <source srcSet={project.previewImage.replace(/\.(webp|jpg|png)$/i, ".avif")} type="image/avif" />
+                        <source srcSet={project.previewImage} type="image/webp" />
+                        <img
+                          src={project.previewImage.replace(/\.(webp|avif)$/i, ".jpg")}
+                          alt={`${project.title} interactive interface showcase`}
+                          width="1200"
+                          height="675"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
+                    </div>
+                  )}
+
                   <h3 className="st-font-display" style={{ fontSize: "clamp(24px, 5.5vw, 28px)", fontWeight: 800, textTransform: "uppercase", overflowWrap: "anywhere" }}>
                     {project.title}
                   </h3>
@@ -995,9 +1012,16 @@ export default function StudioMode({
                       {intern.company}
                     </div>
                     <p style={{ fontSize: "13.5px", color: "var(--st-cream-70)", lineHeight: 1.55 }}>{intern.summary}</p>
-                    <a href={intern.repoUrl} target="_blank" rel="noopener noreferrer" className="st-btn-outline st-font-mono" style={{ width: "fit-content", minHeight: "44px", padding: "0 16px" }}>
-                      View Repository ↗
-                    </a>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+                      {intern.certificateUrl && (
+                        <a href={intern.certificateUrl} target="_blank" rel="noopener noreferrer" className="st-btn-crimson st-font-mono" style={{ width: "fit-content", minHeight: "44px", padding: "0 16px" }}>
+                          Certificate ↗
+                        </a>
+                      )}
+                      <a href={intern.repoUrl} target="_blank" rel="noopener noreferrer" className="st-btn-outline st-font-mono" style={{ width: "fit-content", minHeight: "44px", padding: "0 16px" }}>
+                        View Repository ↗
+                      </a>
+                    </div>
                   </div>
                 ))}
 

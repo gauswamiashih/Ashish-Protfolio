@@ -95,6 +95,81 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
     setLayoutMode(nextMode);
   };
+
+  useEffect(() => {
+    const loader = document.getElementById("site-preloader");
+    if (!loader) return;
+
+    const bar = document.getElementById("site-preloader-bar");
+    const pctEl = document.getElementById("site-preloader-pct");
+    const statusEl = document.getElementById("site-preloader-status");
+    const skipBtn = document.getElementById("site-preloader-skip");
+
+    let dismissed = false;
+    let rafId = 0;
+    let lockTimer = 0;
+    let removeTimer = 0;
+
+    const finish = () => {
+      if (dismissed) return;
+      dismissed = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(lockTimer);
+      if (bar) bar.style.width = "100%";
+      if (pctEl) pctEl.textContent = "100%";
+      if (statusEl) statusEl.textContent = "SYSTEM READY";
+      loader.classList.add("is-done");
+      removeTimer = window.setTimeout(() => loader.remove(), 760);
+    };
+
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      lockTimer = window.setTimeout(finish, 120);
+      return () => {
+        clearTimeout(lockTimer);
+        clearTimeout(removeTimer);
+      };
+    }
+
+    const onKey = (e) => {
+      if (e.key === "Escape" || e.key === "Enter") finish();
+    };
+    skipBtn?.addEventListener("click", finish);
+    window.addEventListener("keydown", onKey);
+
+    const startTime = performance.now();
+    const duration = 920;
+
+    const tick = (now) => {
+      if (dismissed) return;
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const pct = Math.round(12 + eased * 88);
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
+      if (statusEl) {
+        if (pct >= 88) statusEl.textContent = "SYSTEM READY";
+        else if (pct >= 45) statusEl.textContent = "LOADING AI & PROJECTS";
+      }
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        lockTimer = window.setTimeout(finish, 150);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(lockTimer);
+      clearTimeout(removeTimer);
+      skipBtn?.removeEventListener("click", finish);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
   const [activeProject, setActiveProject] = useState(null);
   const [askOpen, setAskOpen] = useState(false);
   const [roleFitOpen, setRoleFitOpen] = useState(false);
@@ -391,6 +466,23 @@ export default function App() {
                       <span className="mono-badge">{project.categories[0]}</span>
                     </div>
 
+                    {project.previewImage && (
+                      <div className="project-card-preview">
+                        <picture>
+                          <source srcSet={project.previewImage.replace(/\.(webp|jpg|png)$/i, ".avif")} type="image/avif" />
+                          <source srcSet={project.previewImage} type="image/webp" />
+                          <img
+                            src={project.previewImage.replace(/\.(webp|avif)$/i, ".jpg")}
+                            alt={`${project.title} homepage interface preview`}
+                            width="1200"
+                            height="675"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </div>
+                    )}
+
                     <h3 className="project-title">{project.title}</h3>
                     <p className="project-tagline">{project.tagline}</p>
 
@@ -517,7 +609,18 @@ export default function App() {
                     <p style={{ fontSize: "13.5px", color: "var(--text-muted)", lineHeight: 1.55 }}>
                       {intern.summary}
                     </p>
-                    <div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+                      {intern.certificateUrl && (
+                        <a
+                          href={intern.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="card-action-link"
+                          style={{ width: "fit-content", borderColor: "var(--accent)", color: "var(--accent)" }}
+                        >
+                          Certificate ↗
+                        </a>
+                      )}
                       <a
                         href={intern.repoUrl}
                         target="_blank"

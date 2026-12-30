@@ -74,11 +74,14 @@ export const HIGHLIGHTS = kb.highlights;
 
 export const INTERNSHIPS = [
   {
-    company: "Pynexia Tech Cohort",
-    role: "AI & Machine Learning Intern",
-    status: "Active",
-    summary: "Implementing Classical AI foundations, State-Space Search (BFS, A*), Rule-Based Systems, and Minimax Game AI in Python.",
+    company: "Pynexia Technology",
+    role: "Artificial Intelligence Intern",
+    status: "Completed · Nov–Dec 2026",
+    summary:
+      "Completed 1-month Artificial Intelligence Internship (20 Nov – 20 Dec 2026) implementing Classical AI foundations, State-Space Search (BFS, A*), Rule-Based Systems, and Minimax Game AI in Python.",
     repoUrl: "https://github.com/gauswamiashih/Pynexia",
+    certificateUrl:
+      "https://drive.google.com/file/d/1_Tn_oeWdpE7uAK_neJKC80MbPYBSpKhu/view?usp=drivesdk",
   },
   {
     company: "SWYNEX",
@@ -90,6 +93,11 @@ export const INTERNSHIPS = [
 ];
 
 export const CERTIFICATIONS = [
+  {
+    title: "AI Internship Certificate (1 Month)",
+    issuer: "Pynexia Technology (Nov–Dec 2026 · ISO 9001:2015)",
+    link: "https://drive.google.com/file/d/1_Tn_oeWdpE7uAK_neJKC80MbPYBSpKhu/view?usp=drivesdk",
+  },
   {
     title: "Certified LLM Security Professional (CLLMSP)",
     issuer: "Red Team Leaders",

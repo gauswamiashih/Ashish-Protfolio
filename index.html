@@ -119,8 +119,292 @@
         ]
       }
     </script>
+    <!-- Critical Initial Preloader Styles (renders at 0ms before JS) -->
+    <style>
+      #site-preloader {
+        --pl-bg: #0b0b0b;
+        --pl-fg: #f5f2ed;
+        --pl-muted: rgba(245, 242, 237, 0.56);
+        --pl-border: rgba(245, 242, 237, 0.14);
+        --pl-accent: #e03a4e;
+        --pl-accent-glow: rgba(224, 58, 78, 0.38);
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(18px, 4vw, 36px);
+        background:
+          radial-gradient(circle at 50% 42%, var(--pl-accent-glow) 0%, transparent 48%),
+          var(--pl-bg);
+        color: var(--pl-fg);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+        transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.45s ease;
+        will-change: transform, opacity;
+      }
+
+      html[data-layout="classic"][data-theme="dark"] #site-preloader {
+        --pl-bg: #09090b;
+        --pl-fg: #fafafa;
+        --pl-muted: #a1a1aa;
+        --pl-border: rgba(255, 255, 255, 0.12);
+        --pl-accent: #38bdf8;
+        --pl-accent-glow: rgba(56, 189, 248, 0.24);
+      }
+
+      html[data-layout="classic"][data-theme="light"] #site-preloader {
+        --pl-bg: #fafafa;
+        --pl-fg: #09090b;
+        --pl-muted: #52525b;
+        --pl-border: rgba(9, 9, 11, 0.12);
+        --pl-accent: #0284c7;
+        --pl-accent-glow: rgba(2, 132, 199, 0.14);
+      }
+
+      #site-preloader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, var(--pl-border) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--pl-border) 1px, transparent 1px);
+        background-size: 64px 64px;
+        opacity: 0.28;
+        mask-image: radial-gradient(circle at center, black 20%, transparent 78%);
+        -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 78%);
+        pointer-events: none;
+      }
+
+      #site-preloader.is-done {
+        transform: translateY(-104%);
+        pointer-events: none;
+      }
+
+      .pl-bar-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--pl-muted);
+      }
+
+      .pl-skip {
+        appearance: none;
+        background: transparent;
+        border: 1px solid var(--pl-border);
+        color: var(--pl-fg);
+        font-family: inherit;
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 7px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .pl-skip:hover {
+        border-color: var(--pl-accent);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .pl-center {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 22px;
+        margin: auto 0;
+      }
+
+      .pl-orbit {
+        position: relative;
+        width: 108px;
+        height: 108px;
+        display: grid;
+        place-items: center;
+      }
+
+      .pl-ring-outer {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px dashed var(--pl-border);
+        animation: plSpin 10s linear infinite;
+      }
+
+      .pl-ring-arc {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        border-top-color: var(--pl-accent);
+        border-right-color: var(--pl-accent);
+        animation: plSpinReverse 1.5s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+        filter: drop-shadow(0 0 8px var(--pl-accent-glow));
+      }
+
+      .pl-monogram {
+        width: 62px;
+        height: 62px;
+        border-radius: 16px;
+        border: 1px solid var(--pl-border);
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+        display: grid;
+        place-items: center;
+        font-family: 'Big Shoulders Display', 'Inter', sans-serif;
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: var(--pl-fg);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 18px var(--pl-accent-glow);
+      }
+
+      .pl-name-wrap {
+        overflow: hidden;
+      }
+
+      .pl-name {
+        font-family: 'Big Shoulders Display', 'Inter', sans-serif;
+        font-size: clamp(36px, 7vw, 68px);
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        line-height: 0.95;
+        text-transform: uppercase;
+        animation: plRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .pl-role {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: clamp(10.5px, 2.2vw, 12px);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--pl-muted);
+        animation: plFade 0.7s ease 0.15s both;
+      }
+
+      .pl-progress-box {
+        width: min(320px, 78vw);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .pl-track {
+        width: 100%;
+        height: 2px;
+        background: var(--pl-border);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .pl-fill {
+        width: 12%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--pl-accent), var(--pl-fg));
+        box-shadow: 0 0 12px var(--pl-accent);
+        transition: width 0.08s linear;
+      }
+
+      .pl-meta {
+        display: flex;
+        justify-content: space-between;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--pl-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pl-meta strong {
+        color: var(--pl-fg);
+      }
+
+      @keyframes plSpin {
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes plSpinReverse {
+        to { transform: rotate(-360deg); }
+      }
+
+      @keyframes plRise {
+        from { opacity: 0; transform: translateY(28px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes plFade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pl-ring-outer,
+        .pl-ring-arc,
+        .pl-name,
+        .pl-role {
+          animation: none;
+        }
+        #site-preloader {
+          transition: opacity 0.2s ease;
+        }
+        #site-preloader.is-done {
+          transform: none;
+          opacity: 0;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="site-preloader" aria-hidden="true">
+      <div class="pl-bar-row">
+        <span>00 // PORTFOLIO BOOT</span>
+        <button id="site-preloader-skip" type="button" class="pl-skip" tabindex="-1">Skip ↵</button>
+      </div>
+
+      <div class="pl-center">
+        <div class="pl-orbit">
+          <div class="pl-ring-outer"></div>
+          <div class="pl-ring-arc"></div>
+          <div class="pl-monogram">GA</div>
+        </div>
+
+        <div>
+          <div class="pl-name-wrap">
+            <div class="pl-name">GAUSWAMI ASHISH</div>
+          </div>
+          <div class="pl-role">AI/ML · PYTHON · CYBERSECURITY</div>
+        </div>
+
+        <div class="pl-progress-box">
+          <div class="pl-track">
+            <div id="site-preloader-bar" class="pl-fill"></div>
+          </div>
+          <div class="pl-meta">
+            <span id="site-preloader-status">INITIALIZING WORKSPACE</span>
+            <strong id="site-preloader-pct">00%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-bar-row">
+        <span>GANPAT UNIVERSITY · PALANPUR</span>
+        <span>v2026.12</span>
+      </div>
+    </div>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

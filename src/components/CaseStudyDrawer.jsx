@@ -44,6 +44,23 @@ export default function CaseStudyDrawer({ project, onClose }) {
         </h2>
         <p className="drawer-tagline">{project.tagline}</p>
 
+        {project.previewImage && (
+          <div className="drawer-preview">
+            <picture>
+              <source srcSet={project.previewImage.replace(/\.(webp|jpg|png)$/i, ".avif")} type="image/avif" />
+              <source srcSet={project.previewImage} type="image/webp" />
+              <img
+                src={project.previewImage.replace(/\.(webp|avif)$/i, ".jpg")}
+                alt={`${project.title} visual showcase`}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        )}
+
         <div className="drawer-actions">
           {project.liveUrl && (
             <a

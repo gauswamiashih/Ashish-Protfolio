@@ -14,12 +14,24 @@ import { CERTIFICATIONS, PROFILE } from "../data/portfolioData.jsx";
 
 const BOOK_CREDENTIALS = [
   {
+    id: "pynexia-internship",
+    category: "AI INTERNSHIP · 1 MONTH",
+    title: CERTIFICATIONS[0]?.title || "AI Internship Certificate (1 Month)",
+    issuer: CERTIFICATIONS[0]?.issuer || "Pynexia Technology (Nov–Dec 2026 · ISO 9001:2015)",
+    date: "20 Nov – 20 Dec 2026",
+    verifyUrl: CERTIFICATIONS[0]?.link,
+    image: "/pynexia-certificate.webp",
+    description:
+      "Awarded by Pynexia Technology (Nagpur, ISO 9001:2015 & MSME Certified) upon successfully completing a 1-month Artificial Intelligence Internship covering machine learning model workflows, Python engineering, and applied AI deployment.",
+    covers: ["Artificial Intelligence", "1-Month Internship", "Model Workflows", "Pynexia Tech"],
+  },
+  {
     id: "cllmsp",
     category: "LLM & AI SECURITY",
-    title: CERTIFICATIONS[0]?.title || "Certified LLM Security Professional (CLLMSP)",
-    issuer: CERTIFICATIONS[0]?.issuer || "Red Team Leaders",
+    title: CERTIFICATIONS[1]?.title || "Certified LLM Security Professional (CLLMSP)",
+    issuer: CERTIFICATIONS[1]?.issuer || "Red Team Leaders",
     date: "June 2026",
-    verifyUrl: CERTIFICATIONS[0]?.link,
+    verifyUrl: CERTIFICATIONS[1]?.link,
     description:
       "Verified expertise in prompt injection defense, jailbreak mitigation, RAG poisoning threat models, and securing production LLM pipelines against adversarial attacks.",
     covers: ["Prompt Security", "OWASP LLM Top 10", "Red Teaming", "AI Guardrails"],
@@ -27,10 +39,10 @@ const BOOK_CREDENTIALS = [
   {
     id: "hackathon-2nd",
     category: "ACHIEVEMENT · 2ND PLACE",
-    title: CERTIFICATIONS[1]?.title || "2nd Position — Cyber Hackathon",
-    issuer: CERTIFICATIONS[1]?.issuer || "UVPCE / Ganpat University TechVerse 2026",
+    title: CERTIFICATIONS[2]?.title || "2nd Position — Cyber Hackathon",
+    issuer: CERTIFICATIONS[2]?.issuer || "UVPCE / Ganpat University TechVerse 2026",
     date: "April 2026",
-    verifyUrl: CERTIFICATIONS[1]?.link,
+    verifyUrl: CERTIFICATIONS[2]?.link,
     description:
       "Awarded 2nd Place among competing university teams for rapidly engineering and pitching a resilient, security-first technical solution under live hackathon evaluation.",
     covers: ["2nd Place Winner", "Cybersecurity", "Rapid Prototyping", "Live Pitch"],
@@ -38,10 +50,10 @@ const BOOK_CREDENTIALS = [
   {
     id: "gcp-10-badges",
     category: "CLOUD ARCHITECTURE",
-    title: CERTIFICATIONS[3]?.title || "10 Google Cloud Skill Badges",
-    issuer: CERTIFICATIONS[3]?.issuer || "Google Cloud Arcade Facilitator (Credly)",
+    title: CERTIFICATIONS[4]?.title || "10 Google Cloud Skill Badges",
+    issuer: CERTIFICATIONS[4]?.issuer || "Google Cloud Arcade Facilitator (Credly)",
     date: "2025 – 2026",
-    verifyUrl: CERTIFICATIONS[3]?.link || PROFILE.credlyUrl,
+    verifyUrl: CERTIFICATIONS[4]?.link || PROFILE.credlyUrl,
     description:
       "Earned 10 hands-on Google Cloud Skill Badges covering GKE containerized microservices, Cloud Vision API, Cloud Speech-to-Text API, IAM, and cloud networking.",
     covers: ["Google Cloud", "GKE Microservices", "Vision API", "Speech-to-Text"],
@@ -49,10 +61,10 @@ const BOOK_CREDENTIALS = [
   {
     id: "genai-aws",
     category: "GENERATIVE AI",
-    title: CERTIFICATIONS[2]?.title || "Gen AI on AWS",
-    issuer: CERTIFICATIONS[2]?.issuer || "AWS Student Builder Groups, Ganpat University",
+    title: CERTIFICATIONS[3]?.title || "Gen AI on AWS",
+    issuer: CERTIFICATIONS[3]?.issuer || "AWS Student Builder Groups, Ganpat University",
     date: "2026",
-    verifyUrl: CERTIFICATIONS[2]?.link,
+    verifyUrl: CERTIFICATIONS[3]?.link,
     description:
       "Practical architecture workshop focused on deploying generative AI workflows, foundation model inference patterns, and scalable cloud-native backends on AWS.",
     covers: ["Generative AI", "AWS Cloud", "Model Inference", "System Design"],
@@ -287,7 +299,35 @@ function CertificateLightbox({ cert, onClose }) {
           </button>
         </div>
 
-        <CertificatePlate cert={cert} isLarge />
+        {cert.image ? (
+          <div
+            style={{
+              width: "100%",
+              maxHeight: "65vh",
+              borderRadius: "10px",
+              overflow: "hidden",
+              border: "1px solid rgba(201,169,106,0.45)",
+              background: "#fff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <picture style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+              <source srcSet={cert.image.replace(/\.(webp|jpg|png)$/i, ".avif")} type="image/avif" />
+              <source srcSet={cert.image} type="image/webp" />
+              <img
+                src={cert.image.replace(/\.(webp|avif)$/i, ".jpg")}
+                alt={`${cert.title} certificate`}
+                width="1200"
+                height="849"
+                style={{ width: "100%", maxHeight: "62vh", height: "auto", objectFit: "contain", display: "block" }}
+              />
+            </picture>
+          </div>
+        ) : (
+          <CertificatePlate cert={cert} isLarge />
+        )}
 
         <div style={{ marginTop: "18px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
           <p style={{ fontSize: "13px", color: "rgba(245,242,237,0.75)", maxWidth: "480px", lineHeight: 1.55 }}>
@@ -348,7 +388,38 @@ function ImagePage({ cert, pageNumber, onOpenLightbox }) {
             justifyContent: "center",
           }}
         >
-          <CertificatePlate cert={cert} />
+          {cert.image ? (
+            <div
+              style={{
+                width: "100%",
+                height: "100%",
+                borderRadius: "8px",
+                overflow: "hidden",
+                border: "2px solid #c9a96a",
+                background: "#fffdf8",
+                boxShadow: "0 8px 20px rgba(0,0,0,0.14)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <picture style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <source srcSet={cert.image.replace(/\.(webp|jpg|png)$/i, ".avif")} type="image/avif" />
+                <source srcSet={cert.image} type="image/webp" />
+                <img
+                  src={cert.image.replace(/\.(webp|avif)$/i, ".jpg")}
+                  alt={`${cert.title} official document`}
+                  width="1200"
+                  height="849"
+                  loading="lazy"
+                  decoding="async"
+                  style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+                />
+              </picture>
+            </div>
+          ) : (
+            <CertificatePlate cert={cert} />
+          )}
         </button>
       </div>
 
