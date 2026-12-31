@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
 import "./App.css";
-import StudioMode from "./modes/StudioMode.jsx";
 
+const StudioMode = lazy(() => import("./modes/StudioMode.jsx"));
+const PlantoPortal = lazy(() => import("./portals/Planto.jsx"));
+const ZenixPortal = lazy(() => import("./portals/Zenix.jsx"));
 const CaseStudyDrawer = lazy(() => import("./components/CaseStudyDrawer.jsx"));
 const AskAshishDrawer = lazy(() => import("./components/AskAshishDrawer.jsx"));
 const RoleFitModal = lazy(() => import("./components/RoleFitModal.jsx"));
@@ -171,7 +173,52 @@ export default function App() {
     };
   }, []);
   const [activeProject, setActiveProject] = useState(null);
+  const [activePortal, setActivePortal] = useState(() => {
+    if (typeof window === "undefined") return null;
+    const demo = new URLSearchParams(window.location.search).get("demo");
+    return demo === "planto" || demo === "zenix" ? demo : null;
+  });
   const [askOpen, setAskOpen] = useState(false);
+
+  const openPortal = useCallback((portalId) => {
+    if (portalId !== "planto" && portalId !== "zenix") return;
+    setActiveProject(null);
+    setActivePortal(portalId);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("demo", portalId);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // Ignore URL update restriction
+    }
+  }, []);
+
+  const closePortal = useCallback(() => {
+    setActivePortal(null);
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("demo")) {
+        url.searchParams.delete("demo");
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // Ignore URL update restriction
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!activePortal) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") closePortal();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activePortal, closePortal]);
   const [roleFitOpen, setRoleFitOpen] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [copiedToast, setCopiedToast] = useState(false);
@@ -232,12 +279,15 @@ export default function App() {
   return (
     <>
       {layoutMode === "studio" ? (
-        <StudioMode
-          onSelectProject={setActiveProject}
-          onOpenAsk={() => setAskOpen(true)}
-          onOpenRoleFit={() => setRoleFitOpen(true)}
-          onSwitchToClassic={() => switchLayoutMode("classic")}
-        />
+        <Suspense fallback={<div style={{ minHeight: "100vh", background: "#0b0b0b" }} aria-hidden="true" />}>
+          <StudioMode
+            onSelectProject={setActiveProject}
+            onOpenPortal={openPortal}
+            onOpenAsk={() => setAskOpen(true)}
+            onOpenRoleFit={() => setRoleFitOpen(true)}
+            onSwitchToClassic={() => switchLayoutMode("classic")}
+          />
+        </Suspense>
       ) : (
         <div className="portfolio-shell">
           {/* Theme-Aware Starfield Background */}
@@ -509,7 +559,7 @@ export default function App() {
                         Case Study →
                       </button>
 
-                      <div style={{ display: "flex", gap: "8px" }}>
+                      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
@@ -521,6 +571,20 @@ export default function App() {
                           >
                             Live ↗
                           </a>
+                        )}
+                        {!project.liveUrl && project.portalId && (
+                          <button
+                            type="button"
+                            className="card-action-link"
+                            style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openPortal(project.portalId);
+                            }}
+                            aria-label={`Launch interactive demo for ${project.title}`}
+                          >
+                            Demo ↗
+                          </button>
                         )}
                         {!isPlaceholderGithub && (
                           <a
@@ -878,7 +942,26 @@ export default function App() {
           <CaseStudyDrawer
             project={activeProject}
             onClose={() => setActiveProject(null)}
+            onOpenPortal={openPortal}
           />
+        )}
+
+        {activePortal && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePortal === "planto" ? "Planto interactive storefront demo" : "ZENiX AI interactive portal"}
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 99990,
+              overflowY: "auto",
+              background: activePortal === "planto" ? "#070e0a" : "#050816",
+            }}
+          >
+            {activePortal === "planto" && <PlantoPortal onViewChange={closePortal} />}
+            {activePortal === "zenix" && <ZenixPortal onClose={closePortal} />}
+          </div>
         )}
 
         {askOpen && (

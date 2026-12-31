@@ -48,7 +48,7 @@
       "badge": "Fund My Crazy — Build Night",
       "categories": ["Civic / Agri-Tech", "Full-Stack"],
       "liveUrl": "https://nagriksetu-main.vercel.app",
-      "githubUrl": "https://github.com/gauswamiashih/Nagriksetu-main",
+      "githubUrl": "https://github.com/gauswamiashih/Nagriksetu",
       "previewImage": "/nagriksetu-preview.webp",
       "tech": ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Leaflet", "OpenStreetMap"],
       "summary": "Geo-tagged civic issue reporting and complaint prioritization web app featuring live GPS capture and camera-only photo watermarking. Submitted to Fund My Crazy — Build Night at Ganpat University.",
@@ -62,7 +62,7 @@
       "badge": "Regional Agri-Tech AI",
       "categories": ["AI / ML", "Civic / Agri-Tech"],
       "liveUrl": "",
-      "githubUrl": "YOUR_KHEDUT_AI_GITHUB_URL",
+      "githubUrl": "https://github.com/gauswamiashih",
       "previewImage": "/khedut-preview.webp",
       "tech": ["Python", "Generative AI", "NLP (Gujarati)", "Prompt Engineering", "Web UI"],
       "summary": "Gujarati-language agricultural AI assistant built to help farmers with crop disease identification and practical farming guidance.",
@@ -90,7 +90,7 @@
       "badge": "Multi-Vendor Commerce",
       "categories": ["Full-Stack"],
       "liveUrl": "https://brotherhood-ebon-omega.vercel.app",
-      "githubUrl": "https://github.com/gauswamiashih",
+      "githubUrl": "https://github.com/gauswamiashih/Brotherhood-Clothing",
       "previewImage": "/brotherhood-preview.webp",
       "tech": ["React", "TypeScript", "Node.js", "Express.js", "Supabase", "PostgreSQL", "JWT", "Google OAuth"],
       "summary": "Multi-vendor fashion marketplace connecting Palanpur boutiques with Google OAuth, admin store approval workflows, shop profiles, and vendor analytics.",
@@ -104,6 +104,7 @@
       "badge": "Voice & OS Assistant",
       "categories": ["AI / ML", "Full-Stack"],
       "liveUrl": "",
+      "portalId": "zenix",
       "githubUrl": "https://github.com/gauswamiashih",
       "previewImage": "/zenix-preview.webp",
       "tech": ["React", "Python", "Flask", "FastAPI", "Web Speech API", "PyAutoGUI", "Hugging Face", "3D Canvas"],
@@ -118,6 +119,7 @@
       "badge": "Interactive UI Storefront",
       "categories": ["UI / Frontend"],
       "liveUrl": "",
+      "portalId": "planto",
       "githubUrl": "https://github.com/gauswamiashih",
       "previewImage": "/planto-preview.webp",
       "tech": ["React", "Vite", "CSS Glassmorphism", "HTML5 Canvas"],
@@ -125,6 +127,50 @@
       "problem": "Botanical e-commerce templates often feel flat and fail to convey a tactile, modern storefront feel.",
       "solution": "Built a responsive React storefront featuring layered CSS glassmorphism, interactive plant cards, and a lightweight Canvas particle system.",
       "impact": "Demonstrates high-contrast UI craft and smooth 60fps Canvas motion without heavy animation libraries."
+    }
+  ],
+  "internships": [
+    {
+      "company": "Pynexia Technology",
+      "role": "Artificial Intelligence Intern",
+      "status": "Completed · Nov–Dec 2026",
+      "summary": "Completed 1-month Artificial Intelligence Internship (20 Nov – 20 Dec 2026) implementing Classical AI foundations, State-Space Search (BFS, A*), Rule-Based Systems, and Minimax Game AI in Python.",
+      "repoUrl": "https://github.com/gauswamiashih/Pynexia",
+      "certificateUrl": "https://drive.google.com/file/d/1_Tn_oeWdpE7uAK_neJKC80MbPYBSpKhu/view?usp=drivesdk"
+    },
+    {
+      "company": "SWYNEX",
+      "role": "Data Science & ML Pipeline Intern",
+      "status": "Active",
+      "summary": "Building end-to-end EDA, feature engineering, and leak-free scikit-learn preprocessing pipelines on Telco Customer Churn data.",
+      "repoUrl": "https://github.com/gauswamiashih/SWYNEX-Dataset-Exploration-Preprocessing"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "AI Internship Certificate (1 Month)",
+      "issuer": "Pynexia Technology (Nov–Dec 2026 · ISO 9001:2015)",
+      "link": "https://drive.google.com/file/d/1_Tn_oeWdpE7uAK_neJKC80MbPYBSpKhu/view?usp=drivesdk"
+    },
+    {
+      "title": "Certified LLM Security Professional (CLLMSP)",
+      "issuer": "Red Team Leaders",
+      "link": "https://drive.google.com/file/d/1xlaFwDrUHWNfEhDnaNQ2lMFtffuzlwqN/view?usp=drive_link"
+    },
+    {
+      "title": "2nd Position — Cyber Hackathon",
+      "issuer": "UVPCE / Ganpat University TechVerse 2026",
+      "link": "https://drive.google.com/file/d/1sTe9kr1RO046HAJnqFF-FnhG_K97x19-/view?usp=drivesdk"
+    },
+    {
+      "title": "Gen AI on AWS",
+      "issuer": "AWS Student Builder Groups, Ganpat University",
+      "link": "https://drive.google.com/file/d/13Lih68iN1IrwwpOMOXkhl_mOPLQIyujH/view?usp=drivesdk"
+    },
+    {
+      "title": "10 Google Cloud Skill Badges",
+      "issuer": "Google Cloud Arcade Facilitator (Credly)",
+      "link": "https://www.credly.com/users/gauswami-ashish.c82a2709"
     }
   ],
   "skills": {

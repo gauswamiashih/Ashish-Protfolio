@@ -260,6 +260,7 @@ function StudioCursor({ reducedMotion }) {
 
 export default function StudioMode({
   onSelectProject,
+  onOpenPortal,
   onOpenRoleFit,
   onSwitchToClassic,
 }) {
@@ -807,6 +808,15 @@ export default function StudioMode({
                           Live Demo ↗
                         </a>
                       )}
+                      {!featuredProject.liveUrl && featuredProject.portalId && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenPortal?.(featuredProject.portalId)}
+                          className="st-btn-crimson st-font-mono"
+                        >
+                          Interactive Demo ↗
+                        </button>
+                      )}
                       {featuredProject.githubUrl && !featuredProject.githubUrl.startsWith("YOUR_") && (
                         <a href={featuredProject.githubUrl} target="_blank" rel="noopener noreferrer" className="st-btn-outline st-font-mono">
                           GitHub ⌥
@@ -900,6 +910,16 @@ export default function StudioMode({
                         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="st-btn-crimson st-font-mono" style={{ minHeight: "44px", padding: "0 14px" }}>
                           Live ↗
                         </a>
+                      )}
+                      {!project.liveUrl && project.portalId && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenPortal?.(project.portalId)}
+                          className="st-btn-crimson st-font-mono"
+                          style={{ minHeight: "44px", padding: "0 14px" }}
+                        >
+                          Demo ↗
+                        </button>
                       )}
                       <a
                         href={project.githubUrl && !project.githubUrl.startsWith("YOUR_") ? project.githubUrl : PROFILE.githubUrl}

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export default function CaseStudyDrawer({ project, onClose }) {
+export default function CaseStudyDrawer({ project, onClose, onOpenPortal }) {
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e) => {
@@ -71,6 +71,15 @@ export default function CaseStudyDrawer({ project, onClose }) {
             >
               Live Demo ↗
             </a>
+          )}
+          {!project.liveUrl && project.portalId && (
+            <button
+              type="button"
+              onClick={() => onOpenPortal?.(project.portalId)}
+              className="btn-primary"
+            >
+              Launch Interactive Demo ↗
+            </button>
           )}
           {isPlaceholderGithub ? (
             <a

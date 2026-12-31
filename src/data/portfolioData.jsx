@@ -60,6 +60,7 @@ export const PROJECTS = kb.projects.map((project) => ({
   categories: project.categories || [],
   badge: project.badge || "Project",
   liveUrl: project.liveUrl || null,
+  portalId: project.portalId || null,
   githubUrl: project.githubUrl || "",
   previewImage: project.previewImage || null,
   tech: project.tech || [],
@@ -72,50 +73,6 @@ export const PROJECTS = kb.projects.map((project) => ({
 
 export const HIGHLIGHTS = kb.highlights;
 
-export const INTERNSHIPS = [
-  {
-    company: "Pynexia Technology",
-    role: "Artificial Intelligence Intern",
-    status: "Completed · Nov–Dec 2026",
-    summary:
-      "Completed 1-month Artificial Intelligence Internship (20 Nov – 20 Dec 2026) implementing Classical AI foundations, State-Space Search (BFS, A*), Rule-Based Systems, and Minimax Game AI in Python.",
-    repoUrl: "https://github.com/gauswamiashih/Pynexia",
-    certificateUrl:
-      "https://drive.google.com/file/d/1_Tn_oeWdpE7uAK_neJKC80MbPYBSpKhu/view?usp=drivesdk",
-  },
-  {
-    company: "SWYNEX",
-    role: "Data Science & ML Pipeline Intern",
-    status: "Active",
-    summary: "Building end-to-end EDA, feature engineering, and leak-free scikit-learn preprocessing pipelines on Telco Customer Churn data.",
-    repoUrl: "https://github.com/gauswamiashih/SWYNEX-Dataset-Exploration-Preprocessing",
-  },
-];
+export const INTERNSHIPS = kb.internships;
 
-export const CERTIFICATIONS = [
-  {
-    title: "AI Internship Certificate (1 Month)",
-    issuer: "Pynexia Technology (Nov–Dec 2026 · ISO 9001:2015)",
-    link: "https://drive.google.com/file/d/1_Tn_oeWdpE7uAK_neJKC80MbPYBSpKhu/view?usp=drivesdk",
-  },
-  {
-    title: "Certified LLM Security Professional (CLLMSP)",
-    issuer: "Red Team Leaders",
-    link: "https://drive.google.com/file/d/1xlaFwDrUHWNfEhDnaNQ2lMFtffuzlwqN/view?usp=drive_link",
-  },
-  {
-    title: "2nd Position — Cyber Hackathon",
-    issuer: "UVPCE / Ganpat University TechVerse 2026",
-    link: "https://drive.google.com/file/d/1sTe9kr1RO046HAJnqFF-FnhG_K97x19-/view?usp=drivesdk",
-  },
-  {
-    title: "Gen AI on AWS",
-    issuer: "AWS Student Builder Groups, Ganpat University",
-    link: "https://drive.google.com/file/d/13Lih68iN1IrwwpOMOXkhl_mOPLQIyujH/view?usp=drivesdk",
-  },
-  {
-    title: "10 Google Cloud Skill Badges",
-    issuer: "Google Cloud Arcade Facilitator (Credly)",
-    link: kb.links.credly,
-  },
-];
+export const CERTIFICATIONS = kb.certifications;
